@@ -5,10 +5,9 @@
   "version": "0.3.2",
   "releaseDate": "2026-08-25",
   "distribution": "serverless-pwa-static-zip",
-  "releaseStatus": "limited-publication-authorized-external-receipts-pending",
+  "releaseStatus": "github-published-timeweb-receipt-pending",
   "publicStoreReleaseBlocked": true,
   "unresolvedReleaseRequirements": [
-    "Create and record the authorized public GitHub repository and commit SHA.",
     "Create the authorized Timeweb technical HTTPS URL and document hosting logs.",
     "Provide a non-public privacy contact for pilot users outside the Russian Federation.",
     "Complete store declarations and legal review for the final signed binary."
@@ -46,7 +45,8 @@
     "visibility": "public",
     "repositoryName": "marketcloser-public",
     "repositoryUrl": "https://github.com/Matawaka/marketcloser-public",
-    "commitSha": null
+    "sourceCommitSha": "8b0514ccb6766329431b600d4a1c983b21d662c9",
+    "receiptUrl": "https://github.com/Matawaka/marketcloser-public/commit/8b0514ccb6766329431b600d4a1c983b21d662c9"
   },
   "hosting": {
     "provider": "Timeweb Cloud App Platform",
@@ -121,8 +121,8 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 18570,
-      "sha256": "8291d9eede385523f9fe80e2e10e4894f220cc5833a529a2b06c4ae387c016ab"
+      "bytes": 18528,
+      "sha256": "372f9c83502fff985e71e5b0ea1d3f9372129c2061686353eeed98f841d9f9fa"
     },
     {
       "path": "LICENSE.md",
@@ -156,13 +156,13 @@
     },
     {
       "path": "HOSTING_DECISION.ru.md",
-      "bytes": 7698,
-      "sha256": "0e3e8fb8ec362349cb70cbdfe25fa90d0f4901a668a8fa57f15527177ba10e1d"
+      "bytes": 7781,
+      "sha256": "c7d2157fd84e36fe94a2d65d8f67b9892413297e18c0eb041d9b2b49cfd65d7b"
     },
     {
       "path": "RELEASE_COMPLIANCE.ru.md",
-      "bytes": 14185,
-      "sha256": "c557fe96e26aba9cf7116f9c0ad2856ac9aec589eae85325445500f42456e69a"
+      "bytes": 13804,
+      "sha256": "945bd4fd143b4d9708c0ec92e8132bcc3932cb53f2598da27978f5f00a6ae024"
     },
     {
       "path": "README.ru.md",

@@ -60,10 +60,9 @@ $releaseManifest = [ordered]@{
   version = $Version
   releaseDate = "$($ReleaseDate.Substring(0,4))-$($ReleaseDate.Substring(4,2))-$($ReleaseDate.Substring(6,2))"
   distribution = "serverless-pwa-static-zip"
-  releaseStatus = "limited-publication-authorized-external-receipts-pending"
+  releaseStatus = "github-published-timeweb-receipt-pending"
   publicStoreReleaseBlocked = $true
   unresolvedReleaseRequirements = @(
-    "Create and record the authorized public GitHub repository and commit SHA.",
     "Create the authorized Timeweb technical HTTPS URL and document hosting logs.",
     "Provide a non-public privacy contact for pilot users outside the Russian Federation.",
     "Complete store declarations and legal review for the final signed binary."
@@ -98,7 +97,8 @@ $releaseManifest = [ordered]@{
     visibility = "public"
     repositoryName = "marketcloser-public"
     repositoryUrl = "https://github.com/Matawaka/marketcloser-public"
-    commitSha = $null
+    sourceCommitSha = "8b0514ccb6766329431b600d4a1c983b21d662c9"
+    receiptUrl = "https://github.com/Matawaka/marketcloser-public/commit/8b0514ccb6766329431b600d4a1c983b21d662c9"
   }
   hosting = [ordered]@{
     provider = "Timeweb Cloud App Platform"
