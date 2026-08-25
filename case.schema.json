@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Matawaka/marketcloser-public/raw/main/case.schema.json",
+  "title": "MarketCloser local marketing observation 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "businessName",
+    "locality",
+    "platformLeadShare",
+    "reserveWeeks",
+    "directSpend",
+    "verifiedSales",
+    "grossProfitPerSale",
+    "rating",
+    "dataAgeDays",
+    "attributionEvidence",
+    "financeEvidence",
+    "reviewEvidence"
+  ],
+  "properties": {
+    "businessName": { "type": "string", "minLength": 1 },
+    "locality": { "type": "string", "minLength": 1 },
+    "category": { "type": "string" },
+    "platformLeadShare": { "type": "number", "minimum": 0, "maximum": 100 },
+    "independentChannels": { "type": "integer", "minimum": 0, "maximum": 6 },
+    "reserveWeeks": { "type": "number", "minimum": 0, "maximum": 52 },
+    "directSpend": { "type": "number", "minimum": 0 },
+    "directLeads": { "type": "number", "minimum": 0 },
+    "verifiedSales": { "type": "number", "minimum": 0 },
+    "grossProfitPerSale": { "type": "number", "minimum": 0 },
+    "rating": { "type": "number", "minimum": 0, "maximum": 5 },
+    "reviewCount": { "type": "integer", "minimum": 0 },
+    "negative90d": { "type": "integer", "minimum": 0 },
+    "unansweredNegative": { "type": "integer", "minimum": 0 },
+    "responseHours": { "type": "number", "minimum": 0 },
+    "cardCompleteness": { "type": "number", "minimum": 0, "maximum": 100 },
+    "dataAgeDays": { "type": "integer", "minimum": 0 },
+    "attributionEvidence": { "$ref": "#/$defs/evidenceStatus" },
+    "financeEvidence": { "$ref": "#/$defs/evidenceStatus" },
+    "reviewEvidence": { "$ref": "#/$defs/evidenceStatus" }
+  },
+  "$defs": {
+    "evidenceStatus": { "enum": ["verified", "partial", "assumed", "unknown"] }
+  }
+}

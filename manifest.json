@@ -1,0 +1,375 @@
+{
+  "protocol": "UU-AAP",
+  "protocol_version": "0.1",
+  "profile": "T",
+  "work": {
+    "title": "MarketCloser / Yandex local resilience pilot",
+    "work_id": "urn:uu-aap:work:marketcloser-yandex:000001",
+    "edition_id": "2026.08-prototype.5",
+    "language": "ru",
+    "publication_date": "2026-08-25",
+    "artifact_type": "static-decision-support-prototype",
+    "notes": "Preliminary installable serverless PWA for a limited international Russian-language pilot on Mac and iPhone. It is not a Yandex product, certification, legal opinion or authorization to change external systems. The publisher authorized a separate public GitHub repository and a Timeweb technical-domain deployment; external receipts and a privacy contact outside RU remain pending."
+  },
+  "actors": [
+    {
+      "actor_id": "human:requester",
+      "actor_type": "human",
+      "name": "Кузнецов Дмитрий Олегович",
+      "identifier": "mailto:norowohumaka@yandex.ru",
+      "identity_note": "The requester designated this full personal name as the individual publisher and the email as a public privacy/support contact only for the Russian market. Independent identity verification is not claimed."
+    },
+    {
+      "actor_id": "ai:codex-marketcloser",
+      "actor_type": "ai_system",
+      "name": "OpenAI Codex-assisted implementation workflow",
+      "identifier": null,
+      "identity_note": "The exact serving model is intentionally not asserted by this repository artifact."
+    },
+    {
+      "actor_id": "service:yandex-public-materials",
+      "actor_type": "service",
+      "name": "Yandex public documentation and terms",
+      "identifier": "https://yandex.ru/",
+      "identity_note": "Source service only; inclusion does not imply endorsement or participation in the prototype."
+    }
+  ],
+  "responsibility": [
+    {
+      "actor_id": "human:requester",
+      "scope": "intent_governance",
+      "status": "accepted",
+      "limitations": "The requester selected the domain, UU-AAP architectural basis and skeptical-pessimist assistant posture."
+    },
+    {
+      "actor_id": "ai:codex-marketcloser",
+      "scope": "concept_selection",
+      "status": "shared",
+      "limitations": "The AI selected candidate metrics and fail-closed thresholds; they remain provisional engineering heuristics pending human validation and calibration."
+    },
+    {
+      "actor_id": "ai:codex-marketcloser",
+      "scope": "structure_approval",
+      "status": "limited",
+      "limitations": "The AI implemented the prototype structure; this does not establish adoption or production authority."
+    },
+    {
+      "actor_id": "ai:codex-marketcloser",
+      "scope": "source_selection",
+      "status": "accepted",
+      "limitations": "Primary platform sources were preferred. No independent market audit was performed."
+    },
+    {
+      "actor_id": "ai:codex-marketcloser",
+      "scope": "factual_verification",
+      "status": "limited",
+      "limitations": "Public pages were reviewed as of 2026-08-25. Claims may change and platform self-reported audience metrics were not independently verified."
+    },
+    {
+      "actor_id": "human:requester",
+      "scope": "editorial_approval",
+      "status": "unknown",
+      "limitations": "Delivery for review is not evidence of human approval."
+    },
+    {
+      "actor_id": "human:requester",
+      "scope": "publication_authorization",
+      "status": "accepted",
+      "limitations": "Authorization is limited to a separate public GitHub repository and a Timeweb static technical-domain pilot for Russian-speaking users in multiple countries. It excludes API connections, store submission, paid-domain purchase, auto-deploy and publication of user audit files."
+    },
+    {
+      "actor_id": "human:requester",
+      "scope": "legal_compliance",
+      "status": "unknown",
+      "limitations": "No legal review is claimed."
+    },
+    {
+      "actor_id": "ai:codex-marketcloser",
+      "scope": "technical_binding",
+      "status": "declined",
+      "limitations": "The T-profile pilot does not yet bind a canonical release artifact or signature."
+    }
+  ],
+  "ai_participation": [
+    {
+      "actor_id": "ai:codex-marketcloser",
+      "provider": "OpenAI",
+      "system": "Codex-assisted implementation workflow",
+      "version": null,
+      "roles": ["research", "concepts", "structure", "drafting", "editing", "verification", "visuals"],
+      "direct_incorporation": true,
+      "tool_access": true,
+      "materiality": "substantial",
+      "notes": "AI participation includes market synthesis, interaction design, implementation and automated tests. External action authority is explicitly absent."
+    }
+  ],
+  "provenance": {
+    "dimensions": [
+      {
+        "dimension": "intent",
+        "governance": "human",
+        "summary": "The requester specified a decision-support assistant for small-business resilience around Yandex local marketing and reviews."
+      },
+      {
+        "dimension": "market_research",
+        "governance": "ai_with_public_sources",
+        "summary": "The prototype uses Yandex and 2GIS public pages while preserving that audience figures are self-reported and not market shares."
+      },
+      {
+        "dimension": "decision_logic",
+        "governance": "provisional_ai_implementation",
+        "summary": "Weights and thresholds are transparent heuristics with tests, not validated causal models."
+      },
+      {
+        "dimension": "external_action",
+        "governance": "human_only",
+        "summary": "The artifact performs no account connection, publication, budget change or automated platform action. A locally stored Direct API request remains intent only and does not start OAuth."
+      },
+      {
+        "dimension": "personal_adaptation",
+        "governance": "local_user_profile",
+        "summary": "The user may state a need in their own words and select visible modules. Adaptation remains on-device and cannot hide responsibility boundaries or authorize external actions."
+      },
+      {
+        "dimension": "review_response_workflow",
+        "governance": "human_approval_with_local_evidence_ledger",
+        "summary": "The assistant proposes a reply, while the application user records the evidence basis, reviews every approval check and alone decides whether to copy text for manual publication. Copying is not a publication receipt."
+      }
+    ],
+    "concepts": [
+      {
+        "concept_id": "concept:operational-fragility",
+        "label": "Риск операционной хрупкости",
+        "origin_class": "co_developed",
+        "decision_note": "A narrow composite for dependency, reserve, evidence, economics and review queue; explicitly not a universal trust score.",
+        "epistemic_status": "provisional",
+        "evidence_refs": ["evidence:market-analysis", "evidence:decision-core"]
+      },
+      {
+        "concept_id": "concept:platform-event-not-sale",
+        "label": "Платформенное событие не является продажей",
+        "origin_class": "source_derived",
+        "decision_note": "Reports and product metrics are separated from cash-register and gross-profit evidence.",
+        "epistemic_status": "asserted",
+        "evidence_refs": ["evidence:yandex-business-terms", "evidence:yandex-direct-reports"]
+      },
+      {
+        "concept_id": "concept:review-as-contestable-claim",
+        "label": "Отзыв как оспоримое утверждение",
+        "origin_class": "co_developed",
+        "decision_note": "Review text remains an unverified user claim until matched to internal evidence; moderation is not truth certification.",
+        "epistemic_status": "asserted",
+        "evidence_refs": ["evidence:yandex-review-help", "evidence:yandex-business-terms"]
+      },
+      {
+        "concept_id": "concept:user-stated-adaptation",
+        "label": "Адаптация по сформулированной потребности",
+        "origin_class": "human_originated",
+        "decision_note": "The standard interface is reprioritized by the user's locally stored wording and module selection without transferring authority to the adaptation logic.",
+        "epistemic_status": "asserted",
+        "evidence_refs": ["evidence:adaptation-core", "evidence:pwa-shell"]
+      },
+      {
+        "concept_id": "concept:copy-is-not-publication",
+        "label": "Копирование ответа не является публикацией",
+        "origin_class": "co_developed",
+        "decision_note": "Approval and manual copying are represented as separate local states; neither claims a Yandex write receipt or customer visibility.",
+        "epistemic_status": "asserted",
+        "evidence_refs": ["evidence:review-workflow-core", "evidence:audit-contract"]
+      }
+    ],
+    "decision_trace": [
+      {
+        "decision_id": "decision:read-only-mvp",
+        "summary": "The prototype uses manual inputs and performs no external writes because data access rights, freshness and account authority are not established.",
+        "evidence_class": "E1",
+        "evidence_refs": ["evidence:yandex-maps-api-terms", "evidence:uu-aap-sustainability-kernel"]
+      },
+      {
+        "decision_id": "decision:no-market-share-inference",
+        "summary": "Self-reported Yandex and 2GIS audiences are shown as scale signals but are not converted into market share because audiences overlap and definitions differ.",
+        "evidence_class": "E1",
+        "evidence_refs": ["evidence:yandex-geo-audience", "evidence:2gis-audience"]
+      },
+      {
+        "decision_id": "decision:human-review-gates",
+        "summary": "Budget changes, review replies and complaints require an explicit human decision; the downloaded record states that no external action is authorized.",
+        "evidence_class": "E0",
+        "evidence_refs": ["evidence:decision-core", "evidence:uu-aap-responsibility"]
+      },
+      {
+        "decision_id": "decision:append-only-review-cases",
+        "summary": "Evidence observations and reply versions are appended locally so later feedback preserves what the user saw and approved; external publication remains unauthorized and unobserved.",
+        "evidence_class": "E0",
+        "evidence_refs": ["evidence:review-workflow-core", "evidence:audit-schema", "evidence:pilot-interface-contract"]
+      },
+      {
+        "decision_id": "decision:manual-audit-export",
+        "summary": "Pilot feedback is downloaded as a user-reviewed JSON file with selectable privacy scope and SHA-256; no automatic transmission is performed.",
+        "evidence_class": "E0",
+        "evidence_refs": ["evidence:audit-contract", "evidence:audit-schema"]
+      },
+      {
+        "decision_id": "decision:policy-preflight",
+        "summary": "The pilot exposes its independent status, privacy behavior, acceptable-use boundary, individual publisher and RU-market contact in-app; metadata-only audit export is the default, and public store release remains blocked on hosting and final store declarations.",
+        "evidence_class": "E1",
+        "evidence_refs": ["evidence:legal-notice", "evidence:release-compliance", "evidence:yandex-review-response-rules"]
+      },
+      {
+        "decision_id": "decision:independent-static-host-candidate",
+        "summary": "The publisher selected a separate public repository and authorized Timeweb Cloud App Platform for a limited static HTTPS pilot. Credentials remain human-controlled; no paid domain, auto-deploy or Yandex integration is authorized.",
+        "evidence_class": "E1",
+        "evidence_refs": ["evidence:hosting-decision"]
+      }
+    ],
+    "evidence_catalog": [
+      {
+        "evidence_id": "evidence:market-analysis",
+        "description": "Preliminary Russian-language market and responsibility analysis.",
+        "availability": "repository",
+        "path": "MARKET_ANALYSIS.ru.md"
+      },
+      {
+        "evidence_id": "evidence:decision-core",
+        "description": "Deterministic local decision logic and automated tests.",
+        "availability": "repository",
+        "path": "decision-core.js"
+      },
+      {
+        "evidence_id": "evidence:adaptation-core",
+        "description": "Deterministic local need classification and module-priority logic.",
+        "availability": "repository",
+        "path": "adaptation-core.js"
+      },
+      {
+        "evidence_id": "evidence:pwa-shell",
+        "description": "Serverless PWA manifest, offline service worker and local profile shell.",
+        "availability": "repository",
+        "path": "pilot-shell.js"
+      },
+      {
+        "evidence_id": "evidence:pilot-interface-contract",
+        "description": "Mac/iPhone interface, local-state and Direct opt-in contract.",
+        "availability": "repository",
+        "path": "PILOT_INTERFACE.ru.md"
+      },
+      {
+        "evidence_id": "evidence:review-workflow-core",
+        "description": "Deterministic review evidence, reply validation, version and privacy-export logic with automated tests.",
+        "availability": "repository",
+        "path": "review-workflow-core.js"
+      },
+      {
+        "evidence_id": "evidence:audit-schema",
+        "description": "Machine-readable schema of the manually exported pilot audit.",
+        "availability": "repository",
+        "path": "audit.schema.json"
+      },
+      {
+        "evidence_id": "evidence:audit-contract",
+        "description": "User-facing audit content, privacy modes and manual-sharing contract.",
+        "availability": "repository",
+        "path": "AUDIT.ru.md"
+      },
+      {
+        "evidence_id": "evidence:legal-notice",
+        "description": "In-app privacy policy, acceptable-use terms, independent-status notice and disclaimer.",
+        "availability": "repository",
+        "path": "legal.html"
+      },
+      {
+        "evidence_id": "evidence:release-compliance",
+        "description": "Pre-release policy review, observed controls and unresolved hosting/store blockers.",
+        "availability": "repository",
+        "path": "RELEASE_COMPLIANCE.ru.md"
+      },
+      {
+        "evidence_id": "evidence:hosting-decision",
+        "description": "UU-AAP decision record for the provisional static HTTPS host, authority boundary and unresolved publisher choices.",
+        "availability": "repository",
+        "path": "HOSTING_DECISION.ru.md"
+      },
+      {
+        "evidence_id": "evidence:yandex-review-response-rules",
+        "description": "Yandex Business official response requirements and moderation constraints.",
+        "availability": "public_web",
+        "url": "https://yandex.ru/support/business-priority/ru/reviews/respond"
+      },
+      {
+        "evidence_id": "evidence:yandex-business-terms",
+        "description": "Yandex Business terms of use.",
+        "availability": "public_web",
+        "url": "https://yandex.ru/legal/clients_termsofuse/ru"
+      },
+      {
+        "evidence_id": "evidence:yandex-review-help",
+        "description": "Yandex Business review management help.",
+        "availability": "public_web",
+        "url": "https://yandex.ru/support/business-priority/ru/reviews/reviews"
+      },
+      {
+        "evidence_id": "evidence:yandex-direct-reports",
+        "description": "Yandex Direct Reports API documentation.",
+        "availability": "public_web",
+        "url": "https://yandex.ru/dev/direct/doc/ru/reports"
+      },
+      {
+        "evidence_id": "evidence:yandex-maps-api-terms",
+        "description": "Terms of Yandex Maps services including the reviews widget.",
+        "availability": "public_web",
+        "url": "https://yandex.ru/legal/maps_api/ru/"
+      },
+      {
+        "evidence_id": "evidence:yandex-geo-audience",
+        "description": "Yandex self-reported monthly geoservices audience.",
+        "availability": "public_web",
+        "url": "https://b2b.yandex.ru/adv/products/geoperfomans"
+      },
+      {
+        "evidence_id": "evidence:2gis-audience",
+        "description": "2GIS self-reported monthly audience and geographic presence.",
+        "availability": "public_web",
+        "url": "https://reklama.2gis.ru/page62364579html"
+      },
+      {
+        "evidence_id": "evidence:uu-aap-responsibility",
+        "description": "Repository responsibility-boundary governance.",
+        "availability": "public_web",
+        "url": "https://github.com/Matawaka/uu-aap/blob/main/RESPONSIBILITY.md"
+      },
+      {
+        "evidence_id": "evidence:uu-aap-sustainability-kernel",
+        "description": "Repository sustainability invariants K2, K3 and K10.",
+        "availability": "public_web",
+        "url": "https://github.com/Matawaka/uu-aap/blob/main/schemas/sustainability/v0.1/sustainability-kernel.json"
+      }
+    ]
+  },
+  "verification": {
+    "source_verification": "mixed",
+    "artifact_sha256": null,
+    "signature": null,
+    "c2pa": null,
+    "transparency_record": null,
+    "review": null,
+    "notes": "Decision-core and review-workflow behavior are automatically tested. Market and platform-policy claims were checked against public primary sources but not independently audited. The disclaimer has engineering review only; human legal approval and store review are not claimed."
+  },
+  "privacy": {
+    "redactions_present": true,
+    "full_prompt_log_public": false,
+    "categories": ["business_confidential", "personal"],
+    "notes": "The demo contains fabricated business and review data. Metadata-only export is the recommended default. Redacted export masks common contact patterns and selected local identifiers, but remains heuristic and requires user review and authority to share. Local data can be deleted from the app. Public privacy/support contact for the RU market: norowohumaka@yandex.ru."
+  },
+  "contestability": {
+    "channel_available": true,
+    "channel": "repository review for this pilot",
+    "open_disputes": 0,
+    "appeal_available": false,
+    "notes": "Thresholds, responsibility mappings and source interpretations are explicitly contestable. No independent appeal body exists for the prototype."
+  },
+  "versioning": {
+    "manifest_id": "urn:uu-aap:manifest:marketcloser-yandex:2026.08-prototype:5",
+    "previous_manifest": "urn:uu-aap:manifest:marketcloser-yandex:2026.08-prototype:4",
+    "change_summary": "Recorded authorization for a separate public repository and limited Timeweb technical-domain deployment for international Russian-speaking testers while preserving the unresolved non-RU privacy contact and external receipt boundaries."
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">MarketCloser</title>
+  <rect width="512" height="512" rx="112" fill="#ffd21c"/>
+  <path d="M116 356V156h58l82 112 82-112h58v200h-64V250l-70 91h-14l-68-90v105z" fill="#111310"/>
+  <circle cx="394" cy="118" r="28" fill="#ff5f57"/>
+</svg>

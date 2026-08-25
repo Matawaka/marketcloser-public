@@ -1,0 +1,184 @@
+{
+  "documentType": "marketcloser.release-manifest",
+  "schemaVersion": "1.1",
+  "releaseId": "marketcloser-pwa-0.3.2-20260825",
+  "version": "0.3.2",
+  "releaseDate": "2026-08-25",
+  "distribution": "serverless-pwa-static-zip",
+  "releaseStatus": "limited-publication-authorized-external-receipts-pending",
+  "publicStoreReleaseBlocked": true,
+  "unresolvedReleaseRequirements": [
+    "Create and record the authorized public GitHub repository and commit SHA.",
+    "Create the authorized Timeweb technical HTTPS URL and document hosting logs.",
+    "Provide a non-public privacy contact for pilot users outside the Russian Federation.",
+    "Complete store declarations and legal review for the final signed binary."
+  ],
+  "installTargets": [
+    "iPhone Safari / Add to Home Screen",
+    "macOS Safari / Add to Dock",
+    "macOS Chrome / Install PWA"
+  ],
+  "deploymentRequirement": "Extract all files to one directory on an HTTPS static origin with the documented security headers.",
+  "nativePackage": false,
+  "appleCodeSigned": false,
+  "externalIntegrationsEnabled": false,
+  "automaticReviewPublication": false,
+  "automaticAuditTransmission": false,
+  "publisher": {
+    "type": "individual",
+    "legalName": "Кузнецов Дмитрий Олегович",
+    "marketContact": {
+      "territory": "RU",
+      "email": "norowohumaka@yandex.ru",
+      "public": true
+    }
+  },
+  "audience": {
+    "language": "ru",
+    "territories": [
+      "RU",
+      "other countries"
+    ],
+    "mode": "limited public pilot",
+    "geoRestrictionEnforced": false
+  },
+  "sourceControl": {
+    "visibility": "public",
+    "repositoryName": "marketcloser-public",
+    "repositoryUrl": "https://github.com/Matawaka/marketcloser-public",
+    "commitSha": null
+  },
+  "hosting": {
+    "provider": "Timeweb Cloud App Platform",
+    "mode": "static HTML/CSS/JS",
+    "domainType": "technical HTTPS domain",
+    "deploymentUrl": null,
+    "receiptRecorded": false
+  },
+  "privacyNoticeVersion": "2026-08-25.v3",
+  "hashAlgorithm": "SHA-256",
+  "hashScope": "Source files before ZIP creation; this manifest is excluded to avoid a self-reference.",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 45975,
+      "sha256": "200bdebd94e66d47b4ffdeec985e9b9918e1b9f581692f2722f47d1894e35c5a"
+    },
+    {
+      "path": "legal.html",
+      "bytes": 17736,
+      "sha256": "7f6f44461873c41ff08db681f65693266a5de3e4c67c573e12a672eaf9ea978a"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 40877,
+      "sha256": "23275371ab674c926f725b4d03a11f52bad077029ed316b3150c94decc47155a"
+    },
+    {
+      "path": "decision-core.js",
+      "bytes": 21562,
+      "sha256": "e15de191c85febe9bcfe4f5b3b722d03873ec9ed4f9b31b502bd868c5b21e73a"
+    },
+    {
+      "path": "adaptation-core.js",
+      "bytes": 4445,
+      "sha256": "9a5371a73c6dffc0c96b293b317cb3c1fb38f7aa819b1948521ba3869e0d7971"
+    },
+    {
+      "path": "review-workflow-core.js",
+      "bytes": 15046,
+      "sha256": "02c2b1dd79fa65c488a80c007a1678b17573823c57e2f22700f878f795d8035d"
+    },
+    {
+      "path": "app.js",
+      "bytes": 26388,
+      "sha256": "3709cb75cf440fba1eb27561638b6d76d9ac2dd6b4fc0c543d9535a993d4e68e"
+    },
+    {
+      "path": "pilot-shell.js",
+      "bytes": 7838,
+      "sha256": "54a3a2229effd65bb69926c277b01b387ecf6e8671a9cafc538885e14a69bd25"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 1139,
+      "sha256": "e6def193ba61141d61f9101dd298b1848bbd0e165d4ea30c33df14ee491115ef"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 1358,
+      "sha256": "981f3bb81be02b93f594b972406015bb026cb0d0ca6f7b8336fd139e0f63fab5"
+    },
+    {
+      "path": "icon.svg",
+      "bytes": 354,
+      "sha256": "ac049d3d07b30a9cda6bbfe9d97fd3f93e23356961c57d2b60a921b147f0783a"
+    },
+    {
+      "path": "audit.schema.json",
+      "bytes": 2308,
+      "sha256": "599389670b95d851f58a39b88f9f8070b7571595db15f10a81bda290c7ff79ae"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 18570,
+      "sha256": "8291d9eede385523f9fe80e2e10e4894f220cc5833a529a2b06c4ae387c016ab"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 1329,
+      "sha256": "e4c9fe542a2912dc3bcb82d444f0776c05e2c5c68578bc49e7f104ddc844c0a7"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 1110,
+      "sha256": "60726986d9141b43a5ac34dfb953d6c1b57233c6194c3cedf0c6e27197c56243"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 856,
+      "sha256": "9c15ea2449fa1fb07e629efe49a93efbae6fd75dc5a16ce3b97e1f5ddab00db8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2376,
+      "sha256": "dc8873805893d5a9f7dd8d14cafb28d8ee2d5a5e59195faa988264759f56fa80"
+    },
+    {
+      "path": "AUDIT.ru.md",
+      "bytes": 3672,
+      "sha256": "739fa831fbdb03ef1af5630c1a0cf1a677059d992c361f4da08eedfa8eba43ff"
+    },
+    {
+      "path": "INSTALL.ru.md",
+      "bytes": 7479,
+      "sha256": "2e6974c42ceb2c4cb8b9701f40e128dee6e84ae4f398982c349e9b56832a63c5"
+    },
+    {
+      "path": "HOSTING_DECISION.ru.md",
+      "bytes": 7698,
+      "sha256": "0e3e8fb8ec362349cb70cbdfe25fa90d0f4901a668a8fa57f15527177ba10e1d"
+    },
+    {
+      "path": "RELEASE_COMPLIANCE.ru.md",
+      "bytes": 14185,
+      "sha256": "c557fe96e26aba9cf7116f9c0ad2856ac9aec589eae85325445500f42456e69a"
+    },
+    {
+      "path": "README.ru.md",
+      "bytes": 12494,
+      "sha256": "873079f32ff3b62aa15500bef3d388344afe1c8010a93d1c791218f2a0f926b7"
+    }
+  ],
+  "authority": {
+    "packageGrantsExternalAction": false,
+    "publicGitHubRepositoryCreationAuthorized": true,
+    "limitedTimewebTechnicalDeploymentAuthorized": true,
+    "paidDomainPurchaseAuthorized": false,
+    "automaticDeploymentAuthorized": false,
+    "directApiConnectionAuthorized": false,
+    "reviewPublicationAuthorized": false,
+    "userMustReviewAuditBeforeSharing": true,
+    "userMustConfirmAuthorityToShare": true
+  }
+}

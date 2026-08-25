@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Matawaka/marketcloser-public/raw/main/audit.schema.json",
+  "title": "MarketCloser pilot audit 0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["documentType", "schemaVersion", "generatedAt", "exportMode", "app", "counts", "cases", "events", "authority", "unresolved", "integrity"],
+  "properties": {
+    "documentType": { "const": "marketcloser.pilot-audit" },
+    "schemaVersion": { "const": "0.2" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "exportMode": { "enum": ["redacted", "metadata", "full"] },
+    "app": { "type": "object" },
+    "purpose": { "type": "string" },
+    "privacyNotice": { "type": "string" },
+    "counts": {
+      "type": "object",
+      "required": ["reviews", "evidence", "responses", "approvedResponses", "events"],
+      "properties": {
+        "reviews": { "type": "integer", "minimum": 0 },
+        "evidence": { "type": "integer", "minimum": 0 },
+        "responses": { "type": "integer", "minimum": 0 },
+        "approvedResponses": { "type": "integer", "minimum": 0 },
+        "events": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "userContext": { "type": "object" },
+    "cases": { "type": "array", "items": { "$ref": "#/$defs/case" } },
+    "events": { "type": "array", "items": { "type": "object" } },
+    "developerFeedback": { "type": "string" },
+    "authority": { "type": "object" },
+    "unresolved": { "type": "array", "items": { "type": "string" } },
+    "integrity": {
+      "type": "object",
+      "required": ["algorithm", "scope", "digest"],
+      "properties": {
+        "algorithm": { "const": "SHA-256" },
+        "scope": { "type": "string" },
+        "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  },
+  "$defs": {
+    "case": {
+      "type": "object",
+      "required": ["id", "rating", "epistemicStatus", "evidence", "responses"],
+      "properties": {
+        "id": { "type": "string" },
+        "rating": { "type": "number", "minimum": 1, "maximum": 5 },
+        "epistemicStatus": { "type": "string" },
+        "evidence": { "type": "array", "items": { "type": "object" } },
+        "responses": { "type": "array", "items": { "type": "object" } }
+      }
+    }
+  }
+}

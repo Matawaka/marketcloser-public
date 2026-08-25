@@ -1,0 +1,22 @@
+{
+  "businessName": "Кофейня у парка",
+  "locality": "Екатеринбург · радиус 2 км",
+  "category": "кофейня",
+  "platformLeadShare": 68,
+  "independentChannels": 1,
+  "reserveWeeks": 5,
+  "directSpend": 48000,
+  "directLeads": 96,
+  "verifiedSales": 31,
+  "grossProfitPerSale": 720,
+  "rating": 4.3,
+  "reviewCount": 186,
+  "negative90d": 9,
+  "unansweredNegative": 4,
+  "responseHours": 46,
+  "cardCompleteness": 78,
+  "dataAgeDays": 18,
+  "attributionEvidence": "partial",
+  "financeEvidence": "partial",
+  "reviewEvidence": "verified"
+}

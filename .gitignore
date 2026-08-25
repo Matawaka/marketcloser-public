@@ -1,0 +1,8 @@
+dist/
+*.audit.json
+marketcloser-audit*.json
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
