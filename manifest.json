@@ -5,7 +5,7 @@
   "work": {
     "title": "MarketCloser / Yandex local resilience pilot",
     "work_id": "urn:uu-aap:work:marketcloser-yandex:000001",
-    "edition_id": "2026.08-prototype.8",
+    "edition_id": "2026.08-prototype.9",
     "language": "ru",
     "publication_date": "2026-08-26",
     "artifact_type": "local-first-decision-support-prototype",
@@ -189,6 +189,14 @@
         "decision_note": "The approved review, evidence set, checklist and response text are bound to a short-lived pre-action bundle. State change, expiry or a completed attempt requires a fresh human gate.",
         "epistemic_status": "asserted",
         "evidence_refs": ["evidence:review-workflow-core", "evidence:uu-aap-bounded-execution", "evidence:uu-aap-event-hash-minimalism"]
+      },
+      {
+        "concept_id": "concept:russian-priority-terminology",
+        "label": "Приоритетная русская терминология",
+        "origin_class": "core_derived",
+        "decision_note": "User surfaces prefer a Russian semantic term; the first technical explanation may include the canonical English term, while machine identifiers remain unchanged for UU-AAP and API compatibility.",
+        "epistemic_status": "asserted",
+        "evidence_refs": ["evidence:terminology-core", "evidence:terminology-contract"]
       }
     ],
     "decision_trace": [
@@ -239,6 +247,12 @@
         "summary": "The publisher authorized a minimal Timeweb stateless backend and one Yandex OAuth client. Credentials remain human-controlled; the Direct proxy, paid domain, auto-deploy and platform write operations remain unauthorized or disabled.",
         "evidence_class": "E1",
         "evidence_refs": ["evidence:hosting-decision"]
+      },
+      {
+        "decision_id": "decision:russian-terms-with-canonical-machine-ids",
+        "summary": "The interface uses ranked Russian word formation without translating protocol fields, API values, standards or brand names. Automated linting guards the user-facing boundary.",
+        "evidence_class": "E0",
+        "evidence_refs": ["evidence:terminology-core", "evidence:terminology-contract"]
       }
     ],
     "evidence_catalog": [
@@ -259,6 +273,18 @@
         "description": "Deterministic local need classification and module-priority logic.",
         "availability": "repository",
         "path": "adaptation-core.js"
+      },
+      {
+        "evidence_id": "evidence:terminology-core",
+        "description": "Deterministic Russian terminology selection and user-surface linting with automated tests.",
+        "availability": "repository",
+        "path": "terminology-core.js"
+      },
+      {
+        "evidence_id": "evidence:terminology-contract",
+        "description": "Russian terminology priority, canonical compatibility and responsibility boundaries.",
+        "availability": "repository",
+        "path": "TERMINOLOGY.ru.md"
       },
       {
         "evidence_id": "evidence:pwa-shell",

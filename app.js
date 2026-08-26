@@ -2,12 +2,13 @@
   "use strict";
 
   const core = window.MarketCloserDecisionCore;
+  const terminology = window.MarketCloserRussianTerminology;
   const workflow = window.MarketCloserReviewWorkflow;
   const SCENARIO_KEY = "marketcloser.scenario.v1";
   const REVIEW_CASES_KEY = "marketcloser.review-cases.v2";
   const AUDIT_EVENTS_KEY = "marketcloser.audit-events.v2";
   const PROFILE_KEY = "marketcloser.profile.v1";
-  const APP_VERSION = "0.5.0-pilot";
+  const APP_VERSION = "0.5.1-pilot";
   const MAX_AUDIT_EVENTS = 2_000;
   const currency = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", maximumFractionDigits: 0 });
   const integer = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
@@ -97,7 +98,7 @@
     $("#economics-list").innerHTML = [
       metricRow("Цена лида", formatMaybe(economics.costPerLead, currency), "neutral", "событие, не продажа"),
       metricRow("Цена продажи", formatMaybe(economics.costPerSale, currency), economics.costPerSale > result.input.grossProfitPerSale ? "danger" : "warning", "только подтверждённые продажи"),
-      metricRow("Прокси ROMI", economics.romi === null ? "нет данных" : `${economics.romi}%`, economics.romi !== null && economics.romi < 0 ? "danger" : "warning", "без доказанной инкрементальности"),
+      metricRow("Расчётная отдача (ROMI)", economics.romi === null ? "нет данных" : `${economics.romi}%`, economics.romi !== null && economics.romi < 0 ? "danger" : "warning", "дополнительный эффект рекламы не доказан"),
       metricRow("Резерв", `${result.input.reserveWeeks} нед.`, result.input.reserveWeeks < 8 ? "danger" : "safe", "до финансового ограничения"),
     ].join("");
     setText("#economics-caveat", economics.caveat);
@@ -221,7 +222,8 @@
   }
 
   function renderResponseHistory(review) {
-    $("#response-history").innerHTML = review.responses.length ? review.responses.map((response, index) => `<article class="thread-message company-message"><div class="thread-avatar">Б</div><div><span>Версия ${index + 1} · ${new Date(response.createdAt).toLocaleString("ru-RU")}</span><p>${escapeHtml(response.text)}</p><small>${responseStatusText(response.status)} · доказательств: ${response.evidenceRefs.length} · ${response.preActionBundle ? "UU-AAP gate связан" : "gate не создан"} · публикация: не авторизована</small></div></article>`).join("") : `<p class="empty-state">Ответов пока нет. Предложение помощника не становится ответом компании до проверки пользователя.</p>`;
+    const bundleLabel = terminology.selectTerm("preActionEvidenceBundle");
+    $("#response-history").innerHTML = review.responses.length ? review.responses.map((response, index) => `<article class="thread-message company-message"><div class="thread-avatar">Б</div><div><span>Версия ${index + 1} · ${new Date(response.createdAt).toLocaleString("ru-RU")}</span><p>${escapeHtml(response.text)}</p><small>${responseStatusText(response.status)} · доказательств: ${response.evidenceRefs.length} · ${response.preActionBundle ? `${bundleLabel} связан` : `${bundleLabel} не создан`} · публикация: не разрешена</small></div></article>`).join("") : `<p class="empty-state">Ответов пока нет. Предложение помощника не становится ответом компании до проверки пользователя.</p>`;
   }
 
   function evidenceFindingText(finding) {
@@ -341,7 +343,7 @@
     const data = Object.fromEntries(new FormData(event.currentTarget).entries());
     const textField = event.currentTarget.elements.text;
     if (workflow.containsPersonalData(data.text)) {
-      textField.setCustomValidity("Удалите возможный телефон, email или длинный идентификатор. Для кейса достаточно обезличенного описания.");
+      textField.setCustomValidity("Удалите возможный телефон, адрес электронной почты или длинный идентификатор. Для кейса достаточно обезличенного описания.");
       textField.reportValidity();
       return;
     }
@@ -366,7 +368,7 @@
     if (!review) return;
     const rawEvidence = Object.fromEntries(new FormData(event.currentTarget).entries());
     if (workflow.containsPersonalData(`${rawEvidence.reference} ${rawEvidence.note}`)) {
-      event.currentTarget.elements.reference.setCustomValidity("Удалите возможный телефон, email или длинный идентификатор из ссылки и заметки.");
+      event.currentTarget.elements.reference.setCustomValidity("Удалите возможный телефон, адрес электронной почты или длинный идентификатор из ссылки и заметки.");
       event.currentTarget.elements.reference.reportValidity();
       return;
     }

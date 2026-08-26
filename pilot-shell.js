@@ -65,7 +65,7 @@
 
   function showInstallHelp() {
     const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
-    $("#install-state").textContent = standalone ? "Приложение уже открыто отдельно от браузера." : "Установка сохраняет интерфейс на устройстве. Backend не требуется, но первое открытие и обновления получают статические файлы с HTTPS-хостинга.";
+    $("#install-state").textContent = standalone ? "Приложение уже открыто отдельно от браузера." : "Установка сохраняет интерфейс на устройстве. Серверная часть не нужна для демонстрационного режима, но первое открытие и обновления получают файлы с защищённого хостинга.";
     $("#install-dialog").showModal();
   }
 

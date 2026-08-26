@@ -1,5 +1,5 @@
 param(
-  [string]$Version = "0.5.0",
+  [string]$Version = "0.5.1",
   [string]$ReleaseDate = "20260826"
 )
 
@@ -17,6 +17,7 @@ $releaseFiles = @(
   "styles.css",
   "decision-core.js",
   "adaptation-core.js",
+  "terminology-core.js",
   "review-workflow-core.js",
   "yandex-direct-core.js",
   "yandex-direct-adapter.js",
@@ -35,6 +36,7 @@ $releaseFiles = @(
   "NOTICE.md",
   "SECURITY.md",
   "README.md",
+  "TERMINOLOGY.ru.md",
   "AUDIT.ru.md",
   "INSTALL.ru.md",
   "HOSTING_DECISION.ru.md",

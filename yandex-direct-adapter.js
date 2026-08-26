@@ -54,14 +54,14 @@
     $("#direct-period-label").textContent = `${snapshot.period.from} — ${snapshot.period.to} · ${snapshot.period.days} дн.`;
     $("#direct-fetched-at").textContent = `получено ${new Date(snapshot.fetchedAt).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })}`;
     const badge = $("#direct-source-badge");
-    badge.textContent = live ? "Live · Reports API" : "Демо · не данные аккаунта";
+    badge.textContent = live ? "Реальные данные · отчёты Директа" : "Демо · не данные аккаунта";
     badge.className = `source-badge ${live ? "live" : "demo"}`;
     $("#direct-evidence-label").textContent = live
       ? "Платформа сообщила показы, клики, расход и цели за выбранный период"
       : "Только работоспособность интерфейса на синтетических данных";
     $("#apply-direct-spend").disabled = !live;
     const status = $("#direct-status");
-    status.textContent = live ? "Read-only снимок получен" : "Демонстрационный режим";
+    status.textContent = live ? "Снимок только для чтения получен" : "Демонстрационный режим";
     status.className = `integration-status ${live ? "requested" : "disconnected"}`;
     $("#direct-request-note").textContent = live
       ? `Данные получены однократно за ${snapshot.period.days} дней. Фоновое обновление и права записи отсутствуют.`
@@ -98,7 +98,7 @@
 
   async function requestLiveReport(data) {
     const endpoint = new URL(data.get("endpoint"), window.location.href);
-    if (endpoint.origin !== window.location.origin) throw new Error("Разрешён только serverless-маршрут на том же HTTPS-origin");
+    if (endpoint.origin !== window.location.origin) throw new Error("Разрешён только маршрут серверной части на том же защищённом адресе приложения");
     if (window.location.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(window.location.hostname)) throw new Error("Живое подключение требует HTTPS");
     const days = Number(data.get("period"));
     const dates = periodDates(days);
@@ -171,7 +171,7 @@
   $("#apply-direct-spend").addEventListener("click", () => {
     const snapshot = state.snapshot;
     if (!snapshot || snapshot.source !== "live") return;
-    const confirmed = window.confirm("Перенести наблюдаемый расход из read-only отчёта в локальный сценарий? Это не изменит кампанию, но пересчитает рекомендации. Конверсии и клики не будут записаны как подтверждённые продажи.");
+    const confirmed = window.confirm("Перенести наблюдаемый расход из отчёта только для чтения в локальный сценарий? Это не изменит кампанию, но пересчитает рекомендации. Конверсии и клики не будут записаны как подтверждённые продажи.");
     if (!confirmed) return;
     window.dispatchEvent(new CustomEvent("marketcloser:apply-direct-spend", { detail: {
       cost: snapshot.totals.cost,

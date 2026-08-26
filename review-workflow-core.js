@@ -193,7 +193,7 @@
     return JSON.parse(JSON.stringify(base));
   }
 
-  function buildAudit({ reviews = [], events = [], profile = null, scenario = null, exportMode = "redacted", developerNote = "", appVersion = "0.5.0-pilot" } = {}) {
+  function buildAudit({ reviews = [], events = [], profile = null, scenario = null, exportMode = "redacted", developerNote = "", appVersion = "0.5.1-pilot" } = {}) {
     const mode = ["redacted", "metadata", "full"].includes(exportMode) ? exportMode : "redacted";
     const cases = reviews.map((review) => exportCase(ensureCase(review), mode));
     const counts = cases.reduce((acc, item) => {
@@ -207,9 +207,18 @@
       schemaVersion: "0.3",
       generatedAt: nowIso(),
       exportMode: mode,
-      app: { name: "MarketCloser", version: appVersion, architectureProfile: "UU-AAP/T + bounded local action", localFirst: true, backendProfile: "bounded-stateless", persistentServerState: false },
-      purpose: "User-reviewed pilot feedback for the developer; not a platform publication receipt or truth certification.",
-      privacyNotice: mode === "full" ? "Full local text included by explicit user choice." : mode === "metadata" ? "Review and response text omitted." : "Common contact patterns redacted; the user must still review the file before sharing.",
+      app: {
+        name: "MarketCloser",
+        version: appVersion,
+        architectureProfile: "UU-AAP/T + ограниченное локальное действие",
+        localFirst: true,
+        localFirstLabel: "данные прежде всего на устройстве",
+        backendProfile: "bounded-stateless",
+        backendProfileLabel: "ограниченная серверная часть без сохраняемого состояния",
+        persistentServerState: false,
+      },
+      purpose: "Проверенная пользователем обратная связь по пилоту для разработчика; не подтверждение публикации на платформе и не удостоверение истины.",
+      privacyNotice: mode === "full" ? "Полный локальный текст включён по явному выбору пользователя." : mode === "metadata" ? "Тексты отзывов и ответов исключены." : "Распространённые контактные данные замаскированы; пользователь всё равно должен проверить файл перед передачей.",
       counts,
       userContext: exportUserContext(profile, scenario, mode),
       cases,
@@ -223,12 +232,12 @@
         legalNoticeVersion: "2026-08-26.v4",
       },
       unresolved: [
-        "The application does not verify that a copied response was published in Yandex.",
-        "A successful Clipboard API call does not prove that the text was pasted or published.",
-        "User-entered evidence references are not independently verified by the pilot.",
-        "Redaction is heuristic and requires user review before sharing."
+        "Приложение не проверяет, был ли скопированный ответ опубликован в Яндексе.",
+        "Успешная запись в системный буфер обмена не доказывает вставку или публикацию текста.",
+        "Введённые пользователем ссылки на доказательства не проверяются пилотом независимо.",
+        "Маскировка эвристическая и требует проверки пользователем перед передачей."
       ],
-      integrity: { algorithm: "SHA-256", scope: "canonical payload with integrity.digest omitted", digest: null },
+      integrity: { algorithm: "SHA-256", scope: "каноническое содержимое без поля integrity.digest", digest: null },
     };
   }
 
@@ -282,7 +291,7 @@
 
   async function addressDocument(document) {
     const copy = JSON.parse(JSON.stringify(document));
-    copy.integrity = { algorithm: "SHA-256", scope: "canonical document with integrity.digest omitted", digest: null };
+    copy.integrity = { algorithm: "SHA-256", scope: "канонический документ без поля integrity.digest", digest: null };
     copy.integrity.digest = await sha256Canonical(copy);
     return copy;
   }
@@ -334,6 +343,11 @@
       },
       target: { ...target, bindingHash: targetHash },
       nextPhase: "authorize",
+      labelsRu: {
+        documentType: "пакет оснований перед действием",
+        nextPhase: "повторная проверка допуска",
+        authorityScope: "только локальное копирование в буфер обмена",
+      },
       nonEffects: [
         "bundle_created != clipboard_write",
         "response_approved != platform_publication",
@@ -363,6 +377,17 @@
       if (responseHash !== bundle?.target?.responseHash) reasons.push("response_target_changed");
     }
 
+    const reasonLabelsRu = {
+      missing_pre_action_evidence: "отсутствует пакет оснований перед действием",
+      bundle_integrity_invalid: "нарушена целостность пакета оснований",
+      response_not_in_approved_state: "ответ не находится в одобренном состоянии",
+      response_is_not_current_successor: "ответ больше не является текущей версией",
+      fresh_human_confirmation_missing: "нет свежего подтверждения человека",
+      approval_horizon_expired: "срок одобрения истёк",
+      state_or_evidence_changed: "состояние или доказательства изменились",
+      response_target_changed: "текст ответа изменился",
+    };
+
     if (reasons.length) {
       return addressDocument({
         documentType: "marketcloser.authorize-admission",
@@ -371,10 +396,12 @@
         decidedAt: decisionTime,
         decision: "denied",
         reasons: [...new Set(reasons)],
+        reasonsRu: [...new Set(reasons)].map((reason) => reasonLabelsRu[reason] || "неизвестная причина запрета"),
         bundleHash: bundle?.integrity?.digest || null,
         currentStateHash,
         permit: null,
         nextPhase: "stop",
+        labelsRu: { documentType: "решение о допуске", decision: "запрещено", nextPhase: "остановка" },
         nonEffects: ["denial != execute", "denial != authority_creation"],
       });
     }
@@ -387,6 +414,7 @@
       decidedAt: decisionTime,
       decision: "admissible",
       reasons: [],
+      reasonsRu: [],
       bundleHash: bundle.integrity.digest,
       currentStateHash,
       permit: {
@@ -400,6 +428,7 @@
         authorityScope: "local_clipboard_copy_only",
       },
       nextPhase: "execute",
+      labelsRu: { documentType: "решение о допуске", decision: "допустимо", nextPhase: "исполнение", permit: "одноразовое разрешение" },
       nonEffects: ["authorize_admission != clipboard_write", "clipboard_authority != platform_publication_authority"],
     });
   }
@@ -407,9 +436,9 @@
   async function closeCopyLifecycle({ admission, executedAt, succeeded = false, method = "clipboard_api", failureClass = null } = {}) {
     const observedAt = executedAt || nowIso();
     const observedMs = Date.parse(observedAt);
-    if (!admission || !(await verifyAddressedDocument(admission))) throw new Error("Copy admission integrity is invalid");
-    if (admission.decision !== "admissible" || !admission.permit || admission.permit.consumed) throw new Error("Copy admission is not executable");
-    if (!Number.isFinite(observedMs) || observedMs < Date.parse(admission.decidedAt) || observedMs > Date.parse(admission.permit.expiresAt)) throw new Error("Copy permit expired or execution time is invalid");
+    if (!admission || !(await verifyAddressedDocument(admission))) throw new Error("Нарушена целостность решения о допуске к копированию");
+    if (admission.decision !== "admissible" || !admission.permit || admission.permit.consumed) throw new Error("Решение о допуске не разрешает копирование");
+    if (!Number.isFinite(observedMs) || observedMs < Date.parse(admission.decidedAt) || observedMs > Date.parse(admission.permit.expiresAt)) throw new Error("Одноразовое разрешение истекло или время исполнения недопустимо");
     return addressDocument({
       documentType: "marketcloser.bounded-action-lifecycle",
       schemaVersion: "0.1",
@@ -439,10 +468,22 @@
           successorActionAuthorized: false,
         },
       },
+      labelsRu: {
+        documentType: "ограниченный жизненный цикл действия",
+        execute: "исполнение",
+        observe: "наблюдение исхода",
+        close: "закрытие полномочия",
+        successorState: succeeded ? "скопировано, публикация не наблюдалась" : "копирование не удалось, публикация не наблюдалась",
+      },
       nonEffects: [
         "clipboard_success != paste_observed",
         "clipboard_success != platform_publication",
         "closed_scope != future_authority",
+      ],
+      nonEffectsRu: [
+        "успешное копирование не доказывает вставку",
+        "успешное копирование не доказывает публикацию на платформе",
+        "закрытое полномочие не создаёт полномочие на будущее",
       ],
     });
   }

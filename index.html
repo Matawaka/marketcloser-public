@@ -21,7 +21,7 @@
     <aside class="sidebar" aria-label="Навигация по отчёту">
       <a class="brand" href="#overview" aria-label="MarketCloser — на главную">
         <span class="brand-mark">MC</span>
-        <span><b>MARKET</b><small>CLOSER / 0.5.0</small></span>
+        <span><b>MARKET</b><small>CLOSER / 0.5.1</small></span>
       </a>
       <nav>
         <button class="nav-link active" type="button" data-target="overview"><span>01</span>Сводка</button>
@@ -50,7 +50,7 @@
           <button id="install-app" class="button button-quiet" type="button">Установить</button>
           <button id="open-profile" class="button button-primary" type="button">Настроить под себя</button>
           <button id="open-audit" class="button button-quiet" type="button">Выгрузить аудит</button>
-          <button id="download-record" class="button button-secondary" type="button">Скачать решение .json</button>
+          <button id="download-record" class="button button-secondary" type="button">Скачать решение в JSON</button>
         </div>
       </header>
       <aside class="independence-notice" aria-label="Правовой статус приложения">
@@ -166,7 +166,7 @@
       <section id="signals" class="section">
         <div class="section-heading"><div><span class="eyebrow">Слабые сигналы</span><h2>Что сломается первым</h2></div><p>Пессимистичный режим ищет границу, на которой одна сторона управляет системой, а другая оплачивает последствия.</p></div>
         <div id="failure-list" class="failure-list"></div>
-        <div class="section-heading subsection-heading"><div><span class="eyebrow">Action gate</span><h2>Что помощник не имеет права делать</h2></div></div>
+        <div class="section-heading subsection-heading"><div><span class="eyebrow">Рубеж допуска к действию</span><h2>Что помощник не имеет права делать</h2></div></div>
         <div id="gate-list" class="gate-grid"></div>
         <div class="section-heading subsection-heading"><div><span class="eyebrow">Ограниченные эксперименты</span><h2>Следующие действия без героизма</h2></div></div>
         <div id="action-list" class="action-list"></div>
@@ -174,10 +174,10 @@
 
       <section id="reviews" class="section" data-adaptive-module="reviews">
         <div class="section-heading"><div><span class="eyebrow">Яндекс Карты / отзывы</span><h2>Утверждение клиента — ещё не установленный факт</h2></div><p>Негатив нельзя автоматически признавать ложным, а отзыв с деталями — автоматически истинным. Сначала ищем кейс во внутреннем учёте.</p></div>
-        <div class="review-boundary-strip"><span>Рабочий контур ответа</span><b>Отзыв → доказательства → черновик → связанное одобрение → свежий action gate → одноразовое копирование</b><small>Копирование ≠ вставка ≠ публикация в Яндексе</small></div>
+        <div class="review-boundary-strip"><span>Рабочий контур ответа</span><b>Отзыв → доказательная опора → черновик → связанное одобрение → свежая проверка допуска → одноразовое копирование</b><small>Копирование ≠ вставка ≠ публикация в Яндексе</small></div>
         <div class="review-layout">
           <div class="panel review-table-panel">
-            <div class="panel-heading"><div><h2>Очередь разбора</h2><span id="review-count-label" class="muted">3 локальных примера</span></div><span class="scope-chip">ручной ввод MVP</span></div>
+            <div class="panel-heading"><div><h2>Очередь разбора</h2><span id="review-count-label" class="muted">3 локальных примера</span></div><span class="scope-chip">ручной ввод первого пилота</span></div>
             <div class="table-scroll"><table>
               <thead><tr><th>Оценка</th><th>Сигнал</th><th>Статус знания</th><th>Ответ компании</th></tr></thead>
               <tbody id="reviews-body"></tbody>
@@ -205,7 +205,7 @@
               <tr><th>Содержание отзыва</th><td><span class="status limited">правила и модерация</span></td><td>может ответить / пожаловаться</td><td><span class="status accepted">автор утверждения</span></td><td><span class="status declined">не удостоверяет истину</span></td><td>Яндекс прямо не гарантирует достоверность отзыва.</td></tr>
               <tr><th>Ответ компании</th><td>публикует после проверки</td><td><span class="status accepted">утверждает и публикует</span></td><td>может изменить исходный отзыв</td><td><span class="status limited">только черновик</span></td><td>Редактирование отзыва может удалить старый официальный ответ.</td></tr>
               <tr><th>Показы, клики, маршруты</th><td><span class="status accepted">считает платформенные события</span></td><td>задаёт кампанию</td><td>совершает событие</td><td>сопоставляет выгрузку</td><td>Платформенное событие не равно продаже.</td></tr>
-              <tr><th>Продажа и валовая прибыль</th><td><span class="status declined">не подтверждает учёт</span></td><td><span class="status accepted">касса / CRM / себестоимость</span></td><td>оплачивает или отказывается</td><td><span class="status limited">считает прокси</span></td><td>Инкрементальность рекламы требует отдельного дизайна измерения.</td></tr>
+              <tr><th>Продажа и валовая прибыль</th><td><span class="status declined">не подтверждает учёт</span></td><td><span class="status accepted">касса / система учёта / себестоимость</span></td><td>оплачивает или отказывается</td><td><span class="status limited">считает приближение</span></td><td>Дополнительный эффект рекламы требует отдельного способа измерения.</td></tr>
               <tr><th>Бюджет и последствия</th><td>исполняет размещение по условиям</td><td><span class="status accepted">решает и несёт риск</span></td><td>не отвечает</td><td><span class="status declined">не авторизует</span></td><td>Яндекс не гарантирует маркетинговый результат.</td></tr>
               <tr><th>Сбой / смена условий</th><td><span class="status accepted">контролирует сервис и правила</span></td><td><span class="status limited">может диверсифицировать</span></td><td>может уйти</td><td>фиксирует устаревание</td><td>Ущерб зависимости остаётся у бизнеса.</td></tr>
             </tbody>
@@ -224,7 +224,7 @@
           <div><span>06</span><b>Результат</b><small>новое наблюдение, не вечное разрешение</small></div>
         </div>
         <article class="integration-card panel">
-          <div class="integration-brand"><span class="integration-mark">D</span><div><span class="eyebrow">Опциональное подключение</span><h3>Яндекс Директ API</h3></div></div>
+            <div class="integration-brand"><span class="integration-mark">D</span><div><span class="eyebrow">Подключение по выбору</span><h3>Интерфейс Яндекс Директа (API)</h3></div></div>
           <div class="integration-copy">
             <span id="direct-status" class="integration-status disconnected">Не подключён</span>
             <p id="direct-request-note">Живые данные отсутствуют; ниже показан явно маркированный демонстрационный снимок.</p>
@@ -234,7 +234,7 @@
         </article>
         <article id="direct-metrics-panel" class="direct-metrics-panel panel" aria-labelledby="direct-metrics-title">
           <div class="direct-metrics-heading">
-            <div><span class="eyebrow">Наблюдение Reports API</span><h3 id="direct-metrics-title">Пульс рекламы</h3></div>
+            <div><span class="eyebrow">Наблюдение по отчётам Директа</span><h3 id="direct-metrics-title">Пульс рекламы</h3></div>
             <div class="direct-source-meta"><span id="direct-source-badge" class="source-badge demo">Демо · не данные аккаунта</span><time id="direct-fetched-at">—</time></div>
           </div>
           <div id="direct-metric-grid" class="direct-metric-grid" aria-live="polite"></div>
@@ -273,16 +273,16 @@
             <a href="https://yandex.ru/legal/clients_termsofuse/ru" target="_blank" rel="noreferrer">Условия Яндекс Бизнеса ↗</a>
           </article>
           <article class="panel source-card">
-            <span class="eyebrow">Интеграция</span><h3>Сначала read-only</h3>
-            <p>API Директа документирует выгрузку статистики. Для отзывов в открытых условиях найден виджет показа, но не подтверждён публичный bulk API. MVP поэтому принимает ручной снимок или согласованный экспорт.</p>
-            <a href="https://yandex.ru/dev/direct/doc/ru/reports" target="_blank" rel="noreferrer">Reports API Директа ↗</a>
+            <span class="eyebrow">Подключение</span><h3>Сначала — только чтение</h3>
+            <p>API Директа позволяет выгружать статистику. Для отзывов подтверждён виджет показа, но не найден общедоступный API массовой выгрузки. Поэтому первый рабочий вариант принимает ручной снимок или согласованный экспорт.</p>
+            <a href="https://yandex.ru/dev/direct/doc/ru/reports" target="_blank" rel="noreferrer">API отчётов Директа ↗</a>
             <a href="https://yandex.ru/legal/maps_api/ru/" target="_blank" rel="noreferrer">Условия API Карт ↗</a>
           </article>
         </div>
         <div class="limitations"><strong>Что не доказано этим прототипом</strong><span>Рыночная доля Яндекса в конкретном городе</span><span>Истинность отзывов</span><span>Инкрементальность рекламных продаж</span><span>Юридическая квалификация спора</span><span>Будущее ранжирование</span></div>
       </section>
 
-      <footer><span>MarketCloser pilot · UU-AAP/T-inspired · 26.08.2026</span><span><a href="legal.html">Конфиденциальность и условия</a> · <a href="https://github.com/Matawaka/uu-aap" target="_blank" rel="noreferrer">Исходный код</a> · Рекомендация ≠ разрешение ≠ действие</span></footer>
+      <footer><span>Пилот MarketCloser · на основе UU-AAP/T · 26.08.2026</span><span><a href="legal.html">Конфиденциальность и условия</a> · <a href="https://github.com/Matawaka/uu-aap" target="_blank" rel="noreferrer">Исходный код</a> · Рекомендация ≠ разрешение ≠ действие</span></footer>
     </main>
   </div>
 
@@ -296,7 +296,7 @@
           <div id="response-history" class="response-history"></div>
           <div class="composer-card">
             <div class="composer-heading"><div><span class="eyebrow">Предлагаемый ответ</span><h3>Редактор с человеческой проверкой</h3></div><button id="propose-response" class="text-button" type="button">Сформировать заново</button></div>
-            <label><span>Текст ответа</span><textarea id="response-candidate" rows="7" maxlength="2000" placeholder="Ответ появится после анализа доказательств"></textarea><small>Не вставляйте номера заказов, телефоны, email и другие персональные данные.</small></label>
+            <label><span>Текст ответа</span><textarea id="response-candidate" rows="7" maxlength="2000" placeholder="Ответ появится после анализа доказательств"></textarea><small>Не вставляйте номера заказов, телефоны, адреса электронной почты и другие персональные данные.</small></label>
             <fieldset class="approval-checklist"><legend>Проверка пользователя приложения</legend>
               <label><input name="caseChecked" type="checkbox"><span>Я проверил кейс или честно указал, что данных недостаточно.</span></label>
               <label><input name="noPersonalData" type="checkbox"><span>В ответе нет персональных данных и идентификаторов заказа.</span></label>
@@ -309,11 +309,11 @@
             <div id="approval-issues" class="approval-issues"></div>
             <div class="composer-actions"><button id="save-response-draft" class="button button-secondary" type="button">Сохранить версию</button><button id="approve-response" class="button button-primary" type="button" disabled>Одобрить и записать ответ</button></div>
             <button id="copy-approved-response" class="button button-quiet full-button" type="button" disabled>Скопировать одобренный ответ для ручной публикации</button>
-            <p class="copy-boundary">Одобрение действует 15 минут и связано с текущим отзывом, доказательствами и текстом. Любое изменение или попытка копирования закрывает gate. Успех буфера обмена не доказывает вставку или публикацию в Яндексе.</p>
+            <p class="copy-boundary">Одобрение действует 15 минут и связано с текущим отзывом, доказательствами и текстом. Любое изменение или попытка копирования закрывает рубеж допуска. Успех буфера обмена не доказывает вставку или публикацию в Яндексе.</p>
           </div>
         </section>
         <aside class="case-evidence">
-          <div><span class="eyebrow">Evidence ledger</span><h3>Доказательная база</h3><p>Ссылка фиксирует источник проверки, но не делает его автоматически истинным.</p></div>
+          <div><span class="eyebrow">Журнал оснований</span><h3>Доказательная база</h3><p>Ссылка фиксирует источник проверки, но не делает его автоматически истинным.</p></div>
           <form id="case-evidence-form">
             <label><span>Тип источника</span><select name="type"><option value="order_record">Заказ / чек</option><option value="shift_log">Журнал смены</option><option value="schedule_snapshot">Режим работы</option><option value="service_policy">Регламент</option><option value="customer_clarification">Уточнение клиента</option><option value="unavailable">Проверка недоступна</option><option value="other">Другое</option></select></label>
             <label><span>Локальная ссылка</span><input name="reference" type="text" maxlength="240" placeholder="Например: чек 2026-08-21 / внутренняя запись" required></label>
@@ -322,7 +322,7 @@
             <button class="button button-secondary full-button" type="submit">Добавить доказательство</button>
           </form>
           <div id="case-evidence-list" class="case-evidence-list"></div>
-          <div class="append-only-note"><b>Append-only</b><span>Ошибочную запись не удаляем молча: добавьте новую, противоречащую или уточняющую.</span></div>
+          <div class="append-only-note"><b>История только с добавлением</b><span>Ошибочную запись не удаляем молча: добавьте новую, противоречащую или уточняющую.</span></div>
         </aside>
       </div>
     </div>
@@ -356,25 +356,25 @@
 
   <dialog id="direct-dialog" class="sheet-dialog direct-dialog">
     <form id="direct-request-form">
-      <div class="modal-heading"><div><span class="eyebrow">Action gate · внешняя интеграция</span><h2>Источник метрик Директа</h2></div><button id="close-direct-request" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
-      <div class="boundary-callout"><strong>Только чтение отчёта.</strong><p>Маршрут принимает ограниченную спецификацию Reports и не содержит методов изменения кампаний. OAuth‑токен живёт только в памяти этой вкладки и не попадает в localStorage или аудит.</p></div>
-      <label><span>Режим</span><select id="direct-mode" name="mode"><option value="demo">Демонстрационные данные без подключения</option><option value="live">Живой read-only отчёт через stateless-маршрут</option></select></label>
+      <div class="modal-heading"><div><span class="eyebrow">Рубеж допуска · внешнее подключение</span><h2>Источник метрик Директа</h2></div><button id="close-direct-request" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
+      <div class="boundary-callout"><strong>Только чтение отчёта.</strong><p>Маршрут принимает ограниченную форму отчёта и не содержит способов изменения кампаний. OAuth‑токен живёт только в памяти этой вкладки и не попадает в локальное хранилище или аудит.</p></div>
+      <label><span>Режим</span><select id="direct-mode" name="mode"><option value="demo">Демонстрационные данные без подключения</option><option value="live">Реальный отчёт только для чтения через сервер без состояния</option></select></label>
       <label><span>Период</span><select name="period"><option value="14">14 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней — максимум прототипа</option></select></label>
       <div id="direct-live-fields" class="direct-live-fields" hidden>
-        <label><span>Serverless-маршрут</span><input name="endpoint" type="text" value="./api/yandex-direct/reports" readonly><small>Тот же HTTPS-origin; статический хостинг без функции вернёт ошибку подключения.</small></label>
+        <label><span>Маршрут серверной части</span><input name="endpoint" type="text" value="./api/yandex-direct/reports" readonly><small>Тот же защищённый адрес приложения; простой файловый хостинг без обработчика вернёт ошибку.</small></label>
         <label><span>OAuth-токен Директа</span><input name="token" type="password" autocomplete="off" spellcheck="false" placeholder="Не сохраняется и не журналируется"><small>Не вставляйте пароль Яндекса. Нужен только отзываемый OAuth-токен с доступом direct:api.</small></label>
-        <label><span>Client-Login, если требуется</span><input name="clientLogin" type="text" autocomplete="off" maxlength="255" placeholder="Логин клиента агентства — необязательно"></label>
+        <label><span>Логин клиента агентства (<code>Client-Login</code>), если требуется</span><input name="clientLogin" type="text" autocomplete="off" maxlength="255" placeholder="Необязательно"></label>
       </div>
-      <label class="consent-row"><input name="explicitRequest" type="checkbox" value="yes" required><span><b>Я явно запрашиваю получение read-only статистики</b><small>Разрешение действует на один запрос и не охватывает бюджет, ставки, кампании, объявления или отзывы.</small></span></label>
-      <label id="direct-token-consent" class="consent-row" hidden><input name="sessionToken" type="checkbox" value="yes"><span><b>Я понимаю маршрут токена</b><small>Токен будет передан ограниченному stateless-сервису и далее API Директа; приложение не может доказать отсутствие технических журналов хостинга.</small></span></label>
-      <ul class="connection-steps"><li><span>01</span>OAuth-приложение и одобренная заявка</li><li><span>02</span>Один явный запрос пользователя</li><li><span>03</span>Только Reports, период ≤ 90 дней</li><li><span>04</span>Никакого фонового опроса и записи</li></ul>
+      <label class="consent-row"><input name="explicitRequest" type="checkbox" value="yes" required><span><b>Я явно запрашиваю статистику только для чтения</b><small>Разрешение действует на один запрос и не охватывает бюджет, ставки, кампании, объявления или отзывы.</small></span></label>
+      <label id="direct-token-consent" class="consent-row" hidden><input name="sessionToken" type="checkbox" value="yes"><span><b>Я понимаю путь токена</b><small>Токен будет передан ограниченной серверной части без сохранения состояния и далее API Директа; приложение не может доказать отсутствие технических журналов хостинга.</small></span></label>
+      <ul class="connection-steps"><li><span>01</span>OAuth-приложение и одобренная заявка</li><li><span>02</span>Один явный запрос пользователя</li><li><span>03</span>Только отчёты, период ≤ 90 дней</li><li><span>04</span>Никакого фонового опроса и записи</li></ul>
       <div id="direct-dialog-result" class="direct-error" hidden></div>
       <button class="button button-primary full-button" type="submit">Получить метрики</button>
     </form>
   </dialog>
 
   <dialog id="install-dialog" class="sheet-dialog install-dialog">
-    <div class="modal-heading"><div><span class="eyebrow">Serverless PWA</span><h2>Установить MarketCloser</h2></div><button id="close-install" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
+    <div class="modal-heading"><div><span class="eyebrow">Устанавливаемое веб-приложение (PWA)</span><h2>Установить MarketCloser</h2></div><button id="close-install" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
     <p id="install-state" class="dialog-intro"></p>
     <div class="install-grid"><article><span>iPhone · Safari</span><b>Поделиться → На экран «Домой»</b><p>Интерфейс откроется как отдельное приложение и сможет использовать локальный кэш.</p></article><article><span>Mac · Safari / Chrome</span><b>Добавить в Dock / Установить</b><p>Получите отдельное окно; бизнес-профиль останется в хранилище этого устройства.</p></article></div>
     <div class="local-data-note"><strong>Рабочие данные приложения локальны</strong><p>Профиль, сценарий, кейсы отзывов, доказательства и журнал не отправляются автоматически. Первое открытие и обновления требуют HTTPS-хостинга, оператор которого может вести технические журналы.</p><button id="clear-local-profile" class="text-button danger-text" type="button">Удалить все локальные данные пилота</button></div>
@@ -387,7 +387,7 @@
       <div id="audit-counts" class="audit-count-grid"></div>
       <label><span>Состав файла</span><select name="exportMode"><option value="metadata" selected>Только метаданные, без текстов (рекомендуется)</option><option value="redacted">С текстом и эвристической маскировкой</option><option value="full">Полный локальный текст — повышенный риск</option></select></label>
       <label><span>Что разработчику важно понять</span><textarea name="developerNote" rows="5" maxlength="4000" placeholder="Что было удобно, где вы сомневались, чего не хватило?"></textarea></label>
-      <div class="audit-content-list"><strong>В файл входят</strong><span>состояния кейсов</span><span>ссылки доказательств по выбранному режиму</span><span>версии ответов</span><span>action-gate статусы</span><span>значимые события без записи клавиш</span></div>
+      <div class="audit-content-list"><strong>В файл входят</strong><span>состояния кейсов</span><span>ссылки доказательств по выбранному режиму</span><span>версии ответов</span><span>состояния рубежей допуска</span><span>значимые события без записи клавиш</span></div>
       <label class="consent-row"><input name="auditReviewed" type="checkbox" value="yes" required><span><b>Я понимаю, что должен проверить файл перед передачей</b><small>Автоматическая маскировка эвристическая и может пропустить чувствительный фрагмент.</small></span></label>
       <label class="consent-row"><input name="sharingAuthority" type="checkbox" value="yes" required><span><b>Я вправе передать выбранные данные получателю</b><small>Экспорт не означает согласие покупателей и не передаёт разработчику право публиковать ответы или использовать данные для иной цели.</small></span></label>
       <div id="audit-result" class="audit-result" hidden></div>
@@ -395,12 +395,13 @@
     </form>
   </dialog>
 
-  <script src="decision-core.js?v=6"></script>
-  <script src="adaptation-core.js?v=6"></script>
-  <script src="review-workflow-core.js?v=6"></script>
-  <script src="yandex-direct-core.js?v=6"></script>
-  <script src="app.js?v=6"></script>
-  <script src="pilot-shell.js?v=6"></script>
-  <script src="yandex-direct-adapter.js?v=6"></script>
+  <script src="decision-core.js?v=7"></script>
+  <script src="adaptation-core.js?v=7"></script>
+  <script src="terminology-core.js?v=7"></script>
+  <script src="review-workflow-core.js?v=7"></script>
+  <script src="yandex-direct-core.js?v=7"></script>
+  <script src="app.js?v=7"></script>
+  <script src="pilot-shell.js?v=7"></script>
+  <script src="yandex-direct-adapter.js?v=7"></script>
 </body>
 </html>

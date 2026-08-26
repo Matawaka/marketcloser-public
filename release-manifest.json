@@ -1,8 +1,8 @@
 {
   "documentType": "marketcloser.release-manifest",
   "schemaVersion": "1.1",
-  "releaseId": "marketcloser-pwa-0.5.0-20260826",
-  "version": "0.5.0",
+  "releaseId": "marketcloser-pwa-0.5.1-20260826",
+  "version": "0.5.1",
   "releaseDate": "2026-08-26",
   "distribution": "pwa-stateless-node-zip",
   "releaseStatus": "limited-public-stateless-pilot-pending-yandex-verification-and-direct-approval",
@@ -66,13 +66,13 @@
   "files": [
     {
       "path": "index.html",
-      "bytes": 50232,
-      "sha256": "db7ab8d0ce2379e9185352cad2cf129864185cb84f0ea13222c318dbd93cd65b"
+      "bytes": 50913,
+      "sha256": "ff8b0c9a4b86a3faf25f053fbe04cbb17f51ee17641367fde8ee490ff5586202"
     },
     {
       "path": "legal.html",
-      "bytes": 18985,
-      "sha256": "a26b2c5a64eaf7b94bbe48b8b52ab1100d92597d4feed76c4b1b9b2c28cb4b1d"
+      "bytes": 19942,
+      "sha256": "26a52ee91921e4d4c0ed272458282dc9680531723b1a867f8850ad20a6c4e82e"
     },
     {
       "path": "styles.css",
@@ -90,9 +90,14 @@
       "sha256": "9a5371a73c6dffc0c96b293b317cb3c1fb38f7aa819b1948521ba3869e0d7971"
     },
     {
+      "path": "terminology-core.js",
+      "bytes": 6471,
+      "sha256": "1e375922c5b0956b61091ef059acad3dcfa8494f3a375be2c2e8a61bdcf91b02"
+    },
+    {
       "path": "review-workflow-core.js",
-      "bytes": 24515,
-      "sha256": "53ef7ce3e2d4caf79c103e03f553eeafe89ad4d9be43e8870a3c5750e90c4cf6"
+      "bytes": 28232,
+      "sha256": "f4f2ee02f3e53aa32bb014fa983990457ae882a9201a62658ee2844f80436e5e"
     },
     {
       "path": "yandex-direct-core.js",
@@ -101,8 +106,8 @@
     },
     {
       "path": "yandex-direct-adapter.js",
-      "bytes": 11025,
-      "sha256": "407eb8746ef55098890eeeb0b783d2aa31b02a1df3f412d397939003aef141af"
+      "bytes": 11173,
+      "sha256": "e9d936de465cbe00e993c7b5101e779f95fefcde361f020728244178b924f92f"
     },
     {
       "path": "serverless/yandex-direct-reports-worker.mjs",
@@ -111,8 +116,8 @@
     },
     {
       "path": "serverless/README.ru.md",
-      "bytes": 2164,
-      "sha256": "f1db5f3fc7daccd582529dcdd050e04e484d315187f6fc484afef26bcb71f8c2"
+      "bytes": 2332,
+      "sha256": "ac3e90cc656a621eb5ec9715649745e505637b2aa4b791a7d79f469d4598888b"
     },
     {
       "path": "server.mjs",
@@ -121,18 +126,18 @@
     },
     {
       "path": "package.json",
-      "bytes": 691,
-      "sha256": "527e9ff9f24fb8b70288e4c70a6e4494be020218531793459e0d061385fe3ccb"
+      "bytes": 771,
+      "sha256": "a75b4c7bf3a1aa213caa9ec8f384532a41788a96004bc22fd38936104546143d"
     },
     {
       "path": "app.js",
-      "bytes": 32076,
-      "sha256": "9a440b3c439684443b1d12373f82ae963655b50b7eb7b474a959224b209229a9"
+      "bytes": 32332,
+      "sha256": "06ce11b9e11c0e806c57e03f99bbb6cf1d11020865aac6ec53797e332bd2abdc"
     },
     {
       "path": "pilot-shell.js",
-      "bytes": 6312,
-      "sha256": "d39fbba8e310ad6d8cea0e565f8f73a2cce77b653d9e5fb466db471f51077b35"
+      "bytes": 6375,
+      "sha256": "278e1d1fe9f4a95db919b085c08d5a2a8ae1f32bf2a7dbf87dd51a670c8580c7"
     },
     {
       "path": "manifest.webmanifest",
@@ -141,8 +146,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 1427,
-      "sha256": "77fa8a3826a639f78738bead3fc457294c261752475040d78a34ae304cc85686"
+      "bytes": 1459,
+      "sha256": "af3aedff1390a89204d03b41e485e909d29c1f462d9a620e9acd0aac99aae9ac"
     },
     {
       "path": "icon.svg",
@@ -156,8 +161,8 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 20774,
-      "sha256": "9511dbca905619e2fe92c605d412b92037957fc4800ad9c75fe7fae2cfdb6938"
+      "bytes": 22259,
+      "sha256": "e8d2458003a273a62d3ff9cf0fb8ce8a8c5b77924bf58900be7d02faa0020281"
     },
     {
       "path": "LICENSE.md",
@@ -176,38 +181,43 @@
     },
     {
       "path": "README.md",
-      "bytes": 2757,
-      "sha256": "22e6f43a924ac6efcb0b1170263fd48f53e51307d1a54d8e5324313a42a9bebf"
+      "bytes": 3219,
+      "sha256": "daa007859a13230f3fa62a48d8a22b5dc51331fad3cf51f0f5b295891deb8761"
+    },
+    {
+      "path": "TERMINOLOGY.ru.md",
+      "bytes": 5750,
+      "sha256": "ec9dd05b9d7f02b01f4b9a5cd2712b611fa3d1f548b29e4dd100eb751ea605f7"
     },
     {
       "path": "AUDIT.ru.md",
-      "bytes": 4168,
-      "sha256": "73ba6ddf977df6e2e30108a2ffd5364497bb6e4f773d6db0a4f23211b4b3f23d"
+      "bytes": 4356,
+      "sha256": "74aefab9148c793a2f9d5c2a53f924fc10e622b940da64a04029bf42e9990ead"
     },
     {
       "path": "INSTALL.ru.md",
-      "bytes": 7515,
-      "sha256": "6016dc4ccb4f420622bf6cfa88272e83e4f11fcded33bb64493a310186366034"
+      "bytes": 7737,
+      "sha256": "03a58b6aaad341ce82bcb59bb5d4c7156e6dc2869da850f896913b5f83df1e9f"
     },
     {
       "path": "HOSTING_DECISION.ru.md",
-      "bytes": 8137,
-      "sha256": "c4e5ea5749a048e71c2138f1f62bb44721c6cd14cafa346718c46f01065f45f4"
+      "bytes": 8571,
+      "sha256": "0df0bc78a451090be5ee8a502b62bee3d28ede5d34690bda786b735a963febd2"
     },
     {
       "path": "TIMEWEB_STATELESS_MIGRATION.ru.md",
-      "bytes": 4953,
-      "sha256": "a5ca2e24a46495c9803a7558cbceded4f6a1c81f460f86a28870f846ba538491"
+      "bytes": 5488,
+      "sha256": "4556bdc6dd206cf1bc2555a07ec28d843f437134ac0aecfc3c97091676f1ca88"
     },
     {
       "path": "RELEASE_COMPLIANCE.ru.md",
-      "bytes": 14173,
-      "sha256": "bf68d943bbea0d34cb17cc51af2a90fca80cbd69787fb4df63f775e92c2cf150"
+      "bytes": 14451,
+      "sha256": "86536dc957a578f084b1a8671561cae443dee62081399dfc3afe991666b5d962"
     },
     {
       "path": "README.ru.md",
-      "bytes": 15187,
-      "sha256": "d93f4d94db4575e20a0483e42b97f911cfa967d47388aced9ef4d5f08c7f11a3"
+      "bytes": 17710,
+      "sha256": "289b33017c171f1163189d06a2a73949edbc7f77a929dd6a52ea654621997c61"
     }
   ],
   "authority": {
