@@ -46,6 +46,16 @@ const workflow = require("./review-workflow-core.js");
   assert.equal(policyRisk.ready, false, "формальные риски модерации должны блокировать одобрение");
   assert.ok(policyRisk.issues.length >= 2);
 
+  const preActionBundle = await workflow.createPreActionBundle({
+    review,
+    text: approved.normalizedText,
+    evidenceRefs: [evidence.id],
+    checklist: { caseChecked: true, noPersonalData: true, authorityChecked: true, toneChecked: true, platformPolicyChecked: true, currentReviewChecked: true },
+    approvedAt: "2026-08-26T10:00:00.000Z",
+  });
+  assert.equal(await workflow.verifyAddressedDocument(preActionBundle), true);
+  assert.equal(preActionBundle.authority.platformPublicationAuthorized, false);
+
   const response = workflow.createResponse({
     id: "response-test-1",
     parentReviewId: review.id,
@@ -53,10 +63,85 @@ const workflow = require("./review-workflow-core.js");
     status: "user_approved",
     evidenceRefs: [evidence.id],
     checklist: { caseChecked: true, noPersonalData: true, authorityChecked: true, toneChecked: true, platformPolicyChecked: true, currentReviewChecked: true },
+    preActionBundle,
   });
   assert.equal(response.externalPublicationAuthorized, false);
   assert.equal(response.externalPublicationObserved, false);
   review.responses.push(response);
+
+  const admission = await workflow.authorizeCopy({
+    bundle: preActionBundle,
+    review,
+    response,
+    explicitConfirmation: true,
+    decidedAt: "2026-08-26T10:05:00.000Z",
+  });
+  assert.equal(admission.decision, "admissible");
+  assert.equal(admission.permit.oneShot, true);
+  assert.equal(admission.permit.authorityScope, "local_clipboard_copy_only");
+
+  const changedReview = JSON.parse(JSON.stringify(review));
+  changedReview.evidence.push(workflow.createEvidence({
+    id: "evidence-test-2",
+    createdAt: "2026-08-26T10:06:00.000Z",
+    type: "shift_log",
+    reference: "локальная запись",
+    finding: "contradicts",
+    note: "Добавлено после одобрения.",
+  }));
+  const changedAdmission = await workflow.authorizeCopy({
+    bundle: preActionBundle,
+    review: changedReview,
+    response: changedReview.responses[0],
+    explicitConfirmation: true,
+    decidedAt: "2026-08-26T10:06:00.000Z",
+  });
+  assert.equal(changedAdmission.decision, "denied");
+  assert.ok(changedAdmission.reasons.includes("state_or_evidence_changed"));
+
+  const expiredAdmission = await workflow.authorizeCopy({
+    bundle: preActionBundle,
+    review,
+    response,
+    explicitConfirmation: true,
+    decidedAt: "2026-08-26T10:16:00.000Z",
+  });
+  assert.equal(expiredAdmission.decision, "denied");
+  assert.ok(expiredAdmission.reasons.includes("approval_horizon_expired"));
+
+  const lifecycle = await workflow.closeCopyLifecycle({
+    admission,
+    executedAt: "2026-08-26T10:05:30.000Z",
+    succeeded: true,
+  });
+  assert.equal(lifecycle.phases.execute.permitConsumed, true);
+  assert.equal(lifecycle.phases.observe.platformPublicationObserved, false);
+  assert.equal(lifecycle.phases.close.successorActionAuthorized, false);
+  assert.equal(await workflow.verifyAddressedDocument(lifecycle), true);
+
+  const copiedResponse = workflow.createResponse({
+    id: "response-test-2",
+    parentReviewId: review.id,
+    text: response.text,
+    status: "copied_for_manual_publication",
+    evidenceRefs: response.evidenceRefs,
+    checklist: response.checklist,
+    copiedAt: "2026-08-26T10:05:30.000Z",
+    supersedesResponseId: response.id,
+    actionAdmission: admission,
+    actionLifecycle: lifecycle,
+  });
+  review.responses.push(copiedResponse);
+
+  const replayAdmission = await workflow.authorizeCopy({
+    bundle: preActionBundle,
+    review,
+    response,
+    explicitConfirmation: true,
+    decidedAt: "2026-08-26T10:06:00.000Z",
+  });
+  assert.equal(replayAdmission.decision, "denied");
+  assert.ok(replayAdmission.reasons.includes("response_is_not_current_successor"));
 
   const event = workflow.createEvent("response_approved", {
     reviewId: review.id,
@@ -80,10 +165,18 @@ const workflow = require("./review-workflow-core.js");
   assert.equal(audit.authority.automaticallyTransmitted, false);
   assert.equal(audit.authority.externalPublicationAuthorized, false);
   assert.equal(audit.authority.legalNoticeVersion, "2026-08-26.v4");
+  assert.equal(audit.app.localFirst, true);
+  assert.equal(audit.app.backendProfile, "bounded-stateless");
+  assert.equal(audit.app.persistentServerState, false);
+  assert.equal("serverless" in audit.app, false);
   assert.equal(audit.cases[0].responses[0].checklist.platformPolicyChecked, true);
+  assert.equal(audit.schemaVersion, "0.3");
+  assert.equal(audit.cases[0].responses[1].actionLifecycle.phases.close.successorState, "copied_not_published");
 
   const finalized = await workflow.finalizeAudit(audit);
   assert.match(finalized.integrity.digest, /^[a-f0-9]{64}$/u);
+  assert.match(finalized.events[0].commitment.digest, /^[a-f0-9]{64}$/u);
+  assert.equal(finalized.events[0].commitment.semanticsProven, false);
 
   const metadata = workflow.buildAudit({ reviews: [review], events: [event], exportMode: "metadata" });
   assert.equal("reviewText" in metadata.cases[0], false);

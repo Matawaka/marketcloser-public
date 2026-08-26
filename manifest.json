@@ -5,11 +5,11 @@
   "work": {
     "title": "MarketCloser / Yandex local resilience pilot",
     "work_id": "urn:uu-aap:work:marketcloser-yandex:000001",
-    "edition_id": "2026.08-prototype.7",
+    "edition_id": "2026.08-prototype.8",
     "language": "ru",
     "publication_date": "2026-08-26",
-    "artifact_type": "static-decision-support-prototype",
-    "notes": "Preliminary installable PWA with a demo dashboard and an opt-in read-only Yandex Direct Reports connector. It is not a Yandex product, certification, legal opinion or authorization to change external systems. Live access remains disabled until a same-origin stateless function, an approved OAuth application and user authorization exist."
+    "artifact_type": "local-first-decision-support-prototype",
+    "notes": "Installable PWA with a bounded stateless Yandex Direct Reports connector and a machine-bound local review-response lifecycle. It is not a Yandex product, certification, legal opinion or authorization to change external systems. The proxy remains disabled pending human Yandex verification, Direct API approval and a fresh user gate."
   },
   "actors": [
     {
@@ -75,7 +75,7 @@
       "actor_id": "human:requester",
       "scope": "publication_authorization",
       "status": "accepted",
-      "limitations": "Authorization includes implementation of an opt-in read-only Reports connector. It excludes enabling a live OAuth connection without a new user gate, write access, store submission, paid-domain purchase, auto-deploy and publication of user audit files."
+      "limitations": "Authorization includes implementation of an opt-in read-only Reports connector and a bounded local copy lifecycle. It excludes enabling the live proxy without a new user gate, write access, store submission, paid-domain purchase, auto-deploy and publication of user audit files."
     },
     {
       "actor_id": "human:requester",
@@ -138,7 +138,7 @@
       {
         "dimension": "review_response_workflow",
         "governance": "human_approval_with_local_evidence_ledger",
-        "summary": "The assistant proposes a reply, while the application user records the evidence basis, reviews every approval check and alone decides whether to copy text for manual publication. Copying is not a publication receipt."
+        "summary": "The assistant proposes a reply, while the application user records evidence and reviews every approval check. Approval is content-addressed for 15 minutes; copy authorization fails closed after state change, expiry or a prior successor. Clipboard acknowledgment is not a paste or publication receipt."
       }
     ],
     "concepts": [
@@ -181,6 +181,14 @@
         "decision_note": "Approval and manual copying are represented as separate local states; neither claims a Yandex write receipt or customer visibility.",
         "epistemic_status": "asserted",
         "evidence_refs": ["evidence:review-workflow-core", "evidence:audit-contract"]
+      },
+      {
+        "concept_id": "concept:approval-does-not-survive-state-change",
+        "label": "Одобрение не переживает изменение состояния",
+        "origin_class": "core_derived",
+        "decision_note": "The approved review, evidence set, checklist and response text are bound to a short-lived pre-action bundle. State change, expiry or a completed attempt requires a fresh human gate.",
+        "epistemic_status": "asserted",
+        "evidence_refs": ["evidence:review-workflow-core", "evidence:uu-aap-bounded-execution", "evidence:uu-aap-event-hash-minimalism"]
       }
     ],
     "decision_trace": [
@@ -209,6 +217,12 @@
         "evidence_refs": ["evidence:review-workflow-core", "evidence:audit-schema", "evidence:pilot-interface-contract"]
       },
       {
+        "decision_id": "decision:bounded-local-copy-lifecycle",
+        "summary": "Response approval creates a short-lived pre-action evidence bundle. A fresh human confirmation revalidates the exact state before a one-shot clipboard invocation, and both success and failure close into a successor state without platform-publication authority.",
+        "evidence_class": "E0",
+        "evidence_refs": ["evidence:review-workflow-core", "evidence:audit-schema", "evidence:uu-aap-bounded-execution", "evidence:uu-aap-event-hash-minimalism"]
+      },
+      {
         "decision_id": "decision:manual-audit-export",
         "summary": "Pilot feedback is downloaded as a user-reviewed JSON file with selectable privacy scope and SHA-256; no automatic transmission is performed.",
         "evidence_class": "E0",
@@ -221,8 +235,8 @@
         "evidence_refs": ["evidence:legal-notice", "evidence:release-compliance", "evidence:yandex-review-response-rules"]
       },
       {
-        "decision_id": "decision:independent-static-host-candidate",
-        "summary": "The publisher selected a separate public repository and authorized Timeweb Cloud App Platform for a limited static HTTPS pilot. Credentials remain human-controlled; no paid domain, auto-deploy or Yandex integration is authorized.",
+        "decision_id": "decision:bounded-stateless-host",
+        "summary": "The publisher authorized a minimal Timeweb stateless backend and one Yandex OAuth client. Credentials remain human-controlled; the Direct proxy, paid domain, auto-deploy and platform write operations remain unauthorized or disabled.",
         "evidence_class": "E1",
         "evidence_refs": ["evidence:hosting-decision"]
       }
@@ -347,6 +361,18 @@
         "description": "Repository sustainability invariants K2, K3 and K10.",
         "availability": "public_web",
         "url": "https://github.com/Matawaka/uu-aap/blob/main/schemas/sustainability/v0.1/sustainability-kernel.json"
+      },
+      {
+        "evidence_id": "evidence:uu-aap-bounded-execution",
+        "description": "Reusable prepare-authorize-execute-observe-close lifecycle and no-carry-forward boundary.",
+        "availability": "repository",
+        "path": "../../protocols/integration/execution-lifecycle/v0.1/README.md"
+      },
+      {
+        "evidence_id": "evidence:uu-aap-event-hash-minimalism",
+        "description": "Event hash commitment without full surveillance or semantic escalation.",
+        "availability": "repository",
+        "path": "../../protocols/integration/event-hash-minimalism/v0.1/README.md"
       }
     ]
   },

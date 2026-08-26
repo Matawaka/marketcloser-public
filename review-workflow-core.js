@@ -87,7 +87,7 @@
   }
 
   function createResponse(raw = {}) {
-    const status = ["draft", "user_approved", "copied_for_manual_publication"].includes(raw.status) ? raw.status : "draft";
+    const status = ["draft", "user_approved", "approval_invalidated", "copy_in_progress", "copied_for_manual_publication", "copy_failed"].includes(raw.status) ? raw.status : "draft";
     return {
       id: raw.id || makeId("response"),
       parentReviewId: clean(raw.parentReviewId, 120),
@@ -101,6 +101,9 @@
       externalPublicationObserved: false,
       copiedAt: raw.copiedAt || null,
       supersedesResponseId: raw.supersedesResponseId || null,
+      preActionBundle: raw.preActionBundle || null,
+      actionAdmission: raw.actionAdmission || null,
+      actionLifecycle: raw.actionLifecycle || null,
     };
   }
 
@@ -181,13 +184,16 @@
         externalPublicationObserved: item.externalPublicationObserved,
         copiedAt: item.copiedAt,
         supersedesResponseId: item.supersedesResponseId,
+        preActionBundle: item.preActionBundle || null,
+        actionAdmission: item.actionAdmission || null,
+        actionLifecycle: item.actionLifecycle || null,
       })),
     };
     if (mode !== "metadata") base.reviewText = mode === "full" ? review.text : redactText(review.text);
     return JSON.parse(JSON.stringify(base));
   }
 
-  function buildAudit({ reviews = [], events = [], profile = null, scenario = null, exportMode = "redacted", developerNote = "", appVersion = "0.2" } = {}) {
+  function buildAudit({ reviews = [], events = [], profile = null, scenario = null, exportMode = "redacted", developerNote = "", appVersion = "0.5.0-pilot" } = {}) {
     const mode = ["redacted", "metadata", "full"].includes(exportMode) ? exportMode : "redacted";
     const cases = reviews.map((review) => exportCase(ensureCase(review), mode));
     const counts = cases.reduce((acc, item) => {
@@ -198,10 +204,10 @@
     }, { reviews: cases.length, evidence: 0, responses: 0, approvedResponses: 0, events: events.length });
     return {
       documentType: "marketcloser.pilot-audit",
-      schemaVersion: "0.2",
+      schemaVersion: "0.3",
       generatedAt: nowIso(),
       exportMode: mode,
-      app: { name: "MarketCloser", version: appVersion, architectureProfile: "UU-AAP/T-inspired", serverless: true },
+      app: { name: "MarketCloser", version: appVersion, architectureProfile: "UU-AAP/T + bounded local action", localFirst: true, backendProfile: "bounded-stateless", persistentServerState: false },
       purpose: "User-reviewed pilot feedback for the developer; not a platform publication receipt or truth certification.",
       privacyNotice: mode === "full" ? "Full local text included by explicit user choice." : mode === "metadata" ? "Review and response text omitted." : "Common contact patterns redacted; the user must still review the file before sharing.",
       counts,
@@ -218,6 +224,7 @@
       },
       unresolved: [
         "The application does not verify that a copied response was published in Yandex.",
+        "A successful Clipboard API call does not prove that the text was pasted or published.",
         "User-entered evidence references are not independently verified by the pilot.",
         "Redaction is heuristic and requires user review before sharing."
       ],
@@ -233,21 +240,230 @@
     return JSON.stringify(value);
   }
 
-  async function finalizeAudit(audit) {
-    const copy = JSON.parse(JSON.stringify(audit));
-    copy.integrity.digest = null;
-    const canonical = canonicalStringify(copy);
-    let digest;
+  async function sha256Canonical(value) {
+    const canonical = typeof value === "string" ? value : canonicalStringify(value);
     if (typeof crypto !== "undefined" && crypto.subtle) {
       const bytes = new TextEncoder().encode(canonical);
       const hash = await crypto.subtle.digest("SHA-256", bytes);
-      digest = [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-    } else if (typeof require === "function") {
-      digest = require("node:crypto").createHash("sha256").update(canonical).digest("hex");
-    } else {
-      throw new Error("SHA-256 is unavailable in this environment");
+      return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
     }
-    copy.integrity.digest = digest;
+    if (typeof require === "function") return require("node:crypto").createHash("sha256").update(canonical).digest("hex");
+    throw new Error("SHA-256 is unavailable in this environment");
+  }
+
+  function approvalProjection(review, responseLike) {
+    const evidenceRefs = Array.isArray(responseLike.evidenceRefs) ? [...new Set(responseLike.evidenceRefs)].sort() : [];
+    const evidence = (review.evidence || []).map((item) => ({
+      id: item.id,
+      createdAt: item.createdAt,
+      type: item.type,
+      reference: item.reference,
+      finding: item.finding,
+      note: item.note,
+      epistemicStatus: item.epistemicStatus,
+      independentlyVerified: item.independentlyVerified,
+    }));
+    return {
+      review: {
+        id: review.id,
+        date: review.date,
+        rating: review.rating,
+        text: review.text,
+        epistemicStatus: review.epistemicStatus,
+      },
+      evidence,
+      response: {
+        text: clean(responseLike.text, 2_000),
+        evidenceRefs,
+        checklist: responseLike.checklist || {},
+      },
+    };
+  }
+
+  async function addressDocument(document) {
+    const copy = JSON.parse(JSON.stringify(document));
+    copy.integrity = { algorithm: "SHA-256", scope: "canonical document with integrity.digest omitted", digest: null };
+    copy.integrity.digest = await sha256Canonical(copy);
+    return copy;
+  }
+
+  async function verifyAddressedDocument(document) {
+    if (!document?.integrity?.digest) return false;
+    const copy = JSON.parse(JSON.stringify(document));
+    const expected = copy.integrity.digest;
+    copy.integrity.digest = null;
+    return expected === await sha256Canonical(copy);
+  }
+
+  async function createPreActionBundle({ review, text, evidenceRefs = [], checklist = {}, approvedAt, validityMs = 15 * 60_000 } = {}) {
+    const createdAt = approvedAt || nowIso();
+    const createdMs = Date.parse(createdAt);
+    if (!review || !Number.isFinite(createdMs)) throw new Error("A review and valid approval time are required");
+    const boundedValidity = Math.min(30 * 60_000, Math.max(60_000, Number(validityMs) || 15 * 60_000));
+    const response = { text, evidenceRefs, checklist };
+    const stateHash = await sha256Canonical(approvalProjection(review, response));
+    const target = {
+      operation: "clipboard.writeText",
+      reviewId: String(review.id),
+      responseHash: await sha256Canonical(clean(text, 2_000)),
+      predecessorStateHash: stateHash,
+      authorityScope: "local_clipboard_copy_only",
+    };
+    const targetHash = await sha256Canonical(target);
+    return addressDocument({
+      documentType: "marketcloser.pre-action-evidence-bundle",
+      schemaVersion: "0.1",
+      bundleId: makeId("bundle"),
+      createdAt,
+      authorizationMustOccurBy: new Date(createdMs + boundedValidity).toISOString(),
+      subject: { reviewId: String(review.id), responseStatus: "user_approved" },
+      stateEvidence: {
+        algorithm: "SHA-256",
+        contentHash: stateHash,
+        evidenceRefs: [...new Set(evidenceRefs.map((item) => clean(item, 120)))].sort(),
+        epistemicStatus: "user_reviewed_not_independently_verified",
+      },
+      intent: {
+        capturedBy: "explicit_user_approval_click",
+        scope: "approve_response_content_for_possible_manual_use",
+      },
+      authority: {
+        actor: "application_user",
+        scope: "response_content_approval_only",
+        platformPublicationAuthorized: false,
+      },
+      target: { ...target, bindingHash: targetHash },
+      nextPhase: "authorize",
+      nonEffects: [
+        "bundle_created != clipboard_write",
+        "response_approved != platform_publication",
+        "approval_now != future_authority",
+      ],
+    });
+  }
+
+  async function authorizeCopy({ bundle, review, response, explicitConfirmation = false, decidedAt } = {}) {
+    const decisionTime = decidedAt || nowIso();
+    const decisionMs = Date.parse(decisionTime);
+    const reasons = [];
+    if (!bundle || !review || !response) reasons.push("missing_pre_action_evidence");
+    if (bundle && !(await verifyAddressedDocument(bundle))) reasons.push("bundle_integrity_invalid");
+    if (response?.status !== "user_approved") reasons.push("response_not_in_approved_state");
+    const latest = review?.responses?.[review.responses.length - 1];
+    if (!latest || latest.id !== response?.id) reasons.push("response_is_not_current_successor");
+    if (!explicitConfirmation) reasons.push("fresh_human_confirmation_missing");
+    const horizonMs = Date.parse(bundle?.authorizationMustOccurBy || "");
+    if (!Number.isFinite(decisionMs) || !Number.isFinite(horizonMs) || decisionMs > horizonMs) reasons.push("approval_horizon_expired");
+
+    let currentStateHash = null;
+    if (review && response) {
+      currentStateHash = await sha256Canonical(approvalProjection(review, response));
+      if (currentStateHash !== bundle?.stateEvidence?.contentHash) reasons.push("state_or_evidence_changed");
+      const responseHash = await sha256Canonical(clean(response.text, 2_000));
+      if (responseHash !== bundle?.target?.responseHash) reasons.push("response_target_changed");
+    }
+
+    if (reasons.length) {
+      return addressDocument({
+        documentType: "marketcloser.authorize-admission",
+        schemaVersion: "0.1",
+        admissionId: makeId("admission"),
+        decidedAt: decisionTime,
+        decision: "denied",
+        reasons: [...new Set(reasons)],
+        bundleHash: bundle?.integrity?.digest || null,
+        currentStateHash,
+        permit: null,
+        nextPhase: "stop",
+        nonEffects: ["denial != execute", "denial != authority_creation"],
+      });
+    }
+
+    const permitExpiresAt = new Date(Math.min(decisionMs + 60_000, horizonMs)).toISOString();
+    return addressDocument({
+      documentType: "marketcloser.authorize-admission",
+      schemaVersion: "0.1",
+      admissionId: makeId("admission"),
+      decidedAt: decisionTime,
+      decision: "admissible",
+      reasons: [],
+      bundleHash: bundle.integrity.digest,
+      currentStateHash,
+      permit: {
+        permitId: makeId("permit"),
+        operation: "clipboard.writeText",
+        targetBindingHash: bundle.target.bindingHash,
+        predecessorStateHash: bundle.stateEvidence.contentHash,
+        oneShot: true,
+        consumed: false,
+        expiresAt: permitExpiresAt,
+        authorityScope: "local_clipboard_copy_only",
+      },
+      nextPhase: "execute",
+      nonEffects: ["authorize_admission != clipboard_write", "clipboard_authority != platform_publication_authority"],
+    });
+  }
+
+  async function closeCopyLifecycle({ admission, executedAt, succeeded = false, method = "clipboard_api", failureClass = null } = {}) {
+    const observedAt = executedAt || nowIso();
+    const observedMs = Date.parse(observedAt);
+    if (!admission || !(await verifyAddressedDocument(admission))) throw new Error("Copy admission integrity is invalid");
+    if (admission.decision !== "admissible" || !admission.permit || admission.permit.consumed) throw new Error("Copy admission is not executable");
+    if (!Number.isFinite(observedMs) || observedMs < Date.parse(admission.decidedAt) || observedMs > Date.parse(admission.permit.expiresAt)) throw new Error("Copy permit expired or execution time is invalid");
+    return addressDocument({
+      documentType: "marketcloser.bounded-action-lifecycle",
+      schemaVersion: "0.1",
+      lifecycleId: makeId("lifecycle"),
+      admissionHash: admission.integrity.digest,
+      targetBindingHash: admission.permit.targetBindingHash,
+      phases: {
+        execute: {
+          executedAt: observedAt,
+          operation: admission.permit.operation,
+          method,
+          invocationEmitted: true,
+          permitConsumed: true,
+          succeeded: Boolean(succeeded),
+          failureClass: succeeded ? null : clean(failureClass || "clipboard_api_rejected", 120),
+        },
+        observe: {
+          observedAt,
+          browserAcknowledgedClipboardWrite: Boolean(succeeded),
+          pasteObserved: false,
+          platformPublicationObserved: false,
+        },
+        close: {
+          closedAt: observedAt,
+          scopeExhausted: true,
+          successorState: succeeded ? "copied_not_published" : "copy_failed_not_published",
+          successorActionAuthorized: false,
+        },
+      },
+      nonEffects: [
+        "clipboard_success != paste_observed",
+        "clipboard_success != platform_publication",
+        "closed_scope != future_authority",
+      ],
+    });
+  }
+
+  async function finalizeAudit(audit) {
+    const copy = JSON.parse(JSON.stringify(audit));
+    copy.events = await Promise.all((copy.events || []).map(async (event) => {
+      const committed = { ...event };
+      delete committed.commitment;
+      return {
+        ...committed,
+        commitment: {
+          algorithm: "SHA-256",
+          digest: await sha256Canonical(committed),
+          payloadRetention: copy.exportMode === "full" ? "local" : "selective",
+          semanticsProven: false,
+        },
+      };
+    }));
+    copy.integrity.digest = null;
+    copy.integrity.digest = await sha256Canonical(copy);
     return copy;
   }
 
@@ -264,6 +480,10 @@
     redactText,
     buildAudit,
     canonicalStringify,
+    createPreActionBundle,
+    authorizeCopy,
+    closeCopyLifecycle,
+    verifyAddressedDocument,
     finalizeAudit,
   };
 });

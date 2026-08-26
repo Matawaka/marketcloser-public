@@ -1,8 +1,8 @@
 {
   "documentType": "marketcloser.release-manifest",
   "schemaVersion": "1.1",
-  "releaseId": "marketcloser-pwa-0.4.0-20260826",
-  "version": "0.4.0",
+  "releaseId": "marketcloser-pwa-0.5.0-20260826",
+  "version": "0.5.0",
   "releaseDate": "2026-08-26",
   "distribution": "pwa-stateless-node-zip",
   "releaseStatus": "limited-public-stateless-pilot-pending-yandex-verification-and-direct-approval",
@@ -66,8 +66,8 @@
   "files": [
     {
       "path": "index.html",
-      "bytes": 50068,
-      "sha256": "f6ea7ae31c390ea865d0b857c6bc59a5f888f7c6966f9331f262f6995ab8dc47"
+      "bytes": 50232,
+      "sha256": "db7ab8d0ce2379e9185352cad2cf129864185cb84f0ea13222c318dbd93cd65b"
     },
     {
       "path": "legal.html",
@@ -91,8 +91,8 @@
     },
     {
       "path": "review-workflow-core.js",
-      "bytes": 15046,
-      "sha256": "4a72512cbf0751366534d60374d0b1bf371db1de5a2e2e8b5c4df627505250fb"
+      "bytes": 24515,
+      "sha256": "53ef7ce3e2d4caf79c103e03f553eeafe89ad4d9be43e8870a3c5750e90c4cf6"
     },
     {
       "path": "yandex-direct-core.js",
@@ -122,12 +122,12 @@
     {
       "path": "package.json",
       "bytes": 691,
-      "sha256": "5377d2862d0875c304d99d8fb33ebeff8b33f31c01ca1c02a8fdc6d0e1bf1c7a"
+      "sha256": "527e9ff9f24fb8b70288e4c70a6e4494be020218531793459e0d061385fe3ccb"
     },
     {
       "path": "app.js",
-      "bytes": 27206,
-      "sha256": "79d22e6634d1b638439487fbd7e7f78e4f9eb69843dfb4e140a5908d9d20771e"
+      "bytes": 32076,
+      "sha256": "9a440b3c439684443b1d12373f82ae963655b50b7eb7b474a959224b209229a9"
     },
     {
       "path": "pilot-shell.js",
@@ -142,7 +142,7 @@
     {
       "path": "sw.js",
       "bytes": 1427,
-      "sha256": "83932d95762cfab402c9613d0a6ff1b21b14efb591ea44b58c7f00652910348e"
+      "sha256": "77fa8a3826a639f78738bead3fc457294c261752475040d78a34ae304cc85686"
     },
     {
       "path": "icon.svg",
@@ -151,13 +151,13 @@
     },
     {
       "path": "audit.schema.json",
-      "bytes": 2308,
-      "sha256": "599389670b95d851f58a39b88f9f8070b7571595db15f10a81bda290c7ff79ae"
+      "bytes": 3109,
+      "sha256": "300e0c2244634f0818f41a2adbbf712c3ce0b1e4e840d811c272aa7c7ed1b871"
     },
     {
       "path": "manifest.json",
-      "bytes": 18883,
-      "sha256": "d93600b454708854c77517e32ed129e96a5818d6f3112536dbfb80ae56320988"
+      "bytes": 20774,
+      "sha256": "9511dbca905619e2fe92c605d412b92037957fc4800ad9c75fe7fae2cfdb6938"
     },
     {
       "path": "LICENSE.md",
@@ -177,17 +177,17 @@
     {
       "path": "README.md",
       "bytes": 2757,
-      "sha256": "6bd018d23ff6eb5ef253e29fa78df6245778ccc34470dce67460b92e1dedd81f"
+      "sha256": "22e6f43a924ac6efcb0b1170263fd48f53e51307d1a54d8e5324313a42a9bebf"
     },
     {
       "path": "AUDIT.ru.md",
-      "bytes": 3672,
-      "sha256": "739fa831fbdb03ef1af5630c1a0cf1a677059d992c361f4da08eedfa8eba43ff"
+      "bytes": 4168,
+      "sha256": "73ba6ddf977df6e2e30108a2ffd5364497bb6e4f773d6db0a4f23211b4b3f23d"
     },
     {
       "path": "INSTALL.ru.md",
       "bytes": 7515,
-      "sha256": "3d941bdb434db9900fa7d88a9d4d16d81e0010ff851d117e1c9e01f158607106"
+      "sha256": "6016dc4ccb4f420622bf6cfa88272e83e4f11fcded33bb64493a310186366034"
     },
     {
       "path": "HOSTING_DECISION.ru.md",
@@ -206,8 +206,8 @@
     },
     {
       "path": "README.ru.md",
-      "bytes": 14518,
-      "sha256": "ffe632febbfa077ca5c528f8014d265680281c81aac7b564f92b9fca03aa3eaa"
+      "bytes": 15187,
+      "sha256": "d93f4d94db4575e20a0483e42b97f911cfa967d47388aced9ef4d5f08c7f11a3"
     }
   ],
   "authority": {

@@ -7,7 +7,7 @@
   const REVIEW_CASES_KEY = "marketcloser.review-cases.v2";
   const AUDIT_EVENTS_KEY = "marketcloser.audit-events.v2";
   const PROFILE_KEY = "marketcloser.profile.v1";
-  const APP_VERSION = "0.4.0-pilot";
+  const APP_VERSION = "0.5.0-pilot";
   const MAX_AUDIT_EVENTS = 2_000;
   const currency = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", maximumFractionDigits: 0 });
   const integer = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
@@ -28,6 +28,7 @@
     activeReviewId: null,
     reviews: (Array.isArray(storedReviews) ? storedReviews : demoReviews).map(workflow.ensureCase),
     auditEvents: Array.isArray(storedEvents) ? storedEvents : [],
+    copyPending: false,
   };
 
   function readStored(key, fallback) {
@@ -139,13 +140,17 @@
   }
 
   function latestApprovedResponse(review) {
-    return [...review.responses].reverse().find((response) => ["user_approved", "copied_for_manual_publication"].includes(response.status)) || null;
+    const latest = latestResponse(review);
+    return latest?.status === "user_approved" && latest.preActionBundle ? latest : null;
   }
 
   function caseLabel(review) {
     const latest = latestResponse(review);
     if (!latest) return { text: "нет ответа", tone: "observed" };
     if (latest.status === "copied_for_manual_publication") return { text: "скопирован, не опубликован", tone: "copied" };
+    if (latest.status === "copy_failed") return { text: "копирование не подтверждено", tone: "draft" };
+    if (latest.status === "copy_in_progress") return { text: "попытка не закрыта", tone: "draft" };
+    if (latest.status === "approval_invalidated") return { text: "одобрение устарело", tone: "draft" };
     if (latest.status === "user_approved") return { text: "одобрен пользователем", tone: "approved" };
     return { text: "черновик", tone: "draft" };
   }
@@ -212,11 +217,11 @@
   }
 
   function responseStatusText(status) {
-    return ({ draft: "черновик", user_approved: "одобрен пользователем", copied_for_manual_publication: "скопирован вручную — публикация не подтверждена" })[status] || status;
+    return ({ draft: "черновик", user_approved: "одобрен пользователем", approval_invalidated: "одобрение закрыто изменением состояния — требуется новое решение", copy_in_progress: "разрешение потреблено, результат попытки ещё не закрыт", copied_for_manual_publication: "скопирован вручную — публикация не подтверждена", copy_failed: "попытка копирования не подтверждена — требуется новое одобрение" })[status] || status;
   }
 
   function renderResponseHistory(review) {
-    $("#response-history").innerHTML = review.responses.length ? review.responses.map((response, index) => `<article class="thread-message company-message"><div class="thread-avatar">Б</div><div><span>Версия ${index + 1} · ${new Date(response.createdAt).toLocaleString("ru-RU")}</span><p>${escapeHtml(response.text)}</p><small>${responseStatusText(response.status)} · доказательств: ${response.evidenceRefs.length} · внешнее действие: не авторизовано</small></div></article>`).join("") : `<p class="empty-state">Ответов пока нет. Предложение помощника не становится ответом компании до проверки пользователя.</p>`;
+    $("#response-history").innerHTML = review.responses.length ? review.responses.map((response, index) => `<article class="thread-message company-message"><div class="thread-avatar">Б</div><div><span>Версия ${index + 1} · ${new Date(response.createdAt).toLocaleString("ru-RU")}</span><p>${escapeHtml(response.text)}</p><small>${responseStatusText(response.status)} · доказательств: ${response.evidenceRefs.length} · ${response.preActionBundle ? "UU-AAP gate связан" : "gate не создан"} · публикация: не авторизована</small></div></article>`).join("") : `<p class="empty-state">Ответов пока нет. Предложение помощника не становится ответом компании до проверки пользователя.</p>`;
   }
 
   function evidenceFindingText(finding) {
@@ -256,7 +261,7 @@
     }
     const approved = latestApprovedResponse(review);
     $("#copy-approved-response").disabled = !approved;
-    $("#copy-approved-response").textContent = approved ? "Скопировать одобренный ответ для ручной публикации" : "Сначала одобрите ответ";
+    $("#copy-approved-response").textContent = approved ? "Скопировать одобренный ответ · разрешение 15 мин" : "Сначала одобрите текущую версию";
     validateActiveCandidate();
   }
 
@@ -269,7 +274,7 @@
     $("#review-case-dialog").showModal();
   }
 
-  function appendResponse(status) {
+  async function appendResponse(status) {
     const review = activeReview();
     if (!review) return null;
     const text = $("#response-candidate").value.trim();
@@ -278,12 +283,23 @@
       return null;
     }
     const previous = latestResponse(review);
-    const response = workflow.createResponse({ parentReviewId: review.id, text, status, evidenceRefs: review.evidence.map((item) => item.id), checklist: status === "draft" ? {} : collectChecklist(), supersedesResponseId: previous?.id || null });
+    const evidenceRefs = review.evidence.map((item) => item.id);
+    const checklist = status === "draft" ? {} : collectChecklist();
+    let preActionBundle = null;
+    if (status === "user_approved") {
+      try {
+        preActionBundle = await workflow.createPreActionBundle({ review, text, evidenceRefs, checklist });
+      } catch (_error) {
+        $("#approval-issues").innerHTML = `<span>Не удалось криптографически связать состояние кейса. Одобрение остановлено.</span>`;
+        return null;
+      }
+    }
+    const response = workflow.createResponse({ parentReviewId: review.id, text, status, evidenceRefs, checklist, preActionBundle, supersedesResponseId: previous?.id || null });
     review.responses.push(response);
     review.caseStatus = status === "draft" ? "drafted" : "user_approved";
     if (status !== "draft") $$("#review-case-dialog .approval-checklist input").forEach((input) => { input.checked = false; });
     persistCases();
-    recordEvent(status === "draft" ? "response_version_saved" : "response_approved", { reviewId: review.id, responseId: response.id, status, textLength: response.text.length, evidenceCount: response.evidenceRefs.length });
+    recordEvent(status === "draft" ? "response_version_saved" : "response_approved", { reviewId: review.id, responseId: response.id, status, textLength: response.text.length, evidenceCount: response.evidenceRefs.length, preActionBundleHash: preActionBundle?.integrity?.digest || null, externalPublicationAuthorized: false });
     renderCase(review, true);
     renderReviews();
     return response;
@@ -374,33 +390,81 @@
   });
   $("#response-candidate").addEventListener("input", validateActiveCandidate);
   $$("#review-case-dialog .approval-checklist input").forEach((input) => input.addEventListener("change", validateActiveCandidate));
-  $("#save-response-draft").addEventListener("click", () => appendResponse("draft"));
-  $("#approve-response").addEventListener("click", () => {
+  $("#save-response-draft").addEventListener("click", () => { void appendResponse("draft"); });
+  $("#approve-response").addEventListener("click", async () => {
     const validation = validateActiveCandidate();
-    if (validation.ready) appendResponse("user_approved");
+    if (validation.ready) await appendResponse("user_approved");
   });
   $("#copy-approved-response").addEventListener("click", async () => {
+    if (state.copyPending) return;
     const review = activeReview();
     const approved = review && latestApprovedResponse(review);
     if (!approved) return;
     const rechecked = window.confirm("Перед копированием откройте актуальный отзыв в Яндекс Бизнесе. Подтвердите, что текст отзыва не изменился, вы вправе отвечать от имени компании и ответ всё ещё соответствует действующим правилам.");
     if (!rechecked) return;
-    try {
-      await navigator.clipboard.writeText(approved.text);
-    } catch (_error) {
-      $("#response-candidate").focus();
-      $("#response-candidate").select();
-      setText("#copy-approved-response", "Выделено — скопируйте вручную");
+    state.copyPending = true;
+    $("#copy-approved-response").disabled = true;
+    const admission = await workflow.authorizeCopy({ bundle: approved.preActionBundle, review, response: approved, explicitConfirmation: true });
+    if (admission.decision !== "admissible") {
+      const invalidated = workflow.createResponse({ parentReviewId: review.id, text: approved.text, status: "approval_invalidated", evidenceRefs: approved.evidenceRefs, checklist: approved.checklist, supersedesResponseId: approved.id, actionAdmission: admission });
+      review.responses.push(invalidated);
+      review.caseStatus = "approval_invalidated";
+      persistCases();
+      recordEvent("response_copy_blocked", { reviewId: review.id, responseId: invalidated.id, reasons: admission.reasons, admissionHash: admission.integrity.digest, externalActionAttempted: false });
+      state.copyPending = false;
+      renderCase(review, true);
+      renderReviews();
+      $("#approval-issues").innerHTML = `<span>Копирование заблокировано: состояние, доказательства или срок одобрения изменились. Старое одобрение закрыто; повторно проверьте текущую версию.</span>`;
       return;
     }
-    const copied = workflow.createResponse({ parentReviewId: review.id, text: approved.text, status: "copied_for_manual_publication", evidenceRefs: approved.evidenceRefs, checklist: approved.checklist, copiedAt: new Date().toISOString(), supersedesResponseId: approved.id });
-    review.responses.push(copied);
-    review.caseStatus = "copied_not_published";
+    const attempt = workflow.createResponse({ parentReviewId: review.id, text: approved.text, status: "copy_in_progress", evidenceRefs: approved.evidenceRefs, checklist: approved.checklist, supersedesResponseId: approved.id, actionAdmission: admission });
+    review.responses.push(attempt);
+    review.caseStatus = "copy_in_progress";
     persistCases();
-    recordEvent("response_copied", { reviewId: review.id, responseId: copied.id, prePublicationRecheckConfirmed: true, publicationObserved: false });
+    recordEvent("response_copy_authorized", { reviewId: review.id, responseId: attempt.id, admissionHash: admission.integrity.digest, externalPublicationAuthorized: false });
+    let succeeded = false;
+    let failureClass = null;
+    try {
+      await navigator.clipboard.writeText(approved.text);
+      succeeded = true;
+    } catch (_error) {
+      failureClass = "clipboard_api_rejected";
+    }
+    let lifecycle;
+    try {
+      lifecycle = await workflow.closeCopyLifecycle({ admission, succeeded, failureClass });
+    } catch (_error) {
+      state.copyPending = false;
+      recordEvent("response_copy_closure_failed", { reviewId: review.id, responseId: attempt.id, admissionHash: admission.integrity.digest, publicationObserved: false });
+      renderCase(review, true);
+      renderReviews();
+      $("#approval-issues").innerHTML = `<span>Попытка не получила проверяемую квитанцию и оставлена незакрытой. Старое разрешение не используется повторно; создайте новую одобренную версию.</span>`;
+      return;
+    }
+    const successor = workflow.createResponse({
+      parentReviewId: review.id,
+      text: approved.text,
+      status: succeeded ? "copied_for_manual_publication" : "copy_failed",
+      evidenceRefs: approved.evidenceRefs,
+      checklist: approved.checklist,
+      copiedAt: succeeded ? new Date().toISOString() : null,
+      supersedesResponseId: attempt.id,
+      actionLifecycle: lifecycle,
+    });
+    review.responses.push(successor);
+    review.caseStatus = succeeded ? "copied_not_published" : "copy_failed_not_published";
+    persistCases();
+    recordEvent(succeeded ? "response_copied" : "response_copy_failed", { reviewId: review.id, responseId: successor.id, prePublicationRecheckConfirmed: true, admissionHash: admission.integrity.digest, lifecycleHash: lifecycle.integrity.digest, clipboardWriteObserved: succeeded, publicationObserved: false });
     renderCase(review, true);
     renderReviews();
-    setText("#copy-approved-response", "Скопировано — публикация не выполнена");
+    state.copyPending = false;
+    if (succeeded) {
+      setText("#copy-approved-response", "Скопировано — публикация не выполнена");
+    } else {
+      $("#response-candidate").focus();
+      $("#response-candidate").select();
+      $("#approval-issues").innerHTML = `<span>Браузер не подтвердил запись в буфер. Текст только выделен; приложение не записало событие копирования. Для новой попытки требуется повторное одобрение.</span>`;
+    }
   });
 
   $("#open-audit").addEventListener("click", openAudit);

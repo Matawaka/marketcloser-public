@@ -21,7 +21,7 @@
     <aside class="sidebar" aria-label="Навигация по отчёту">
       <a class="brand" href="#overview" aria-label="MarketCloser — на главную">
         <span class="brand-mark">MC</span>
-        <span><b>MARKET</b><small>CLOSER / 0.4.0</small></span>
+        <span><b>MARKET</b><small>CLOSER / 0.5.0</small></span>
       </a>
       <nav>
         <button class="nav-link active" type="button" data-target="overview"><span>01</span>Сводка</button>
@@ -174,7 +174,7 @@
 
       <section id="reviews" class="section" data-adaptive-module="reviews">
         <div class="section-heading"><div><span class="eyebrow">Яндекс Карты / отзывы</span><h2>Утверждение клиента — ещё не установленный факт</h2></div><p>Негатив нельзя автоматически признавать ложным, а отзыв с деталями — автоматически истинным. Сначала ищем кейс во внутреннем учёте.</p></div>
-        <div class="review-boundary-strip"><span>Рабочий контур ответа</span><b>Отзыв → доказательства → черновик → проверка пользователя → одобренная версия → ручное копирование</b><small>Копирование ≠ публикация в Яндексе</small></div>
+        <div class="review-boundary-strip"><span>Рабочий контур ответа</span><b>Отзыв → доказательства → черновик → связанное одобрение → свежий action gate → одноразовое копирование</b><small>Копирование ≠ вставка ≠ публикация в Яндексе</small></div>
         <div class="review-layout">
           <div class="panel review-table-panel">
             <div class="panel-heading"><div><h2>Очередь разбора</h2><span id="review-count-label" class="muted">3 локальных примера</span></div><span class="scope-chip">ручной ввод MVP</span></div>
@@ -309,7 +309,7 @@
             <div id="approval-issues" class="approval-issues"></div>
             <div class="composer-actions"><button id="save-response-draft" class="button button-secondary" type="button">Сохранить версию</button><button id="approve-response" class="button button-primary" type="button" disabled>Одобрить и записать ответ</button></div>
             <button id="copy-approved-response" class="button button-quiet full-button" type="button" disabled>Скопировать одобренный ответ для ручной публикации</button>
-            <p class="copy-boundary">Копирование не публикует ответ. В Яндексе доступен один официальный ответ, который проходит модерацию; переписка в ветке не поддерживается.</p>
+            <p class="copy-boundary">Одобрение действует 15 минут и связано с текущим отзывом, доказательствами и текстом. Любое изменение или попытка копирования закрывает gate. Успех буфера обмена не доказывает вставку или публикацию в Яндексе.</p>
           </div>
         </section>
         <aside class="case-evidence">
@@ -358,7 +358,7 @@
     <form id="direct-request-form">
       <div class="modal-heading"><div><span class="eyebrow">Action gate · внешняя интеграция</span><h2>Источник метрик Директа</h2></div><button id="close-direct-request" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
       <div class="boundary-callout"><strong>Только чтение отчёта.</strong><p>Маршрут принимает ограниченную спецификацию Reports и не содержит методов изменения кампаний. OAuth‑токен живёт только в памяти этой вкладки и не попадает в localStorage или аудит.</p></div>
-      <label><span>Режим</span><select id="direct-mode" name="mode"><option value="demo">Демонстрационные данные без подключения</option><option value="live">Живой read-only отчёт через serverless-маршрут</option></select></label>
+      <label><span>Режим</span><select id="direct-mode" name="mode"><option value="demo">Демонстрационные данные без подключения</option><option value="live">Живой read-only отчёт через stateless-маршрут</option></select></label>
       <label><span>Период</span><select name="period"><option value="14">14 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней — максимум прототипа</option></select></label>
       <div id="direct-live-fields" class="direct-live-fields" hidden>
         <label><span>Serverless-маршрут</span><input name="endpoint" type="text" value="./api/yandex-direct/reports" readonly><small>Тот же HTTPS-origin; статический хостинг без функции вернёт ошибку подключения.</small></label>
@@ -366,7 +366,7 @@
         <label><span>Client-Login, если требуется</span><input name="clientLogin" type="text" autocomplete="off" maxlength="255" placeholder="Логин клиента агентства — необязательно"></label>
       </div>
       <label class="consent-row"><input name="explicitRequest" type="checkbox" value="yes" required><span><b>Я явно запрашиваю получение read-only статистики</b><small>Разрешение действует на один запрос и не охватывает бюджет, ставки, кампании, объявления или отзывы.</small></span></label>
-      <label id="direct-token-consent" class="consent-row" hidden><input name="sessionToken" type="checkbox" value="yes"><span><b>Я понимаю маршрут токена</b><small>Токен будет передан serverless-функции и далее API Директа; приложение не может доказать отсутствие технических журналов хостинга.</small></span></label>
+      <label id="direct-token-consent" class="consent-row" hidden><input name="sessionToken" type="checkbox" value="yes"><span><b>Я понимаю маршрут токена</b><small>Токен будет передан ограниченному stateless-сервису и далее API Директа; приложение не может доказать отсутствие технических журналов хостинга.</small></span></label>
       <ul class="connection-steps"><li><span>01</span>OAuth-приложение и одобренная заявка</li><li><span>02</span>Один явный запрос пользователя</li><li><span>03</span>Только Reports, период ≤ 90 дней</li><li><span>04</span>Никакого фонового опроса и записи</li></ul>
       <div id="direct-dialog-result" class="direct-error" hidden></div>
       <button class="button button-primary full-button" type="submit">Получить метрики</button>
@@ -395,12 +395,12 @@
     </form>
   </dialog>
 
-  <script src="decision-core.js?v=5"></script>
-  <script src="adaptation-core.js?v=5"></script>
-  <script src="review-workflow-core.js?v=5"></script>
-  <script src="yandex-direct-core.js?v=5"></script>
-  <script src="app.js?v=5"></script>
-  <script src="pilot-shell.js?v=5"></script>
-  <script src="yandex-direct-adapter.js?v=5"></script>
+  <script src="decision-core.js?v=6"></script>
+  <script src="adaptation-core.js?v=6"></script>
+  <script src="review-workflow-core.js?v=6"></script>
+  <script src="yandex-direct-core.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+  <script src="pilot-shell.js?v=6"></script>
+  <script src="yandex-direct-adapter.js?v=6"></script>
 </body>
 </html>

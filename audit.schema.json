@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Matawaka/marketcloser-public/raw/main/audit.schema.json",
-  "title": "MarketCloser pilot audit 0.2",
+  "title": "MarketCloser pilot audit 0.3",
   "type": "object",
   "additionalProperties": false,
   "required": ["documentType", "schemaVersion", "generatedAt", "exportMode", "app", "counts", "cases", "events", "authority", "unresolved", "integrity"],
   "properties": {
     "documentType": { "const": "marketcloser.pilot-audit" },
-    "schemaVersion": { "const": "0.2" },
+    "schemaVersion": { "const": "0.3" },
     "generatedAt": { "type": "string", "format": "date-time" },
     "exportMode": { "enum": ["redacted", "metadata", "full"] },
     "app": { "type": "object" },
@@ -26,7 +26,29 @@
     },
     "userContext": { "type": "object" },
     "cases": { "type": "array", "items": { "$ref": "#/$defs/case" } },
-    "events": { "type": "array", "items": { "type": "object" } },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["eventId", "occurredAt", "type", "authorityEffect", "commitment"],
+        "properties": {
+          "eventId": { "type": "string" },
+          "occurredAt": { "type": "string", "format": "date-time" },
+          "type": { "type": "string" },
+          "authorityEffect": { "const": "none" },
+          "commitment": {
+            "type": "object",
+            "required": ["algorithm", "digest", "payloadRetention", "semanticsProven"],
+            "properties": {
+              "algorithm": { "const": "SHA-256" },
+              "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "payloadRetention": { "enum": ["local", "selective"] },
+              "semanticsProven": { "const": false }
+            }
+          }
+        }
+      }
+    },
     "developerFeedback": { "type": "string" },
     "authority": { "type": "object" },
     "unresolved": { "type": "array", "items": { "type": "string" } },

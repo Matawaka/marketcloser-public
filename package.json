@@ -1,6 +1,6 @@
 {
   "name": "marketcloser-public",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "Public non-commercial UU-AAP pilot with a bounded stateless Yandex Direct metrics proxy.",
   "engines": {
