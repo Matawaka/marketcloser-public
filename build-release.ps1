@@ -68,11 +68,11 @@ $releaseManifest = [ordered]@{
   version = $Version
   releaseDate = "$($ReleaseDate.Substring(0,4))-$($ReleaseDate.Substring(4,2))-$($ReleaseDate.Substring(6,2))"
   distribution = "pwa-stateless-node-zip"
-  releaseStatus = "local-release-candidate-not-yet-published"
+  releaseStatus = "limited-public-stateless-pilot-pending-dns-and-yandex-verification"
   publicStoreReleaseBlocked = $true
   unresolvedReleaseRequirements = @(
-    "Deploy and verify the bounded same-origin stateless Reports service before enabling live mode.",
-    "Register a Yandex OAuth application and obtain approval for Direct API access.",
+    "Wait for public DNS propagation and verify the technical domain without an IP override.",
+    "Complete the human Yandex account verification and obtain approval for Direct API access.",
     "Verify that hosting logs exclude Authorization and Client-Login headers.",
     "Provide a non-public privacy contact for pilot users outside the Russian Federation.",
     "Complete store declarations and legal review for the final signed binary."
@@ -108,16 +108,18 @@ $releaseManifest = [ordered]@{
     visibility = "public"
     repositoryName = "marketcloser-public"
     repositoryUrl = "https://github.com/Matawaka/marketcloser-public"
-    sourceCommitSha = $null
-    receiptUrl = $null
+    sourceCommitSha = "d463e3a7e7bf030cc57ed05911aba7d8309872d7"
+    receiptUrl = "https://github.com/Matawaka/marketcloser-public/commit/d463e3a7e7bf030cc57ed05911aba7d8309872d7"
     lastPublishedCommitSha = "ac83932317cbfd56b7875c27d15d0cd1cac49fa6"
   }
   hosting = [ordered]@{
     provider = "Timeweb Cloud App Platform"
-    mode = "planned parallel stateless Node.js backend"
+    mode = "parallel stateless Node.js 22 backend; Direct proxy disabled"
+    applicationId = 243693
     domainType = "technical HTTPS domain"
-    deploymentUrl = "https://matawaka-marketcloser-public-34a3.twc1.net/"
-    receiptRecorded = $false
+    deploymentUrl = "https://matawaka-marketcloser-public-3620.twc1.net/"
+    rollbackUrl = "https://matawaka-marketcloser-public-34a3.twc1.net/"
+    receiptRecorded = $true
   }
   privacyNoticeVersion = "2026-08-26.v4"
   hashAlgorithm = "SHA-256"
