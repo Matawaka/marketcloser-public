@@ -50,12 +50,12 @@
     "plannedPublicDisclosure": true,
     "publicDisclosureAuthorized": false,
     "priorPublicRepositoryUrl": "https://github.com/Matawaka/marketcloser-public",
-    "sourceCommitSha": "3984a516ab4b5c5e193a77dc94f58e03af3afc5f",
+    "sourceCommitSha": "0cdf634b05b53178ff7e9f0c94bd99f533c5cfde",
     "sourceCommitIsExactSnapshot": false,
     "workingTreeIncluded": true,
     "snapshotIntegritySource": "per-file SHA-256 records in this manifest",
     "receiptUrl": null,
-    "lastPublishedCommitSha": "3984a516ab4b5c5e193a77dc94f58e03af3afc5f"
+    "lastPublishedCommitSha": "0cdf634b05b53178ff7e9f0c94bd99f533c5cfde"
   },
   "hosting": {
     "provider": "Timeweb Cloud App Platform",
@@ -262,8 +262,8 @@
     },
     {
       "path": "REPOSITORY_PUBLICATION.ru.md",
-      "bytes": 3716,
-      "sha256": "2a401477ee6aefea1ab4045440512335cb80dca49081b01a04400092e5859de0"
+      "bytes": 4629,
+      "sha256": "03d28c4d4e9733a87b17a0b099f0a49cf4129057d8e980cf7583a75c97cc0666"
     },
     {
       "path": "UX_AUDIT-0.5.2.ru.md",
