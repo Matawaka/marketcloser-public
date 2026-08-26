@@ -1,0 +1,77 @@
+{
+  "documentType": "marketcloser.public-deployment-receipt",
+  "schemaVersion": "1.0",
+  "createdAt": "2026-08-26",
+  "protocol": "UU-AAP",
+  "release": "0.5.1",
+  "target": {
+    "provider": "Timeweb Cloud App Platform",
+    "applicationId": 243693,
+    "applicationName": "MarketCloser Stateless Pilot",
+    "publicOrigin": "https://matawaka-marketcloser-public-3620.twc1.net",
+    "repository": "https://github.com/Matawaka/marketcloser-public",
+    "branch": "main",
+    "deployedCommit": "60a5183ab80fb5d04814494990f1f4b8dc372721"
+  },
+  "authority": {
+    "grantedBy": "publisher",
+    "grantText": "Подтверждаю сохранение настроек и запуск публичного деплоя после проверки и сопоставления policy допустимого для этого действия.",
+    "scope": "one public deployment of the exact selected commit to the existing service",
+    "oneShot": true,
+    "scopeExhausted": true,
+    "automaticDeploymentAuthorized": false,
+    "additionalResourcePurchaseAuthorized": false,
+    "environmentChangeAuthorized": false,
+    "oauthChangeAuthorized": false,
+    "domainChangeAuthorized": false
+  },
+  "policyPreconditions": {
+    "exactCommitSelected": true,
+    "localTestSuitePassedBeforeDeployment": true,
+    "releaseArchiveHashRecordedBeforeDeployment": true,
+    "existingMinimalServiceReused": true,
+    "autodeployRemainedDisabled": true,
+    "humanConfirmationObtainedAtActionBoundary": true
+  },
+  "observations": {
+    "timewebPanel": {
+      "buildSucceeded": true,
+      "containerStarted": true,
+      "detectedPort": 8080,
+      "healthStatus": "healthy",
+      "deploymentSucceeded": true,
+      "completedAtPanelDisplay": "2026-08-26 13:46:23"
+    },
+    "publicInterface": {
+      "loaded": true,
+      "documentTitle": "MarketCloser — радар устойчивости",
+      "displayedVersion": "0.5.1",
+      "browserConsoleErrors": 0,
+      "browserConsoleWarnings": 0,
+      "keyDialogsOpened": [
+        "Настроить под себя",
+        "Настроить метрики",
+        "Выгрузить аудит"
+      ]
+    },
+    "directGuard": {
+      "request": "POST /api/yandex-direct/reports without OAuth token",
+      "status": 503,
+      "message": "Yandex Direct proxy is disabled",
+      "writeActionPerformed": false
+    }
+  },
+  "unresolved": [
+    "Внешний запрос /healthz из текущего CLI-клиента завершился по тайм-ауту; внутренняя проверка Timeweb сообщила healthy, а публичный интерфейс загрузился.",
+    "Реальная ширина экрана iPhone и физическое устройство в этой проверке не использовались.",
+    "В динамических пояснениях остаются термины CRM, «прокси» и «инкрементальность»; они требуют пользовательской проверки смысловой понятности.",
+    "Состав и сроки хранения технических журналов платформы Timeweb независимо не проверены."
+  ],
+  "nonEffects": [
+    "Успешный деплой не означает принятие интерфейса пользователями.",
+    "Статус healthy не подтверждает корректность всех пользовательских сценариев.",
+    "Публичная доступность не подтверждает соответствие требованиям каждой юрисдикции.",
+    "Квитанция не разрешает будущие деплои, автодеплой, OAuth-подключение или запись в API.",
+    "MarketCloser остаётся помощником принятия решений, а ответственность за действие остаётся у пользователя."
+  ]
+}
