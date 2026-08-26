@@ -1,0 +1,55 @@
+{
+  "documentType": "marketcloser.project-core",
+  "schemaVersion": "1.0",
+  "coreVersion": "1.0.0",
+  "status": "stable-pilot-boundary",
+  "normativeBasis": {
+    "protocol": "UU-AAP",
+    "profile": "UU-AAP/T",
+    "sustainabilityKernel": "v0.1",
+    "relationship": "downstream implementation; not a canonical successor or endorsement"
+  },
+  "fixedInvariants": [
+    { "id": "MC-K1", "statement": "information and observation do not create authority", "uuAapRefs": ["K2"] },
+    { "id": "MC-K2", "statement": "uncertainty, missing evidence and staleness remain visible", "uuAapRefs": ["K3"] },
+    { "id": "MC-K3", "statement": "capability expansion requires a fresh attributable authorization event", "uuAapRefs": ["K4"] },
+    { "id": "MC-K4", "statement": "pause preserves history but not mutable external permission", "uuAapRefs": ["K5"] },
+    { "id": "MC-K5", "statement": "user data remains local by default and collection is minimized", "uuAapRefs": ["K1", "K10"] },
+    { "id": "MC-K6", "statement": "external effects require a fresh bounded human gate and an observed successor state", "uuAapRefs": ["K2", "K3", "K4"] },
+    { "id": "MC-K7", "statement": "interaction adaptation cannot diagnose, score or reduce human authority", "uuAapRefs": ["K9"] },
+    { "id": "MC-K8", "statement": "material correction creates a versioned successor and preserves provenance", "uuAapRefs": ["K8"] }
+  ],
+  "continuityContract": {
+    "model": "explicit-user-checkpoint",
+    "requiredFields": ["purpose", "nextStep", "completionEvidence", "stopCondition", "reviewOn"],
+    "allowedModes": ["active", "paused"],
+    "hiddenScoring": false,
+    "medicalInference": false,
+    "psychologicalInference": false,
+    "authorityEffect": "none",
+    "externalActionAuthorized": false
+  },
+  "extensionPolicy": {
+    "slots": ["observation_adapter", "decision_lens", "interface_module", "audit_export_profile", "bounded_action_executor"],
+    "requirements": ["preserve_fixed_invariants", "declare_data_flow", "declare_authority_effect", "version_material_changes", "add_deterministic_tests"],
+    "unlistedCapability": "requires-fresh-attributable-authorization",
+    "wholeBranchAdoptionRequired": false,
+    "externalExecutionEnabledByExtension": false
+  },
+  "nonEffects": {
+    "canonicalUuAapStatusCreated": false,
+    "yandexEndorsementCreated": false,
+    "externalExecutionAuthorized": false,
+    "businessOutcomeGuaranteed": false
+  },
+  "revisionPolicy": {
+    "silentMutationAllowed": false,
+    "materialChangeRequiresSuccessor": true,
+    "historicalCorePreserved": true
+  },
+  "integrity": {
+    "algorithm": "SHA-256",
+    "scope": "canonical JSON with integrity.digest set to null",
+    "digest": "8e80dda9183e86885952347826922eafe131a7ec274593d90ef94b6da0008169"
+  }
+}

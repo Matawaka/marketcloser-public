@@ -5,11 +5,11 @@
   "work": {
     "title": "MarketCloser / Yandex local resilience pilot",
     "work_id": "urn:uu-aap:work:marketcloser-yandex:000001",
-    "edition_id": "2026.08-prototype.9",
+    "edition_id": "2026.08-prototype.10",
     "language": "ru",
     "publication_date": "2026-08-26",
     "artifact_type": "local-first-decision-support-prototype",
-    "notes": "Installable PWA with a bounded stateless Yandex Direct Reports connector and a machine-bound local review-response lifecycle. It is not a Yandex product, certification, legal opinion or authorization to change external systems. The proxy remains disabled pending human Yandex verification, Direct API approval and a fresh user gate."
+    "notes": "Installable PWA with project core 1.0.0, a voluntary continuity checkpoint, a bounded stateless Yandex Direct Reports connector and a machine-bound local review-response lifecycle. It is not a Yandex product, certification, legal opinion or authorization to change external systems. The proxy remains disabled pending human Yandex verification, Direct API approval and a fresh user gate."
   },
   "actors": [
     {
@@ -139,6 +139,11 @@
         "dimension": "review_response_workflow",
         "governance": "human_approval_with_local_evidence_ledger",
         "summary": "The assistant proposes a reply, while the application user records evidence and reviews every approval check. Approval is content-addressed for 15 minutes; copy authorization fails closed after state change, expiry or a prior successor. Clipboard acknowledgment is not a paste or publication receipt."
+      },
+      {
+        "dimension": "continuity_checkpoint",
+        "governance": "explicit_local_user_statement",
+        "summary": "The user may record purpose, one next step, completion evidence, a stop condition, review date or an explicit pause. The application checks only completeness and staleness; it performs no hidden scoring, medical or psychological inference, authority reduction or external action."
       }
     ],
     "concepts": [
@@ -197,6 +202,14 @@
         "decision_note": "User surfaces prefer a Russian semantic term; the first technical explanation may include the canonical English term, while machine identifiers remain unchanged for UU-AAP and API compatibility.",
         "epistemic_status": "asserted",
         "evidence_refs": ["evidence:terminology-core", "evidence:terminology-contract"]
+      },
+      {
+        "concept_id": "concept:motivation-without-human-scoring",
+        "label": "Опора продолжения без оценки человека",
+        "origin_class": "co_developed",
+        "decision_note": "Motivational resilience is represented only as a voluntary versioned user checkpoint with a pause right; it is not treated as a trait, diagnosis, prediction or authority signal.",
+        "epistemic_status": "asserted",
+        "evidence_refs": ["evidence:project-core", "evidence:project-core-contract"]
       }
     ],
     "decision_trace": [
@@ -253,6 +266,12 @@
         "summary": "The interface uses ranked Russian word formation without translating protocol fields, API values, standards or brand names. Automated linting guards the user-facing boundary.",
         "evidence_class": "E0",
         "evidence_refs": ["evidence:terminology-core", "evidence:terminology-contract"]
+      },
+      {
+        "decision_id": "decision:fixed-core-with-extension-corridor",
+        "summary": "Eight project invariants are fixed in a content-addressed core contract. Future adapters and executors remain replaceable but cannot silently alter authority, data flow or external-action boundaries.",
+        "evidence_class": "E0",
+        "evidence_refs": ["evidence:project-core", "evidence:project-core-contract"]
       }
     ],
     "evidence_catalog": [
@@ -267,6 +286,18 @@
         "description": "Deterministic local decision logic and automated tests.",
         "availability": "repository",
         "path": "decision-core.js"
+      },
+      {
+        "evidence_id": "evidence:project-core",
+        "description": "Content-addressed executable and machine-readable project core with deterministic tests.",
+        "availability": "repository",
+        "path": "project-core.json"
+      },
+      {
+        "evidence_id": "evidence:project-core-contract",
+        "description": "Russian-language fixed invariants, non-scoring continuity model and extension corridor.",
+        "availability": "repository",
+        "path": "PROJECT_CORE.ru.md"
       },
       {
         "evidence_id": "evidence:adaptation-core",
@@ -425,8 +456,8 @@
     "notes": "Thresholds, responsibility mappings and source interpretations are explicitly contestable. No independent appeal body exists for the prototype."
   },
   "versioning": {
-    "manifest_id": "urn:uu-aap:manifest:marketcloser-yandex:2026.08-prototype:6",
-    "previous_manifest": "urn:uu-aap:manifest:marketcloser-yandex:2026.08-prototype:5",
-    "change_summary": "Recorded the public GitHub repository and initial commit receipt; Timeweb deployment and non-RU privacy contact remain unresolved."
+    "manifest_id": "urn:uu-aap:manifest:marketcloser-yandex:2026.08-prototype:7",
+    "previous_manifest": "urn:uu-aap:manifest:marketcloser-yandex:2026.08-prototype:6",
+    "change_summary": "Fixed project core 1.0.0 with eight invariants and SHA-256, added a voluntary non-scoring continuity checkpoint, and extended audit 0.4 without granting external action. Timeweb deployment and non-RU privacy contact remain unresolved."
   }
 }

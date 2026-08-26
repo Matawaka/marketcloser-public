@@ -153,6 +153,33 @@
     return sanitizeValue({ profile, scenario }, mode);
   }
 
+  function exportContinuity(continuity, mode) {
+    if (!continuity) return null;
+    const base = {
+      documentType: continuity.documentType || "marketcloser.continuity-checkpoint",
+      schemaVersion: continuity.schemaVersion || "1.0",
+      revision: Number(continuity.revision) || 0,
+      supersedesRevision: continuity.supersedesRevision ?? null,
+      createdAt: continuity.createdAt || null,
+      updatedAt: continuity.updatedAt || null,
+      mode: continuity.mode === "paused" ? "paused" : "active",
+      reviewOn: continuity.reviewOn || "",
+      authorityEffect: "none",
+      externalActionAuthorized: false,
+      hiddenScoreUsed: false,
+    };
+    if (mode === "metadata") {
+      base.configuredFieldCount = ["purpose", "nextStep", "completionEvidence", "stopCondition", "reviewOn"].filter((key) => Boolean(continuity[key])).length;
+      return base;
+    }
+    return { ...base, ...sanitizeValue({
+      purpose: continuity.purpose,
+      nextStep: continuity.nextStep,
+      completionEvidence: continuity.completionEvidence,
+      stopCondition: continuity.stopCondition,
+    }, mode) };
+  }
+
   function exportCase(review, mode) {
     const base = {
       id: review.id,
@@ -193,7 +220,7 @@
     return JSON.parse(JSON.stringify(base));
   }
 
-  function buildAudit({ reviews = [], events = [], profile = null, scenario = null, exportMode = "redacted", developerNote = "", appVersion = "0.5.1-pilot" } = {}) {
+  function buildAudit({ reviews = [], events = [], profile = null, scenario = null, continuity = null, projectCore = null, exportMode = "redacted", developerNote = "", appVersion = "0.5.3-pilot" } = {}) {
     const mode = ["redacted", "metadata", "full"].includes(exportMode) ? exportMode : "redacted";
     const cases = reviews.map((review) => exportCase(ensureCase(review), mode));
     const counts = cases.reduce((acc, item) => {
@@ -204,7 +231,7 @@
     }, { reviews: cases.length, evidence: 0, responses: 0, approvedResponses: 0, events: events.length });
     return {
       documentType: "marketcloser.pilot-audit",
-      schemaVersion: "0.3",
+      schemaVersion: "0.4",
       generatedAt: nowIso(),
       exportMode: mode,
       app: {
@@ -216,11 +243,20 @@
         backendProfile: "bounded-stateless",
         backendProfileLabel: "ограниченная серверная часть без сохраняемого состояния",
         persistentServerState: false,
+        projectCoreVersion: projectCore?.coreVersion || "1.0.0",
       },
       purpose: "Проверенная пользователем обратная связь по пилоту для разработчика; не подтверждение публикации на платформе и не удостоверение истины.",
       privacyNotice: mode === "full" ? "Полный локальный текст включён по явному выбору пользователя." : mode === "metadata" ? "Тексты отзывов и ответов исключены." : "Распространённые контактные данные замаскированы; пользователь всё равно должен проверить файл перед передачей.",
       counts,
       userContext: exportUserContext(profile, scenario, mode),
+      projectCore: {
+        documentType: projectCore?.documentType || "marketcloser.project-core",
+        coreVersion: projectCore?.coreVersion || "1.0.0",
+        invariantIds: Array.isArray(projectCore?.fixedInvariants) ? projectCore.fixedInvariants.map((item) => item.id) : ["MC-K1", "MC-K2", "MC-K3", "MC-K4", "MC-K5", "MC-K6", "MC-K7", "MC-K8"],
+        digest: projectCore?.integrity?.digest || "8e80dda9183e86885952347826922eafe131a7ec274593d90ef94b6da0008169",
+        authorityEffect: "none",
+      },
+      continuity: exportContinuity(continuity, mode),
       cases,
       events: events.map((event) => ({ ...event, payload: sanitizeValue(event.payload || {}, mode) })),
       developerFeedback: mode === "metadata" ? "[текст исключён]" : mode === "full" ? clean(developerNote, 4_000) : redactText(clean(developerNote, 4_000)),
@@ -229,7 +265,8 @@
         automaticallyTransmitted: false,
         externalPublicationAuthorized: false,
         developerAnalysisAuthorizedOnlyAfterManualSharing: true,
-        legalNoticeVersion: "2026-08-26.v4",
+        legalNoticeVersion: "2026-08-26.v5",
+        continuityCheckpointAuthorizesExternalAction: false,
       },
       unresolved: [
         "Приложение не проверяет, был ли скопированный ответ опубликован в Яндексе.",

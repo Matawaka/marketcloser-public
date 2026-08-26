@@ -1,7 +1,7 @@
 {
   "name": "MarketCloser — устойчивость локального бизнеса",
   "short_name": "MarketCloser",
-  "description": "Локальный serverless-помощник по устойчивости бизнеса, доказательным ответам на отзывы и проверяемому аудиту пилота.",
+  "description": "Локальный помощник по устойчивости бизнеса, опоре продолжения без оценки человека, проверяемым ответам на отзывы и аудиту пилота.",
   "id": "marketcloser-local-pilot-v2",
   "start_url": "./",
   "scope": "./",
@@ -21,8 +21,8 @@
     }
   ],
   "shortcuts": [
-    { "name": "Сводка", "short_name": "Сводка", "url": "./#overview" },
+    { "name": "Главное", "short_name": "Главное", "url": "./#overview" },
     { "name": "Отзывы", "short_name": "Отзывы", "url": "./#reviews" },
-    { "name": "Настроить под себя", "short_name": "Профиль", "url": "./#adaptive-brief" }
+    { "name": "Настроить задачу", "short_name": "Задача", "url": "./#adaptive-brief" }
   ]
 }

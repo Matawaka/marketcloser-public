@@ -25,7 +25,7 @@
     $("#owner-need").textContent = profile.need;
     $("#focus-label").textContent = focus.primaryLabel;
     $("#focus-summary").textContent = focus.summary;
-    $("#profile-mode").textContent = profile.createdBy === "standard-profile" ? "Стандартный профиль" : "Личный профиль";
+    $("#profile-mode").textContent = profile.createdBy === "standard-profile" ? "Базовая настройка" : "Ваша настройка";
     $("#focus-chips").innerHTML = focus.orderedModules.map((id, index) =>
       `<span class="focus-chip ${index === 0 ? "primary" : ""}">${core.MODULES[id].short}</span>`
     ).join("");
@@ -119,9 +119,9 @@
   window.addEventListener("offline", updateOnlineState);
 
   $("#clear-local-profile").addEventListener("click", async () => {
-    const confirmed = window.confirm("Удалить профиль, сценарий, добавленные отзывы, доказательства, версии ответов и журнал аудита с этого устройства? После перезагрузки останутся только вымышленные демонстрационные примеры.");
+    const confirmed = window.confirm("Удалить профиль, контрольную точку продолжения, сценарий, добавленные отзывы, доказательства, версии ответов и журнал аудита с этого устройства? После перезагрузки останутся только вымышленные демонстрационные примеры.");
     if (!confirmed) return;
-    [PROFILE_KEY, "marketcloser.direct-request.v1", "marketcloser.direct-request.v2", "marketcloser.scenario.v1", "marketcloser.review-cases.v2", "marketcloser.audit-events.v2"].forEach((key) => localStorage.removeItem(key));
+    [PROFILE_KEY, "marketcloser.continuity.v1", "marketcloser.direct-request.v1", "marketcloser.direct-request.v2", "marketcloser.scenario.v1", "marketcloser.review-cases.v2", "marketcloser.audit-events.v2"].forEach((key) => localStorage.removeItem(key));
     if ("caches" in window) {
       const keys = await caches.keys();
       await Promise.all(keys.filter((key) => key.startsWith("marketcloser-")).map((key) => caches.delete(key)));

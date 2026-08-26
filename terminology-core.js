@@ -7,17 +7,17 @@
 
   const TERMS = Object.freeze({
     state: Object.freeze({ canonical: "State", interface: "состояние", explanation: "состояние (State)", machine: "state" }),
-    evidenceAnchor: Object.freeze({ canonical: "Evidence Anchor", interface: "доказательная опора", explanation: "доказательная опора (Evidence Anchor)", machine: "evidence_anchor" }),
+    evidenceAnchor: Object.freeze({ canonical: "Evidence Anchor", interface: "опорный факт", explanation: "опорный факт (Evidence Anchor)", machine: "evidence_anchor" }),
     possibility: Object.freeze({ canonical: "Possibility", interface: "допустимая возможность", explanation: "допустимая возможность (Possibility)", machine: "possibility" }),
     intent: Object.freeze({ canonical: "Intent", interface: "намерение", explanation: "намерение (Intent)", machine: "intent" }),
     authority: Object.freeze({ canonical: "Authority", interface: "полномочие", explanation: "полномочие (Authority)", machine: "authority" }),
     responsibility: Object.freeze({ canonical: "Responsibility", interface: "ответственность", explanation: "ответственность (Responsibility)", machine: "responsibility" }),
-    actionGate: Object.freeze({ canonical: "Action Gate", interface: "рубеж допуска к действию", explanation: "рубеж допуска к действию (Action Gate)", machine: "action_gate" }),
+    actionGate: Object.freeze({ canonical: "Action Gate", interface: "проверка перед действием", explanation: "проверка перед действием (Action Gate)", machine: "action_gate" }),
     outcome: Object.freeze({ canonical: "Outcome", interface: "наблюдаемый исход", explanation: "наблюдаемый исход (Outcome)", machine: "outcome" }),
     successorState: Object.freeze({ canonical: "Successor State", interface: "последующее состояние", explanation: "последующее состояние (Successor State)", machine: "successor_state" }),
     failClosed: Object.freeze({ canonical: "fail-closed", interface: "при сомнении — запрет", explanation: "отказ по умолчанию (fail-closed)", machine: "fail_closed" }),
-    preActionEvidenceBundle: Object.freeze({ canonical: "pre-action evidence bundle", interface: "пакет оснований перед действием", explanation: "пакет оснований перед действием (pre-action evidence bundle)", machine: "pre_action_evidence_bundle" }),
-    authorizeAdmission: Object.freeze({ canonical: "authorize-admission", interface: "повторная проверка допуска", explanation: "повторная проверка допуска (authorize-admission)", machine: "authorize_admission" }),
+    preActionEvidenceBundle: Object.freeze({ canonical: "pre-action evidence bundle", interface: "проверочный пакет перед действием", explanation: "проверочный пакет перед действием (pre-action evidence bundle)", machine: "pre_action_evidence_bundle" }),
+    authorizeAdmission: Object.freeze({ canonical: "authorize-admission", interface: "повторная проверка перед действием", explanation: "повторная проверка перед действием (authorize-admission)", machine: "authorize_admission" }),
     oneShot: Object.freeze({ canonical: "one-shot", interface: "одноразовое разрешение", explanation: "одноразовое разрешение (one-shot)", machine: "one_shot" }),
     clipboardApi: Object.freeze({ canonical: "Clipboard API", interface: "системный буфер обмена", explanation: "системный интерфейс буфера обмена (Clipboard API)", machine: "clipboard.writeText" }),
     hashCommitment: Object.freeze({ canonical: "hash commitment", interface: "контрольная хэш-привязка", explanation: "контрольная хэш-привязка (hash commitment)", machine: "hash_commitment" }),
@@ -35,7 +35,7 @@
   });
 
   const FORBIDDEN_USER_SURFACE = Object.freeze([
-    ["Action gate", "рубеж допуска к действию"],
+    ["Action gate", "проверка перед действием"],
     ["Evidence ledger", "журнал оснований"],
     ["Append-only", "история только с добавлением"],
     ["Serverless", "без постоянно работающего сервера"],
@@ -45,6 +45,16 @@
     ["Live ·", "реальные данные ·"],
     ["T-inspired", "на основе UU-AAP/T"],
     ["MarketCloser pilot", "пилот MarketCloser"],
+    ["Прокси", "Расчёт"],
+    ["прокси", "расчёт"],
+    ["Инкременталь", "Дополнительный эффект"],
+    ["инкременталь", "дополнительный эффект"],
+    ["CRM", "учёт клиентов"],
+    ["операционной хрупкости", "зависимости"],
+    ["рубеж допуска", "проверка перед действием"],
+    ["доказательная опора", "опорный факт"],
+    ["ROMI", "условная отдача на рекламу"],
+    ["Стандартный профиль", "Базовая настройка"],
   ]);
 
   function selectTerm(id, { surface = "interface", firstUse = false } = {}) {

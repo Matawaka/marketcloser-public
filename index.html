@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Скептический помощник по устойчивости малого бизнеса в контуре Яндекс Карт, Бизнеса и Директа.">
+  <meta name="description" content="Скептический помощник по устойчивости малого бизнеса в Яндекс Картах, Бизнесе и Директе.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="theme-color" content="#ffd21c">
@@ -14,21 +14,21 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" aria-label="Навигация по отчёту">
       <a class="brand" href="#overview" aria-label="MarketCloser — на главную">
         <span class="brand-mark">MC</span>
-        <span><b>MARKET</b><small>CLOSER / 0.5.1</small></span>
+        <span><b>MARKET</b><small>CLOSER / 0.5.3</small></span>
       </a>
       <nav>
-        <button class="nav-link active" type="button" data-target="overview"><span>01</span>Сводка</button>
-        <button class="nav-link" type="button" data-target="signals"><span>02</span>Слабые места</button>
+        <button class="nav-link active" type="button" data-target="overview"><span>01</span>Главное</button>
+        <button class="nav-link" type="button" data-target="signals"><span>02</span>Риски</button>
         <button class="nav-link" type="button" data-target="reviews"><span>03</span>Отзывы</button>
-        <button class="nav-link" type="button" data-target="boundaries"><span>04</span>Ответственность</button>
-        <button class="nav-link" type="button" data-target="protocol"><span>05</span>Протокол</button>
+        <button class="nav-link" type="button" data-target="boundaries"><span>04</span>Кто отвечает</button>
+        <button class="nav-link" type="button" data-target="protocol"><span>05</span>Как устроено</button>
       </nav>
       <div class="mode-card">
         <span id="connection-dot" class="live-dot"></span>
@@ -47,10 +47,15 @@
         </div>
         <div class="top-actions">
           <span id="updated-at" class="updated-at">Расчёт: сейчас</span>
-          <button id="install-app" class="button button-quiet" type="button">Установить</button>
-          <button id="open-profile" class="button button-primary" type="button">Настроить под себя</button>
-          <button id="open-audit" class="button button-quiet" type="button">Выгрузить аудит</button>
-          <button id="download-record" class="button button-secondary" type="button">Скачать решение в JSON</button>
+          <button id="open-profile" class="button button-primary" type="button">Настроить задачу</button>
+          <details class="top-more">
+            <summary>Файлы и установка</summary>
+            <div class="top-more-menu">
+              <button id="install-app" class="button button-quiet" type="button">Установить приложение</button>
+              <button id="open-audit" class="button button-quiet" type="button">Выгрузить аудит</button>
+              <button id="download-record" class="button button-secondary" type="button">Скачать расчёт в JSON</button>
+            </div>
+          </details>
         </div>
       </header>
       <aside class="independence-notice" aria-label="Правовой статус приложения">
@@ -60,24 +65,60 @@
       </aside>
 
       <section id="overview" class="section hero-section">
-        <div class="warning-strip"><span>Неудобный вывод</span><p id="bad-news">Главная угроза не в одном плохом отзыве.</p></div>
+        <article id="reality-check" class="reality-check panel" data-source="demo">
+          <div class="reality-copy">
+            <span id="scenario-source" class="data-source-badge">Вымышленный пример</span>
+            <h2 id="reality-title">Это не оценка вашего бизнеса</h2>
+            <p id="reality-summary">Сейчас показаны демонстрационные числа. Замените хотя бы долю обращений из Яндекса, денежный запас, рекламный расход и подтверждённые оплаты.</p>
+            <div class="reality-warning"><span>Неудобный вывод</span><p id="bad-news">Главная угроза не в одном плохом отзыве.</p></div>
+          </div>
+          <div class="reality-facts">
+            <div><small>Первый проверяемый шаг</small><strong id="first-action-title">Проверить исходные данные</strong><span id="first-action-meta">до любых затрат</span></div>
+            <div><small>Слабые основания</small><strong id="assumption-count">—</strong><span id="assumption-label">требуют проверки</span></div>
+          </div>
+          <div class="reality-actions">
+            <button id="start-own-scenario" class="button button-primary" type="button">Ввести свои данные</button>
+            <button id="show-first-action" class="button button-secondary" type="button">Показать первый шаг</button>
+          </div>
+          <details class="assumption-details">
+            <summary>Какие допущения ограничивают вывод</summary>
+            <ul id="assumption-list"></ul>
+          </details>
+        </article>
 
         <article id="adaptive-brief" class="adaptive-brief panel">
           <div class="adaptive-icon" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="adaptive-copy">
-            <div class="adaptive-meta"><span id="profile-mode" class="eyebrow">Стандартный профиль</span><span>Фокус: <b id="focus-label">Экономика</b></span></div>
+            <div class="adaptive-meta"><span id="profile-mode" class="eyebrow">Базовая настройка</span><span>Сначала: <b id="focus-label">Экономика</b></span></div>
             <h2 id="owner-need">Сохранить денежный поток и вовремя увидеть зависимость от одного канала.</h2>
-            <p id="focus-summary">Стандартный профиль: начинаем с денежного потока, затем проверяем зависимость и качество данных.</p>
+            <p id="focus-summary">Начинаем с денежного потока, затем проверяем зависимость и качество данных.</p>
           </div>
           <div class="adaptive-controls">
             <div id="focus-chips" class="focus-chips" aria-label="Приоритетные модули"></div>
-            <button id="open-profile-secondary" class="text-button" type="button">Изменить потребность</button>
+            <button id="open-profile-secondary" class="text-button" type="button">Изменить задачу</button>
           </div>
+        </article>
+
+        <article id="continuity-card" class="continuity-card panel" data-state="incomplete">
+          <div class="continuity-heading">
+            <div><span class="eyebrow">Мотивационная стойкость без оценки человека</span><h2>Опора продолжения</h2></div>
+            <div class="continuity-meta"><span id="continuity-status" class="continuity-status state-incomplete">Нужны уточнения</span><small id="continuity-revision">не настроено</small></div>
+          </div>
+          <p id="continuity-purpose" class="continuity-purpose">Смысл продолжения ещё не сформулирован.</p>
+          <div class="continuity-grid">
+            <div><small>Один следующий шаг</small><strong id="continuity-next-step">Выберите шаг, который можно проверить без расширения полномочий.</strong></div>
+            <div><small>Когда остановиться</small><strong id="continuity-stop">Укажите стоп-условие.</strong></div>
+          </div>
+          <div class="continuity-footer">
+            <div><span id="continuity-review">Пересмотр не назначен</span><div id="continuity-issues" class="continuity-issues"></div></div>
+            <button id="open-continuity" class="button button-secondary" type="button">Настроить опору</button>
+          </div>
+          <small class="continuity-boundary">Это добровольная контрольная точка, а не диагноз, рейтинг мотивации или разрешение приложению действовать.</small>
         </article>
 
         <div class="summary-grid">
           <article class="risk-card panel">
-            <div class="panel-kicker"><span>Риск операционной хрупкости</span><span class="scope-chip">не прогноз банкротства</span></div>
+            <div class="panel-kicker"><span>Риск зависимости</span><span class="scope-chip">не прогноз банкротства</span></div>
             <div class="risk-layout">
               <div class="risk-gauge" role="img" aria-label="Индикатор риска от 0 до 100">
                 <div class="risk-gauge-inner"><strong id="risk-value">0</strong><small>/100</small></div>
@@ -85,18 +126,19 @@
               <div class="risk-copy">
                 <span id="risk-band" class="risk-band">—</span>
                 <h2>Система выдержит только небольшую ошибку</h2>
-                <p>Это узкий показатель зависимости, резерва, доказательности, экономики и репутационной очереди. Он не является универсальным рейтингом доверия.</p>
+                <p>Баллы показывают только риск зависимости по введённым данным. Это не оценка качества бизнеса и не гарантия будущего.</p>
               </div>
             </div>
             <div class="kpi-row">
               <div><small>Зависимость</small><strong id="dependency-value">—</strong></div>
-              <div><small>Доказательства</small><strong id="evidence-value">—</strong></div>
+              <div><small>Подтверждение</small><strong id="evidence-value">—</strong></div>
               <div><small>Отзывы</small><strong id="review-risk-value">—</strong></div>
             </div>
           </article>
 
           <form id="scenario-form" class="scenario-card panel">
-            <div class="panel-heading"><div><span class="eyebrow">Сценарий</span><h2>Что известно владельцу</h2></div><button id="reset-scenario" class="text-button" type="button">Сбросить</button></div>
+            <div class="panel-heading"><div><span class="eyebrow">Ваши исходные данные</span><h2>Введите то, что можете подтвердить</h2></div><button id="reset-scenario" class="text-button" type="button">Вернуть пример</button></div>
+            <p class="scenario-note">Не знаете число — укажите приблизительно и честно отметьте это ниже. Точный результат из слабых исходных данных остаётся слабым.</p>
             <div class="form-grid identity-fields">
               <label><span>Бизнес</span><input name="businessName" type="text" value="Кофейня у парка"></label>
               <label><span>Категория</span><input name="category" type="text" value="кофейня"></label>
@@ -105,19 +147,19 @@
             <details open>
               <summary>Зависимость и резерв</summary>
               <div class="form-grid">
-                <label><span>Лиды из Яндекса, %</span><input name="platformLeadShare" type="number" min="0" max="100" step="1" value="68"></label>
-                <label><span>Независимые каналы</span><input name="independentChannels" type="number" min="0" max="6" value="1"></label>
-                <label><span>Резерв, недель</span><input name="reserveWeeks" type="number" min="0" max="52" step="0.5" value="5"></label>
-                <label><span>Возраст данных, дней</span><input name="dataAgeDays" type="number" min="0" max="3650" value="18"></label>
+                <label><span>Обращения из Яндекса, %</span><input name="platformLeadShare" type="number" min="0" max="100" step="1" value="68"></label>
+                <label><span>Другие рабочие источники, шт.</span><input name="independentChannels" type="number" min="0" max="6" value="1"></label>
+                <label><span>Денежный запас, недель</span><input name="reserveWeeks" type="number" min="0" max="52" step="0.5" value="5"></label>
+                <label><span>Давность этих чисел, дней</span><input name="dataAgeDays" type="number" min="0" max="3650" value="18"></label>
               </div>
             </details>
             <details>
-              <summary>Директ и экономика</summary>
+              <summary>Реклама и деньги</summary>
               <div class="form-grid">
-                <label><span>Расход, ₽ / 30 дней</span><input name="directSpend" type="number" min="0" value="48000"></label>
-                <label><span>Лиды платформы</span><input name="directLeads" type="number" min="0" value="96"></label>
-                <label><span>Продажи подтверждены</span><input name="verifiedSales" type="number" min="0" value="31"></label>
-                <label><span>Валовая прибыль / продажа</span><input name="grossProfitPerSale" type="number" min="0" value="720"></label>
+                <label><span>Расход на Директ за 30 дней, ₽</span><input name="directSpend" type="number" min="0" value="48000"></label>
+                <label><span>Обращения из отчёта</span><input name="directLeads" type="number" min="0" value="96"></label>
+                <label><span>Подтверждённые оплаты</span><input name="verifiedSales" type="number" min="0" value="31"></label>
+                <label><span>Валовая прибыль с продажи, ₽</span><input name="grossProfitPerSale" type="number" min="0" value="720"></label>
               </div>
             </details>
             <details>
@@ -125,21 +167,21 @@
               <div class="form-grid">
                 <label><span>Рейтинг</span><input name="rating" type="number" min="1" max="5" step="0.1" value="4.3"></label>
                 <label><span>Всего отзывов</span><input name="reviewCount" type="number" min="0" value="186"></label>
-                <label><span>Негативных / 90 дней</span><input name="negative90d" type="number" min="0" value="9"></label>
-                <label><span>Без ответа</span><input name="unansweredNegative" type="number" min="0" value="4"></label>
-                <label><span>Задержка ответа, ч</span><input name="responseHours" type="number" min="0" value="46"></label>
+                <label><span>Негативных за 90 дней</span><input name="negative90d" type="number" min="0" value="9"></label>
+                <label><span>Негативных без ответа</span><input name="unansweredNegative" type="number" min="0" value="4"></label>
+                <label><span>Обычное время ответа, ч</span><input name="responseHours" type="number" min="0" value="46"></label>
                 <label><span>Полнота карточки, %</span><input name="cardCompleteness" type="number" min="0" max="100" value="78"></label>
               </div>
             </details>
             <details>
-              <summary>Происхождение данных</summary>
+              <summary>Насколько вы уверены в числах</summary>
               <div class="form-grid">
-                <label><span>Атрибуция</span><select name="attributionEvidence"><option value="verified">Сверено</option><option value="partial" selected>Частично</option><option value="assumed">Оценка</option><option value="unknown">Неизвестно</option></select></label>
-                <label><span>Финансы</span><select name="financeEvidence"><option value="verified">Сверено</option><option value="partial" selected>Частично</option><option value="assumed">Оценка</option><option value="unknown">Неизвестно</option></select></label>
-                <label><span>Отзывы</span><select name="reviewEvidence"><option value="verified" selected>Из кабинета</option><option value="partial">Частично</option><option value="assumed">Оценка</option><option value="unknown">Неизвестно</option></select></label>
+                <label><span>Источник обращений</span><select name="attributionEvidence"><option value="verified">Сверено по учёту</option><option value="partial" selected>Проверено частично</option><option value="assumed">Приблизительная оценка</option><option value="unknown">Не знаю</option></select></label>
+                <label><span>Продажи и прибыль</span><select name="financeEvidence"><option value="verified">Сверено по учёту</option><option value="partial" selected>Проверено частично</option><option value="assumed">Приблизительная оценка</option><option value="unknown">Не знаю</option></select></label>
+                <label><span>Отзывы</span><select name="reviewEvidence"><option value="verified" selected>Сверено в кабинете</option><option value="partial">Проверено частично</option><option value="assumed">Приблизительная оценка</option><option value="unknown">Не знаю</option></select></label>
               </div>
             </details>
-            <button class="button button-primary full-button" type="submit">Пересчитать контур</button>
+            <button class="button button-primary full-button" type="submit">Показать выводы</button>
           </form>
         </div>
 
@@ -156,7 +198,7 @@
             <p id="channel-warning" class="caveat"></p>
           </article>
           <article class="panel compact-panel" data-adaptive-module="evidence">
-            <div class="panel-heading"><div><span class="eyebrow">Доказательства</span><h2>Что выдержит проверку</h2></div><button id="fresh-observation" class="text-button" type="button">Новая отметка</button></div>
+            <div class="panel-heading"><div><span class="eyebrow">Основания</span><h2>Что можно проверить</h2></div><button id="fresh-observation" class="text-button" type="button">Обновить дату</button></div>
             <div id="evidence-list" class="evidence-list"></div>
             <p id="evidence-warning" class="caveat"></p>
           </article>
@@ -166,15 +208,15 @@
       <section id="signals" class="section">
         <div class="section-heading"><div><span class="eyebrow">Слабые сигналы</span><h2>Что сломается первым</h2></div><p>Пессимистичный режим ищет границу, на которой одна сторона управляет системой, а другая оплачивает последствия.</p></div>
         <div id="failure-list" class="failure-list"></div>
-        <div class="section-heading subsection-heading"><div><span class="eyebrow">Рубеж допуска к действию</span><h2>Что помощник не имеет права делать</h2></div></div>
+        <div class="section-heading subsection-heading"><div><span class="eyebrow">Перед действием нужна проверка</span><h2>Что помощник не имеет права делать</h2></div></div>
         <div id="gate-list" class="gate-grid"></div>
-        <div class="section-heading subsection-heading"><div><span class="eyebrow">Ограниченные эксперименты</span><h2>Следующие действия без героизма</h2></div></div>
+        <div class="section-heading subsection-heading"><div><span class="eyebrow">Небольшие проверяемые шаги</span><h2>Что делать дальше</h2></div></div>
         <div id="action-list" class="action-list"></div>
       </section>
 
       <section id="reviews" class="section" data-adaptive-module="reviews">
         <div class="section-heading"><div><span class="eyebrow">Яндекс Карты / отзывы</span><h2>Утверждение клиента — ещё не установленный факт</h2></div><p>Негатив нельзя автоматически признавать ложным, а отзыв с деталями — автоматически истинным. Сначала ищем кейс во внутреннем учёте.</p></div>
-        <div class="review-boundary-strip"><span>Рабочий контур ответа</span><b>Отзыв → доказательная опора → черновик → связанное одобрение → свежая проверка допуска → одноразовое копирование</b><small>Копирование ≠ вставка ≠ публикация в Яндексе</small></div>
+        <div class="review-boundary-strip"><span>Как подготовить ответ</span><b>Отзыв → факт из вашего учёта → черновик → ваша проверка → одноразовое копирование</b><small>Копирование не означает публикацию</small></div>
         <div class="review-layout">
           <div class="panel review-table-panel">
             <div class="panel-heading"><div><h2>Очередь разбора</h2><span id="review-count-label" class="muted">3 локальных примера</span></div><span class="scope-chip">ручной ввод первого пилота</span></div>
@@ -195,7 +237,7 @@
       </section>
 
       <section id="boundaries" class="section">
-        <div class="section-heading"><div><span class="eyebrow">Матрица ответственности</span><h2>Кто контролирует — и кто остаётся крайним</h2></div><p>«Платформа показала» не означает «платформа гарантировала». «Помощник предложил» не означает «помощник получил полномочие».</p></div>
+        <div class="section-heading"><div><span class="eyebrow">Кто за что отвечает</span><h2>Кто контролирует — и кто несёт последствия</h2></div><p>«Платформа показала» не означает «платформа гарантировала». Предложение помощника не становится решением владельца.</p></div>
         <div class="panel matrix-panel table-scroll">
           <table class="responsibility-table">
             <thead><tr><th>Участок</th><th>Яндекс</th><th>Владелец бизнеса</th><th>Клиент / автор</th><th>Помощник</th><th>Неразрешённая граница</th></tr></thead>
@@ -214,7 +256,7 @@
       </section>
 
       <section id="protocol" class="section">
-        <div class="section-heading"><div><span class="eyebrow">UU-AAP / адаптация</span><h2>Информация не превращается в полномочие</h2></div><p>Архитектура сохраняет причинную цепочку и намеренно разрывает автоматический переход от наблюдения к внешнему действию.</p></div>
+        <div class="section-heading"><div><span class="eyebrow">Как устроена защита UU-AAP</span><h2>Информация не разрешает действие автоматически</h2></div><p>Приложение отделяет данные и совет от решения владельца. Любое внешнее действие требует отдельной проверки человеком.</p></div>
         <div class="protocol-flow" role="img" aria-label="Наблюдение, доказательства, гипотеза, решение человека, ограниченное действие и результат">
           <div><span>01</span><b>Наблюдение</b><small>снимок карточки, отзывов, кассы</small></div><i>→</i>
           <div><span>02</span><b>Доказательства</b><small>происхождение и свежесть</small></div><i>→</i>
@@ -223,6 +265,19 @@
           <div><span>05</span><b>Ограниченный тест</b><small>лимит и стоп-условие</small></div><i>→</i>
           <div><span>06</span><b>Результат</b><small>новое наблюдение, не вечное разрешение</small></div>
         </div>
+        <article class="core-contract-card panel">
+          <div class="core-contract-heading"><div><span class="eyebrow">Ядро проекта · версия 1.0.0</span><h3>Границы фиксированы, модули заменяемы</h3></div><span class="core-lock">SHA-256</span></div>
+          <p>Обновлять источники, расчёты и интерфейс можно только при сохранении восьми инвариантов. Материальное изменение ядра создаёт новую версию, а не молча переписывает прежнюю.</p>
+          <div class="core-invariants" aria-label="Ключевые инварианты ядра">
+            <span>Информация ≠ полномочие</span><span>Неопределённость видима</span><span>Пауза ≠ отказ</span><span>Адаптация ≠ оценка человека</span>
+          </div>
+          <details>
+            <summary>Коридор будущих расширений</summary>
+            <div class="extension-grid"><span>источники наблюдений</span><span>модели решений</span><span>модули интерфейса</span><span>профили аудита</span><span>ограниченные исполнители</span></div>
+            <p>Новая возможность обязана описать поток данных, влияние на полномочия, тесты и версию. Неуказанная возможность запрещена до нового явного решения.</p>
+          </details>
+          <a href="project-core.json" target="_blank" rel="noreferrer">Открыть машинную запись ядра →</a>
+        </article>
         <article class="integration-card panel">
             <div class="integration-brand"><span class="integration-mark">D</span><div><span class="eyebrow">Подключение по выбору</span><h3>Интерфейс Яндекс Директа (API)</h3></div></div>
           <div class="integration-copy">
@@ -242,7 +297,7 @@
             <div class="direct-chart-heading"><span>Дневной расход</span><small id="direct-period-label">—</small></div>
             <div id="direct-cost-chart" class="direct-cost-chart" role="img" aria-label="Дневной расход по данным отчёта"></div>
           </div>
-          <div class="direct-evidence-strip"><span>Что доказано</span><b id="direct-evidence-label">Только работоспособность интерфейса на синтетических данных</b><small>Конверсии Директа и Метрики не считаются подтверждёнными продажами. Инкрементальность рекламы не установлена.</small></div>
+          <div class="direct-evidence-strip"><span>Что доказано</span><b id="direct-evidence-label">Только работоспособность интерфейса на синтетических данных</b><small>Конверсии Директа и Метрики не считаются подтверждёнными продажами. Не установлено, сколько продаж появилось именно благодаря рекламе.</small></div>
           <div id="direct-error" class="direct-error" hidden></div>
           <div class="direct-metrics-actions">
             <button id="refresh-direct-demo" class="button button-secondary" type="button">Обновить демо</button>
@@ -279,10 +334,10 @@
             <a href="https://yandex.ru/legal/maps_api/ru/" target="_blank" rel="noreferrer">Условия API Карт ↗</a>
           </article>
         </div>
-        <div class="limitations"><strong>Что не доказано этим прототипом</strong><span>Рыночная доля Яндекса в конкретном городе</span><span>Истинность отзывов</span><span>Инкрементальность рекламных продаж</span><span>Юридическая квалификация спора</span><span>Будущее ранжирование</span></div>
+        <div class="limitations"><strong>Что не доказано этим прототипом</strong><span>Рыночная доля Яндекса в конкретном городе</span><span>Истинность отзывов</span><span>Продажи, возникшие именно благодаря рекламе</span><span>Юридическая оценка спора</span><span>Будущее ранжирование</span></div>
       </section>
 
-      <footer><span>Пилот MarketCloser · на основе UU-AAP/T · 26.08.2026</span><span><a href="legal.html">Конфиденциальность и условия</a> · <a href="https://github.com/Matawaka/uu-aap" target="_blank" rel="noreferrer">Исходный код</a> · Рекомендация ≠ разрешение ≠ действие</span></footer>
+      <footer><span>Пилот MarketCloser 0.5.3 · ядро 1.0.0 · на основе UU-AAP/T</span><span><a href="legal.html">Конфиденциальность и условия</a> · <a href="https://github.com/Matawaka/uu-aap" target="_blank" rel="noreferrer">Исходный код</a> · Рекомендация ≠ разрешение ≠ действие</span></footer>
     </main>
   </div>
 
@@ -309,7 +364,7 @@
             <div id="approval-issues" class="approval-issues"></div>
             <div class="composer-actions"><button id="save-response-draft" class="button button-secondary" type="button">Сохранить версию</button><button id="approve-response" class="button button-primary" type="button" disabled>Одобрить и записать ответ</button></div>
             <button id="copy-approved-response" class="button button-quiet full-button" type="button" disabled>Скопировать одобренный ответ для ручной публикации</button>
-            <p class="copy-boundary">Одобрение действует 15 минут и связано с текущим отзывом, доказательствами и текстом. Любое изменение или попытка копирования закрывает рубеж допуска. Успех буфера обмена не доказывает вставку или публикацию в Яндексе.</p>
+            <p class="copy-boundary">Одобрение действует 15 минут и связано с текущим отзывом, проверками и текстом. Любое изменение или попытка копирования отменяет это одобрение. Успех буфера обмена не доказывает вставку или публикацию в Яндексе.</p>
           </div>
         </section>
         <aside class="case-evidence">
@@ -350,13 +405,30 @@
         <label><input data-profile-module name="modules" type="checkbox" value="evidence" checked><span><b>Доказательства</b><small>происхождение и свежесть данных</small></span></label>
       </fieldset>
       <div class="locked-safety"><span>Всегда включено</span><b>Границы ответственности и блокировки внешних действий</b></div>
-      <div class="dialog-actions"><button id="standard-profile" class="button button-secondary" type="button">Стандартный профиль</button><button class="button button-primary" type="submit">Сохранить на устройстве</button></div>
+      <div class="dialog-actions"><button id="standard-profile" class="button button-secondary" type="button">Вернуть базовую настройку</button><button class="button button-primary" type="submit">Сохранить на устройстве</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="continuity-dialog" class="sheet-dialog continuity-dialog">
+    <form id="continuity-form">
+      <div class="modal-heading"><div><span class="eyebrow">Добровольная локальная контрольная точка</span><h2>Опора продолжения</h2></div><button id="close-continuity" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
+      <p class="dialog-intro">Зафиксируйте не обещание «не сдаваться», а проверяемую причину продолжить, один небольшой шаг и честное условие остановки. Приложение не оценивает характер, здоровье или компетентность.</p>
+      <label><span>Режим</span><select name="mode"><option value="active">Продолжать по контрольной точке</option><option value="paused">Явная пауза без отказа от проекта</option></select></label>
+      <label><span>Зачем продолжать сейчас</span><textarea name="purpose" rows="3" maxlength="600" placeholder="Какой результат стоит сохранить или проверить?"></textarea></label>
+      <label><span>Один следующий шаг</span><textarea name="nextStep" rows="2" maxlength="360" placeholder="Небольшое действие без скрытого расширения полномочий"></textarea></label>
+      <label><span>Как проверить завершение</span><textarea name="completionEvidence" rows="2" maxlength="360" placeholder="Наблюдаемый результат, файл, сверка или запись"></textarea></label>
+      <label><span>Стоп-условие</span><textarea name="stopCondition" rows="2" maxlength="360" placeholder="Когда нужно остановиться и пересмотреть план"></textarea></label>
+      <label><span>Дата пересмотра</span><input name="reviewOn" type="date"></label>
+      <button id="continuity-template" class="text-button" type="button">Подставить безопасный базовый пример</button>
+      <label class="consent-row"><input name="continuityAcknowledged" type="checkbox" value="yes" required><span><b>Я понимаю границу этой записи</b><small>Она меняет только локальный план, не разрешает внешнее действие и не уменьшает мои полномочия при паузе.</small></span></label>
+      <div id="continuity-dialog-result" class="direct-error" hidden></div>
+      <button class="button button-primary full-button" type="submit">Создать следующую версию</button>
     </form>
   </dialog>
 
   <dialog id="direct-dialog" class="sheet-dialog direct-dialog">
     <form id="direct-request-form">
-      <div class="modal-heading"><div><span class="eyebrow">Рубеж допуска · внешнее подключение</span><h2>Источник метрик Директа</h2></div><button id="close-direct-request" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
+      <div class="modal-heading"><div><span class="eyebrow">Подключение требует отдельного решения</span><h2>Источник метрик Директа</h2></div><button id="close-direct-request" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
       <div class="boundary-callout"><strong>Только чтение отчёта.</strong><p>Маршрут принимает ограниченную форму отчёта и не содержит способов изменения кампаний. OAuth‑токен живёт только в памяти этой вкладки и не попадает в локальное хранилище или аудит.</p></div>
       <label><span>Режим</span><select id="direct-mode" name="mode"><option value="demo">Демонстрационные данные без подключения</option><option value="live">Реальный отчёт только для чтения через сервер без состояния</option></select></label>
       <label><span>Период</span><select name="period"><option value="14">14 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней — максимум прототипа</option></select></label>
@@ -387,7 +459,7 @@
       <div id="audit-counts" class="audit-count-grid"></div>
       <label><span>Состав файла</span><select name="exportMode"><option value="metadata" selected>Только метаданные, без текстов (рекомендуется)</option><option value="redacted">С текстом и эвристической маскировкой</option><option value="full">Полный локальный текст — повышенный риск</option></select></label>
       <label><span>Что разработчику важно понять</span><textarea name="developerNote" rows="5" maxlength="4000" placeholder="Что было удобно, где вы сомневались, чего не хватило?"></textarea></label>
-      <div class="audit-content-list"><strong>В файл входят</strong><span>состояния кейсов</span><span>ссылки доказательств по выбранному режиму</span><span>версии ответов</span><span>состояния рубежей допуска</span><span>значимые события без записи клавиш</span></div>
+      <div class="audit-content-list"><strong>В файл входят</strong><span>состояния кейсов</span><span>ссылки проверок по выбранному режиму</span><span>версии ответов</span><span>результаты проверок перед действием</span><span>значимые события без записи клавиш</span></div>
       <label class="consent-row"><input name="auditReviewed" type="checkbox" value="yes" required><span><b>Я понимаю, что должен проверить файл перед передачей</b><small>Автоматическая маскировка эвристическая и может пропустить чувствительный фрагмент.</small></span></label>
       <label class="consent-row"><input name="sharingAuthority" type="checkbox" value="yes" required><span><b>Я вправе передать выбранные данные получателю</b><small>Экспорт не означает согласие покупателей и не передаёт разработчику право публиковать ответы или использовать данные для иной цели.</small></span></label>
       <div id="audit-result" class="audit-result" hidden></div>
@@ -395,13 +467,15 @@
     </form>
   </dialog>
 
-  <script src="decision-core.js?v=7"></script>
-  <script src="adaptation-core.js?v=7"></script>
-  <script src="terminology-core.js?v=7"></script>
-  <script src="review-workflow-core.js?v=7"></script>
-  <script src="yandex-direct-core.js?v=7"></script>
-  <script src="app.js?v=7"></script>
-  <script src="pilot-shell.js?v=7"></script>
-  <script src="yandex-direct-adapter.js?v=7"></script>
+  <script src="decision-core.js?v=9"></script>
+  <script src="adaptation-core.js?v=9"></script>
+  <script src="terminology-core.js?v=9"></script>
+  <script src="review-workflow-core.js?v=9"></script>
+  <script src="project-core.js?v=9"></script>
+  <script src="yandex-direct-core.js?v=9"></script>
+  <script src="app.js?v=9"></script>
+  <script src="pilot-shell.js?v=9"></script>
+  <script src="project-core-adapter.js?v=9"></script>
+  <script src="yandex-direct-adapter.js?v=9"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 param(
-  [string]$Version = "0.5.1",
+  [string]$Version = "0.5.3",
   [string]$ReleaseDate = "20260826"
 )
 
@@ -10,6 +10,17 @@ $archiveName = "MarketCloser-PWA-$Version-$ReleaseDate.zip"
 $archivePath = Join-Path $distRoot $archiveName
 $manifestPath = Join-Path $pilotRoot "release-manifest.json"
 $stageRoot = Join-Path $distRoot ".release-stage-$Version-$ReleaseDate"
+$pilotGitPath = $pilotRoot.Replace("\", "/")
+
+$sourceCommitSha = (& git -c "safe.directory=$pilotGitPath" -C $pilotRoot rev-parse HEAD).Trim()
+if ($LASTEXITCODE -ne 0 -or -not $sourceCommitSha) {
+  throw "Cannot resolve the source commit."
+}
+$workingTreeDirty = @(& git -c "safe.directory=$pilotGitPath" -C $pilotRoot status --porcelain).Count -gt 0
+$lastPublishedCommitSha = (& git -c "safe.directory=$pilotGitPath" -C $pilotRoot rev-parse refs/remotes/origin/main).Trim()
+if ($LASTEXITCODE -ne 0 -or -not $lastPublishedCommitSha) {
+  $lastPublishedCommitSha = $sourceCommitSha
+}
 
 $releaseFiles = @(
   "index.html",
@@ -19,6 +30,9 @@ $releaseFiles = @(
   "adaptation-core.js",
   "terminology-core.js",
   "review-workflow-core.js",
+  "project-core.js",
+  "project-core-adapter.js",
+  "project-core.json",
   "yandex-direct-core.js",
   "yandex-direct-adapter.js",
   "serverless/yandex-direct-reports-worker.mjs",
@@ -31,12 +45,23 @@ $releaseFiles = @(
   "sw.js",
   "icon.svg",
   "audit.schema.json",
+  "demo-case.json",
+  "test-decision-core.js",
+  "test-review-workflow.js",
+  "test-project-core.js",
+  "test-yandex-direct-core.js",
+  "test-yandex-direct-worker.mjs",
+  "test-server.mjs",
+  "test-terminology.js",
   "manifest.json",
   "LICENSE.md",
   "NOTICE.md",
   "SECURITY.md",
   "README.md",
   "TERMINOLOGY.ru.md",
+  "PROJECT_CORE.ru.md",
+  "REPOSITORY_PUBLICATION.ru.md",
+  "UX_AUDIT-0.5.2.ru.md",
   "AUDIT.ru.md",
   "INSTALL.ru.md",
   "HOSTING_DECISION.ru.md",
@@ -106,12 +131,18 @@ $releaseManifest = [ordered]@{
     geoRestrictionEnforced = $false
   }
   sourceControl = [ordered]@{
-    visibility = "public"
-    repositoryName = "marketcloser-public"
-    repositoryUrl = "https://github.com/Matawaka/marketcloser-public"
-    sourceCommitSha = "d463e3a7e7bf030cc57ed05911aba7d8309872d7"
-    receiptUrl = "https://github.com/Matawaka/marketcloser-public/commit/d463e3a7e7bf030cc57ed05911aba7d8309872d7"
-    lastPublishedCommitSha = "ac83932317cbfd56b7875c27d15d0cd1cac49fa6"
+    visibility = "private-temporary"
+    repositoryName = "marketcloser"
+    repositoryUrl = "https://github.com/Matawaka/marketcloser"
+    plannedPublicDisclosure = $true
+    publicDisclosureAuthorized = $false
+    priorPublicRepositoryUrl = "https://github.com/Matawaka/marketcloser-public"
+    sourceCommitSha = $sourceCommitSha
+    sourceCommitIsExactSnapshot = -not $workingTreeDirty
+    workingTreeIncluded = $workingTreeDirty
+    snapshotIntegritySource = "per-file SHA-256 records in this manifest"
+    receiptUrl = if ($workingTreeDirty) { $null } else { "https://github.com/Matawaka/marketcloser/commit/$sourceCommitSha" }
+    lastPublishedCommitSha = $lastPublishedCommitSha
   }
   hosting = [ordered]@{
     provider = "Timeweb Cloud App Platform"
@@ -122,13 +153,20 @@ $releaseManifest = [ordered]@{
     rollbackUrl = "https://matawaka-marketcloser-public-34a3.twc1.net/"
     receiptRecorded = $true
   }
-  privacyNoticeVersion = "2026-08-26.v4"
+  privacyNoticeVersion = "2026-08-26.v5"
+  projectCore = [ordered]@{
+    version = "1.0.0"
+    digest = "8e80dda9183e86885952347826922eafe131a7ec274593d90ef94b6da0008169"
+    materialChangeRequiresSuccessor = $true
+  }
   hashAlgorithm = "SHA-256"
   hashScope = "Source files before ZIP creation; this manifest is excluded to avoid a self-reference."
   files = @($fileRecords)
   authority = [ordered]@{
     packageGrantsExternalAction = $false
     publicGitHubRepositoryCreationAuthorized = $true
+    privateGitHubRepositoryCreationAuthorized = $true
+    newRepositoryPublicDisclosureAuthorized = $false
     limitedTimewebTechnicalDeploymentAuthorized = $true
     timewebStatelessMigrationAuthorized = $true
     paidDomainPurchaseAuthorized = $false
@@ -138,6 +176,7 @@ $releaseManifest = [ordered]@{
     directUserTokenIssuanceAuthorized = $false
     directApiConnectionAuthorized = $false
     reviewPublicationAuthorized = $false
+    continuityCheckpointAuthorizesExternalAction = $false
     userMustReviewAuditBeforeSharing = $true
     userMustConfirmAuthorityToShare = $true
   }

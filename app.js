@@ -8,7 +8,8 @@
   const REVIEW_CASES_KEY = "marketcloser.review-cases.v2";
   const AUDIT_EVENTS_KEY = "marketcloser.audit-events.v2";
   const PROFILE_KEY = "marketcloser.profile.v1";
-  const APP_VERSION = "0.5.1-pilot";
+  const CONTINUITY_KEY = "marketcloser.continuity.v1";
+  const APP_VERSION = "0.5.3-pilot";
   const MAX_AUDIT_EVENTS = 2_000;
   const currency = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", maximumFractionDigits: 0 });
   const integer = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
@@ -24,12 +25,14 @@
 
   const storedReviews = readStored(REVIEW_CASES_KEY, demoReviews);
   const storedEvents = readStored(AUDIT_EVENTS_KEY, []);
+  const storedScenario = readStored(SCENARIO_KEY, null);
   const state = {
     result: null,
     activeReviewId: null,
     reviews: (Array.isArray(storedReviews) ? storedReviews : demoReviews).map(workflow.ensureCase),
     auditEvents: Array.isArray(storedEvents) ? storedEvents : [],
     copyPending: false,
+    scenarioSource: storedScenario ? "user" : "demo",
   };
 
   function readStored(key, fallback) {
@@ -98,7 +101,7 @@
     $("#economics-list").innerHTML = [
       metricRow("Цена лида", formatMaybe(economics.costPerLead, currency), "neutral", "событие, не продажа"),
       metricRow("Цена продажи", formatMaybe(economics.costPerSale, currency), economics.costPerSale > result.input.grossProfitPerSale ? "danger" : "warning", "только подтверждённые продажи"),
-      metricRow("Расчётная отдача (ROMI)", economics.romi === null ? "нет данных" : `${economics.romi}%`, economics.romi !== null && economics.romi < 0 ? "danger" : "warning", "дополнительный эффект рекламы не доказан"),
+      metricRow("Условная отдача на рекламу", economics.romi === null ? "нет данных" : `${economics.romi}%`, economics.romi !== null && economics.romi < 0 ? "danger" : "warning", "не доказанная окупаемость"),
       metricRow("Резерв", `${result.input.reserveWeeks} нед.`, result.input.reserveWeeks < 8 ? "danger" : "safe", "до финансового ограничения"),
     ].join("");
     setText("#economics-caveat", economics.caveat);
@@ -125,10 +128,43 @@
       <article class="action-card"><div class="action-number">${String(action.priority).padStart(2, "0")}</div><div class="action-body"><div class="action-meta"><span>${action.owner}</span><span>${action.horizon}</span><span>${action.reversible ? "обратимо" : "публикация необратима"}</span></div><h3>${action.title}</h3><dl><div><dt>Критерий</dt><dd>${action.success}</dd></div><div><dt>Стоп</dt><dd>${action.stop}</dd></div></dl></div></article>`).join("");
   }
 
+  function renderRealityCheck(result) {
+    const isDemo = state.scenarioSource === "demo";
+    const evidenceStates = [result.input.attributionEvidence, result.input.financeEvidence, result.input.reviewEvidence];
+    const weakCount = evidenceStates.filter((status) => status !== "verified").length + (result.evidence.stale ? 1 : 0);
+    const firstAction = result.actions[0];
+    const source = $("#reality-check");
+    source.dataset.source = isDemo ? "demo" : "user";
+    setText("#scenario-source", isDemo ? "Вымышленный пример" : "Ваш черновик");
+    setText("#reality-title", isDemo ? "Это не оценка вашего бизнеса" : "Вывод зависит от качества введённых данных");
+    setText("#reality-summary", isDemo
+      ? "Сейчас показаны демонстрационные числа. Замените хотя бы долю обращений из Яндекса, денежный запас, рекламный расход и подтверждённые оплаты."
+      : weakCount
+        ? `Вы ввели свои числа, но ${weakCount} ${weakCount === 1 ? "основание требует" : "основания требуют"} дополнительной проверки. Не принимайте необратимое решение по одному этому расчёту.`
+        : "Все три источника отмечены как сверенные, но это отметка пользователя, а не независимая проверка приложения.");
+    setText("#first-action-title", firstAction?.title || "Проверить исходные данные");
+    setText("#first-action-meta", firstAction ? `${firstAction.owner} · ${firstAction.horizon}` : "до любых затрат");
+    setText("#assumption-count", isDemo ? "все" : String(weakCount));
+    setText("#assumption-label", isDemo
+      ? "числа взяты из примера"
+      : weakCount === 0
+        ? "отмечены как сверенные"
+        : weakCount === 1
+          ? "основание требует проверки"
+          : "основания требуют проверки");
+    $("#assumption-list").innerHTML = [
+      isDemo ? "Все исходные числа вымышлены и служат только для демонстрации интерфейса." : null,
+      `Источник обращений: ${result.evidence.statuses.attribution}; приложение не сверяет его с кассой автоматически.`,
+      `Продажи и прибыль: ${result.evidence.statuses.finance}; расход нельзя считать окупившимся только по кликам или обращениям.`,
+      `Отзывы: ${result.evidence.statuses.reviews}; текст отзыва остаётся утверждением клиента, пока вы не нашли случай в своём учёте.`,
+      `Давность данных: ${result.input.dataAgeDays} дн.; условия платформы и состояние бизнеса могли измениться.`,
+    ].filter(Boolean).map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+  }
+
   function renderEvidence(result) {
     const entries = [
-      ["Атрибуция обращений", result.evidence.statuses.attribution, result.input.attributionEvidence],
-      ["Финансовые данные", result.evidence.statuses.finance, result.input.financeEvidence],
+      ["Источник обращений", result.evidence.statuses.attribution, result.input.attributionEvidence],
+      ["Продажи и прибыль", result.evidence.statuses.finance, result.input.financeEvidence],
       ["Отзывы и рейтинг", result.evidence.statuses.reviews, result.input.reviewEvidence],
       ["Свежесть наблюдения", `${result.input.dataAgeDays} дн.`, result.evidence.stale ? "unknown" : "verified"],
     ];
@@ -173,6 +209,7 @@
     renderFailures(state.result);
     renderActions(state.result);
     renderEvidence(state.result);
+    renderRealityCheck(state.result);
   }
 
   function setFormValues(values) {
@@ -187,12 +224,13 @@
   }
 
   function loadInitialScenario() {
-    setFormValues(readStored(SCENARIO_KEY, core.DEFAULT_INPUT));
+    setFormValues(storedScenario || core.DEFAULT_INPUT);
     recalculate();
   }
 
   function loadDefaults() {
     localStorage.removeItem(SCENARIO_KEY);
+    state.scenarioSource = "demo";
     setFormValues(core.DEFAULT_INPUT);
     recalculate();
   }
@@ -327,12 +365,21 @@
 
   form.addEventListener("submit", recalculate);
   form.addEventListener("input", () => {
+    state.scenarioSource = "user";
     window.clearTimeout(form._timer);
     form._timer = window.setTimeout(() => { recalculate(); saveScenario(); }, 160);
   });
   $("#reset-scenario").addEventListener("click", loadDefaults);
+  $("#start-own-scenario").addEventListener("click", () => {
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => form.elements.platformLeadShare.focus(), 350);
+  });
+  $("#show-first-action").addEventListener("click", () => {
+    $("#action-list")?.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
   $("#download-record").addEventListener("click", downloadRecord);
   $("#fresh-observation").addEventListener("click", () => {
+    state.scenarioSource = "user";
     form.elements.namedItem("dataAgeDays").value = 0;
     recalculate();
     saveScenario();
@@ -478,7 +525,17 @@
     if (data.get("auditReviewed") !== "yes" || data.get("sharingAuthority") !== "yes") return;
     const exportMode = data.get("exportMode");
     recordEvent("audit_exported", { exportMode, caseCount: state.reviews.length, eventCountAtExport: state.auditEvents.length + 1, automaticallyTransmitted: false });
-    const audit = workflow.buildAudit({ reviews: state.reviews, events: state.auditEvents, profile: readStored(PROFILE_KEY, null), scenario: state.result?.input || null, exportMode, developerNote: data.get("developerNote"), appVersion: APP_VERSION });
+    const audit = workflow.buildAudit({
+      reviews: state.reviews,
+      events: state.auditEvents,
+      profile: readStored(PROFILE_KEY, null),
+      scenario: state.result?.input || null,
+      continuity: readStored(CONTINUITY_KEY, null),
+      projectCore: window.MarketCloserProjectCore?.CORE_CONTRACT || null,
+      exportMode,
+      developerNote: data.get("developerNote"),
+      appVersion: APP_VERSION,
+    });
     try {
       const finalized = await workflow.finalizeAudit(audit);
       downloadJson(finalized, `marketcloser-audit-${new Date().toISOString().slice(0, 10)}.json`);
@@ -499,7 +556,7 @@
 
   window.addEventListener("marketcloser:audit", (event) => {
     const detail = event.detail || {};
-    if (typeof detail.type !== "string" || !detail.type.startsWith("direct_")) return;
+    if (typeof detail.type !== "string" || !/^(direct_|continuity_)/u.test(detail.type)) return;
     recordEvent(detail.type, detail.payload || {});
   });
 
@@ -508,6 +565,7 @@
     if (!Number.isFinite(detail.cost) || detail.cost < 0) return;
     form.elements.directSpend.value = Math.round(detail.cost);
     form.elements.dataAgeDays.value = Math.max(0, Number(detail.ageDays) || 0);
+    state.scenarioSource = "user";
     recalculate();
     recordEvent("direct_spend_applied_locally", {
       periodFrom: detail.periodFrom,

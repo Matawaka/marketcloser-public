@@ -152,6 +152,8 @@ const workflow = require("./review-workflow-core.js");
     events: [event],
     profile: { need: "Написать owner@example.com", businessType: "food" },
     scenario: { businessName: "Секретное кафе", locality: "Точный адрес", platformLeadShare: 82 },
+    continuity: { revision: 2, mode: "active", purpose: "Продолжить owner@example.com", nextStep: "Сверить кассу", completionEvidence: "Есть запись", stopCondition: "При расхождении остановиться", reviewOn: "2026-08-30" },
+    projectCore: require("./project-core.js").CORE_CONTRACT,
     exportMode: "redacted",
     developerNote: "Связь: dev@example.com",
   });
@@ -164,13 +166,17 @@ const workflow = require("./review-workflow-core.js");
   assert.doesNotMatch(audit.developerFeedback, /dev@example\.com/u);
   assert.equal(audit.authority.automaticallyTransmitted, false);
   assert.equal(audit.authority.externalPublicationAuthorized, false);
-  assert.equal(audit.authority.legalNoticeVersion, "2026-08-26.v4");
+  assert.equal(audit.authority.legalNoticeVersion, "2026-08-26.v5");
   assert.equal(audit.app.localFirst, true);
   assert.equal(audit.app.backendProfile, "bounded-stateless");
   assert.equal(audit.app.persistentServerState, false);
   assert.equal("serverless" in audit.app, false);
   assert.equal(audit.cases[0].responses[0].checklist.platformPolicyChecked, true);
-  assert.equal(audit.schemaVersion, "0.3");
+  assert.equal(audit.schemaVersion, "0.4");
+  assert.equal(audit.projectCore.coreVersion, "1.0.0");
+  assert.match(audit.projectCore.digest, /^[a-f0-9]{64}$/u);
+  assert.equal(audit.continuity.externalActionAuthorized, false);
+  assert.doesNotMatch(audit.continuity.purpose, /owner@example\.com/u);
   assert.equal(audit.cases[0].responses[1].actionLifecycle.phases.close.successorState, "copied_not_published");
 
   const finalized = await workflow.finalizeAudit(audit);

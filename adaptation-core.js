@@ -9,7 +9,7 @@
     dependency: { label: "Зависимость", short: "Каналы", safeOrder: 2 },
     economics: { label: "Экономика", short: "Деньги", safeOrder: 1 },
     reviews: { label: "Отзывы", short: "Отзывы", safeOrder: 3 },
-    evidence: { label: "Доказательства", short: "Данные", safeOrder: 4 },
+    evidence: { label: "Основания", short: "Данные", safeOrder: 4 },
   });
 
   const DEFAULT_PROFILE = Object.freeze({
@@ -74,7 +74,7 @@
     return {
       primary: primary.id,
       primaryLabel: MODULES[primary.id].label,
-      summary: primary.score > 0 ? primary.summary : "Стандартный профиль: начинаем с денежного потока, затем проверяем зависимость и качество данных.",
+      summary: primary.score > 0 ? primary.summary : "Начинаем с денежного потока, затем проверяем зависимость и качество данных.",
       orderedModules,
       matchedSignals: scored.filter((item) => item.score > 0).map((item) => ({ id: item.id, score: item.score })),
       lockedModules: ["responsibility", "action-gates"],

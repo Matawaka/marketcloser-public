@@ -16,17 +16,17 @@
 | Каноническое понятие | Интерфейс | Первое техническое упоминание | Машинный идентификатор |
 |---|---|---|---|
 | State | состояние | состояние (State) | `state` |
-| Evidence Anchor | доказательная опора | доказательная опора (Evidence Anchor) | `evidence_anchor` |
+| Evidence Anchor | опорный факт | опорный факт (Evidence Anchor) | `evidence_anchor` |
 | Possibility | допустимая возможность | допустимая возможность (Possibility) | `possibility` |
 | Intent | намерение | намерение (Intent) | `intent` |
 | Authority | полномочие | полномочие (Authority) | `authority` |
 | Responsibility | ответственность | ответственность (Responsibility) | `responsibility` |
-| Action Gate | рубеж допуска к действию | рубеж допуска к действию (Action Gate) | `action_gate` |
+| Action Gate | проверка перед действием | проверка перед действием (Action Gate) | `action_gate` |
 | Outcome | наблюдаемый исход | наблюдаемый исход (Outcome) | `outcome` |
 | Successor State | последующее состояние | последующее состояние (Successor State) | `successor_state` |
 | fail-closed | при сомнении — запрет | отказ по умолчанию (fail-closed) | `fail_closed` |
-| pre-action evidence bundle | пакет оснований перед действием | пакет оснований перед действием (pre-action evidence bundle) | `pre_action_evidence_bundle` |
-| authorize-admission | повторная проверка допуска | повторная проверка допуска (authorize-admission) | `authorize_admission` |
+| pre-action evidence bundle | проверочный пакет перед действием | проверочный пакет перед действием (pre-action evidence bundle) | `pre_action_evidence_bundle` |
+| authorize-admission | повторная проверка перед действием | повторная проверка перед действием (authorize-admission) | `authorize_admission` |
 | one-shot | одноразовое разрешение | одноразовое разрешение (one-shot) | `one_shot` |
 | Clipboard API | системный буфер обмена | системный интерфейс буфера обмена (Clipboard API) | `clipboard.writeText` |
 | hash commitment | контрольная хэш-привязка | контрольная хэш-привязка (hash commitment) | `hash_commitment` |
