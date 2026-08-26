@@ -79,7 +79,7 @@ const workflow = require("./review-workflow-core.js");
   assert.doesNotMatch(audit.developerFeedback, /dev@example\.com/u);
   assert.equal(audit.authority.automaticallyTransmitted, false);
   assert.equal(audit.authority.externalPublicationAuthorized, false);
-  assert.equal(audit.authority.legalNoticeVersion, "2026-08-25.v3");
+  assert.equal(audit.authority.legalNoticeVersion, "2026-08-26.v4");
   assert.equal(audit.cases[0].responses[0].checklist.platformPolicyChecked, true);
 
   const finalized = await workflow.finalizeAudit(audit);

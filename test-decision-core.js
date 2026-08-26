@@ -59,8 +59,9 @@ assert.equal(manifest.profile, "T");
 assert.equal(manifest.verification.artifact_sha256, null);
 const publicationAuthority = manifest.responsibility.find((entry) => entry.scope === "publication_authorization");
 assert.equal(publicationAuthority.status, "accepted");
-assert.match(publicationAuthority.limitations, /separate public GitHub repository/i);
-assert.match(publicationAuthority.limitations, /excludes API connections/i);
+assert.match(publicationAuthority.limitations, /opt-in read-only Reports connector/i);
+assert.match(publicationAuthority.limitations, /without a new user gate/i);
+assert.match(publicationAuthority.limitations, /write access/i);
 
 const demo = JSON.parse(fs.readFileSync(path.join(__dirname, "demo-case.json"), "utf8"));
 assert.deepEqual(core.normalizeInput(demo), core.normalizeInput(core.DEFAULT_INPUT));

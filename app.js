@@ -7,7 +7,7 @@
   const REVIEW_CASES_KEY = "marketcloser.review-cases.v2";
   const AUDIT_EVENTS_KEY = "marketcloser.audit-events.v2";
   const PROFILE_KEY = "marketcloser.profile.v1";
-  const APP_VERSION = "0.3.2-pilot";
+  const APP_VERSION = "0.4.0-pilot";
   const MAX_AUDIT_EVENTS = 2_000;
   const currency = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", maximumFractionDigits: 0 });
   const integer = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });
@@ -430,6 +430,27 @@
     const target = $(`#${button.dataset.target}`);
     target?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
+
+  window.addEventListener("marketcloser:audit", (event) => {
+    const detail = event.detail || {};
+    if (typeof detail.type !== "string" || !detail.type.startsWith("direct_")) return;
+    recordEvent(detail.type, detail.payload || {});
+  });
+
+  window.addEventListener("marketcloser:apply-direct-spend", (event) => {
+    const detail = event.detail || {};
+    if (!Number.isFinite(detail.cost) || detail.cost < 0) return;
+    form.elements.directSpend.value = Math.round(detail.cost);
+    form.elements.dataAgeDays.value = Math.max(0, Number(detail.ageDays) || 0);
+    recalculate();
+    recordEvent("direct_spend_applied_locally", {
+      periodFrom: detail.periodFrom,
+      periodTo: detail.periodTo,
+      source: detail.source,
+      amountIncluded: false,
+      changedExternalPlatform: false,
+    });
+  });
 
   loadInitialScenario();
   renderReviews();

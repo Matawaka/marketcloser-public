@@ -214,7 +214,7 @@
         automaticallyTransmitted: false,
         externalPublicationAuthorized: false,
         developerAnalysisAuthorizedOnlyAfterManualSharing: true,
-        legalNoticeVersion: "2026-08-25.v3",
+        legalNoticeVersion: "2026-08-26.v4",
       },
       unresolved: [
         "The application does not verify that a copied response was published in Yandex.",

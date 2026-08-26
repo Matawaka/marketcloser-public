@@ -21,7 +21,7 @@
     <aside class="sidebar" aria-label="Навигация по отчёту">
       <a class="brand" href="#overview" aria-label="MarketCloser — на главную">
         <span class="brand-mark">MC</span>
-        <span><b>MARKET</b><small>CLOSER / 0.3.2</small></span>
+        <span><b>MARKET</b><small>CLOSER / 0.4.0</small></span>
       </a>
       <nav>
         <button class="nav-link active" type="button" data-target="overview"><span>01</span>Сводка</button>
@@ -227,10 +227,28 @@
           <div class="integration-brand"><span class="integration-mark">D</span><div><span class="eyebrow">Опциональное подключение</span><h3>Яндекс Директ API</h3></div></div>
           <div class="integration-copy">
             <span id="direct-status" class="integration-status disconnected">Не подключён</span>
-            <p id="direct-request-note">OAuth, токены и статистика отсутствуют.</p>
+            <p id="direct-request-note">Живые данные отсутствуют; ниже показан явно маркированный демонстрационный снимок.</p>
           </div>
           <div class="integration-boundary"><span>По умолчанию</span><b>Нет доступа · нет фонового обмена · нет права записи</b></div>
-          <button id="open-direct-request" class="button button-secondary" type="button">Запросить подключение</button>
+          <button id="open-direct-request" class="button button-secondary" type="button">Настроить метрики</button>
+        </article>
+        <article id="direct-metrics-panel" class="direct-metrics-panel panel" aria-labelledby="direct-metrics-title">
+          <div class="direct-metrics-heading">
+            <div><span class="eyebrow">Наблюдение Reports API</span><h3 id="direct-metrics-title">Пульс рекламы</h3></div>
+            <div class="direct-source-meta"><span id="direct-source-badge" class="source-badge demo">Демо · не данные аккаунта</span><time id="direct-fetched-at">—</time></div>
+          </div>
+          <div id="direct-metric-grid" class="direct-metric-grid" aria-live="polite"></div>
+          <div class="direct-chart-shell">
+            <div class="direct-chart-heading"><span>Дневной расход</span><small id="direct-period-label">—</small></div>
+            <div id="direct-cost-chart" class="direct-cost-chart" role="img" aria-label="Дневной расход по данным отчёта"></div>
+          </div>
+          <div class="direct-evidence-strip"><span>Что доказано</span><b id="direct-evidence-label">Только работоспособность интерфейса на синтетических данных</b><small>Конверсии Директа и Метрики не считаются подтверждёнными продажами. Инкрементальность рекламы не установлена.</small></div>
+          <div id="direct-error" class="direct-error" hidden></div>
+          <div class="direct-metrics-actions">
+            <button id="refresh-direct-demo" class="button button-secondary" type="button">Обновить демо</button>
+            <button id="apply-direct-spend" class="button button-quiet" type="button" disabled>Перенести расход в сценарий</button>
+            <button id="open-direct-settings" class="text-button" type="button">Источник и доступ →</button>
+          </div>
         </article>
         <article class="audit-card panel">
           <div><span class="eyebrow">Пилотный журнал</span><h3>Аудит для обратной связи</h3><p>Значимые действия, доказательства и версии ответов сохраняются локально. Экспорт не отправляется автоматически.</p></div>
@@ -264,7 +282,7 @@
         <div class="limitations"><strong>Что не доказано этим прототипом</strong><span>Рыночная доля Яндекса в конкретном городе</span><span>Истинность отзывов</span><span>Инкрементальность рекламных продаж</span><span>Юридическая квалификация спора</span><span>Будущее ранжирование</span></div>
       </section>
 
-      <footer><span>MarketCloser pilot · UU-AAP/T-inspired · 25.08.2026</span><span><a href="legal.html">Конфиденциальность и условия</a> · <a href="https://github.com/Matawaka/uu-aap" target="_blank" rel="noreferrer">Исходный код</a> · Рекомендация ≠ разрешение ≠ действие</span></footer>
+      <footer><span>MarketCloser pilot · UU-AAP/T-inspired · 26.08.2026</span><span><a href="legal.html">Конфиденциальность и условия</a> · <a href="https://github.com/Matawaka/uu-aap" target="_blank" rel="noreferrer">Исходный код</a> · Рекомендация ≠ разрешение ≠ действие</span></footer>
     </main>
   </div>
 
@@ -337,13 +355,21 @@
   </dialog>
 
   <dialog id="direct-dialog" class="sheet-dialog direct-dialog">
-    <form id="direct-request-form" method="dialog">
-      <div class="modal-heading"><div><span class="eyebrow">Action gate · внешняя интеграция</span><h2>Запрос на Директ API</h2></div><button id="close-direct-request" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
-      <div class="boundary-callout"><strong>Сейчас подключения не произойдёт.</strong><p>Приложение лишь сохранит локальное намерение. OAuth, доступ к аккаунту и получение данных потребуют отдельного подтверждённого шага.</p></div>
-      <label><span>Желаемый объём</span><select name="scope"><option value="reports">Только read-only статистика Reports</option><option value="plan">Сначала только план интеграции</option></select></label>
-      <label class="consent-row"><input name="explicitRequest" type="checkbox" value="yes" required><span><b>Я явно запрашиваю подготовку подключения</b><small>Это не разрешает менять кампании, бюджет или объявления.</small></span></label>
-      <ul class="connection-steps"><li><span>01</span>Проверить условия и нужный аккаунт</li><li><span>02</span>Отдельно пройти OAuth</li><li><span>03</span>Начать с read-only отчётов</li><li><span>04</span>Любую запись вынести в новый запрос</li></ul>
-      <button class="button button-primary full-button" type="submit">Сохранить запрос локально</button>
+    <form id="direct-request-form">
+      <div class="modal-heading"><div><span class="eyebrow">Action gate · внешняя интеграция</span><h2>Источник метрик Директа</h2></div><button id="close-direct-request" class="icon-button" type="button" aria-label="Закрыть">×</button></div>
+      <div class="boundary-callout"><strong>Только чтение отчёта.</strong><p>Маршрут принимает ограниченную спецификацию Reports и не содержит методов изменения кампаний. OAuth‑токен живёт только в памяти этой вкладки и не попадает в localStorage или аудит.</p></div>
+      <label><span>Режим</span><select id="direct-mode" name="mode"><option value="demo">Демонстрационные данные без подключения</option><option value="live">Живой read-only отчёт через serverless-маршрут</option></select></label>
+      <label><span>Период</span><select name="period"><option value="14">14 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней — максимум прототипа</option></select></label>
+      <div id="direct-live-fields" class="direct-live-fields" hidden>
+        <label><span>Serverless-маршрут</span><input name="endpoint" type="text" value="./api/yandex-direct/reports" readonly><small>Тот же HTTPS-origin; статический хостинг без функции вернёт ошибку подключения.</small></label>
+        <label><span>OAuth-токен Директа</span><input name="token" type="password" autocomplete="off" spellcheck="false" placeholder="Не сохраняется и не журналируется"><small>Не вставляйте пароль Яндекса. Нужен только отзываемый OAuth-токен с доступом direct:api.</small></label>
+        <label><span>Client-Login, если требуется</span><input name="clientLogin" type="text" autocomplete="off" maxlength="255" placeholder="Логин клиента агентства — необязательно"></label>
+      </div>
+      <label class="consent-row"><input name="explicitRequest" type="checkbox" value="yes" required><span><b>Я явно запрашиваю получение read-only статистики</b><small>Разрешение действует на один запрос и не охватывает бюджет, ставки, кампании, объявления или отзывы.</small></span></label>
+      <label id="direct-token-consent" class="consent-row" hidden><input name="sessionToken" type="checkbox" value="yes"><span><b>Я понимаю маршрут токена</b><small>Токен будет передан serverless-функции и далее API Директа; приложение не может доказать отсутствие технических журналов хостинга.</small></span></label>
+      <ul class="connection-steps"><li><span>01</span>OAuth-приложение и одобренная заявка</li><li><span>02</span>Один явный запрос пользователя</li><li><span>03</span>Только Reports, период ≤ 90 дней</li><li><span>04</span>Никакого фонового опроса и записи</li></ul>
+      <div id="direct-dialog-result" class="direct-error" hidden></div>
+      <button class="button button-primary full-button" type="submit">Получить метрики</button>
     </form>
   </dialog>
 
@@ -369,10 +395,12 @@
     </form>
   </dialog>
 
-  <script src="decision-core.js?v=4"></script>
-  <script src="adaptation-core.js?v=4"></script>
-  <script src="review-workflow-core.js?v=4"></script>
-  <script src="app.js?v=4"></script>
-  <script src="pilot-shell.js?v=4"></script>
+  <script src="decision-core.js?v=5"></script>
+  <script src="adaptation-core.js?v=5"></script>
+  <script src="review-workflow-core.js?v=5"></script>
+  <script src="yandex-direct-core.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+  <script src="pilot-shell.js?v=5"></script>
+  <script src="yandex-direct-adapter.js?v=5"></script>
 </body>
 </html>

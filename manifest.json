@@ -5,11 +5,11 @@
   "work": {
     "title": "MarketCloser / Yandex local resilience pilot",
     "work_id": "urn:uu-aap:work:marketcloser-yandex:000001",
-    "edition_id": "2026.08-prototype.6",
+    "edition_id": "2026.08-prototype.7",
     "language": "ru",
-    "publication_date": "2026-08-25",
+    "publication_date": "2026-08-26",
     "artifact_type": "static-decision-support-prototype",
-    "notes": "Preliminary installable serverless PWA for a limited international Russian-language pilot on Mac and iPhone. The separate public GitHub repository and initial commit are recorded. It is not a Yandex product, certification, legal opinion or authorization to change external systems. The Timeweb receipt and a privacy contact outside RU remain pending."
+    "notes": "Preliminary installable PWA with a demo dashboard and an opt-in read-only Yandex Direct Reports connector. It is not a Yandex product, certification, legal opinion or authorization to change external systems. Live access remains disabled until a same-origin stateless function, an approved OAuth application and user authorization exist."
   },
   "actors": [
     {
@@ -63,7 +63,7 @@
       "actor_id": "ai:codex-marketcloser",
       "scope": "factual_verification",
       "status": "limited",
-      "limitations": "Public pages were reviewed as of 2026-08-25. Claims may change and platform self-reported audience metrics were not independently verified."
+      "limitations": "Public pages were reviewed as of 2026-08-26. Claims may change and platform self-reported audience metrics were not independently verified."
     },
     {
       "actor_id": "human:requester",
@@ -75,7 +75,7 @@
       "actor_id": "human:requester",
       "scope": "publication_authorization",
       "status": "accepted",
-      "limitations": "Authorization is limited to a separate public GitHub repository and a Timeweb static technical-domain pilot for Russian-speaking users in multiple countries. It excludes API connections, store submission, paid-domain purchase, auto-deploy and publication of user audit files."
+      "limitations": "Authorization includes implementation of an opt-in read-only Reports connector. It excludes enabling a live OAuth connection without a new user gate, write access, store submission, paid-domain purchase, auto-deploy and publication of user audit files."
     },
     {
       "actor_id": "human:requester",
@@ -123,7 +123,12 @@
       {
         "dimension": "external_action",
         "governance": "human_only",
-        "summary": "The artifact performs no account connection, publication, budget change or automated platform action. A locally stored Direct API request remains intent only and does not start OAuth."
+        "summary": "The artifact contains a read-only Reports adapter but performs no automatic account connection, publication, budget change or platform write. Demo rendering makes no external request; every live report requires a fresh user action and a separate same-origin function."
+      },
+      {
+        "dimension": "api_observation",
+        "governance": "human_opt_in_read_only",
+        "summary": "The allowlisted report is limited to 90 days and aggregated platform metrics. Tokens are not stored or audited; conversions remain platform observations rather than verified sales."
       },
       {
         "dimension": "personal_adaptation",

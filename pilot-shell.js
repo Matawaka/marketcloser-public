@@ -3,7 +3,6 @@
 
   const core = window.MarketCloserAdaptationCore;
   const PROFILE_KEY = "marketcloser.profile.v1";
-  const DIRECT_REQUEST_KEY = "marketcloser.direct-request.v1";
   const $ = (selector, parent = document) => parent.querySelector(selector);
   const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
   let installPrompt = null;
@@ -64,20 +63,6 @@
     $("#connection-dot").classList.toggle("offline", !online);
   }
 
-  function renderDirectRequest() {
-    const request = readStored(DIRECT_REQUEST_KEY, null);
-    const status = $("#direct-status");
-    if (!request) {
-      status.textContent = "Не подключён";
-      status.className = "integration-status disconnected";
-      $("#direct-request-note").textContent = "OAuth, токены и статистика отсутствуют.";
-      return;
-    }
-    status.textContent = "Запрос сохранён · не подключён";
-    status.className = "integration-status requested";
-    $("#direct-request-note").textContent = `Пользователь запросил подготовку ${request.scope === "reports" ? "read-only статистики" : "плана интеграции"}. Следующий шаг требует отдельного подключения.`;
-  }
-
   function showInstallHelp() {
     const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
     $("#install-state").textContent = standalone ? "Приложение уже открыто отдельно от браузера." : "Установка сохраняет интерфейс на устройстве. Backend не требуется, но первое открытие и обновления получают статические файлы с HTTPS-хостинга.";
@@ -111,22 +96,6 @@
     $("#profile-form").elements.need.value = button.dataset.needTemplate;
   }));
 
-  $("#open-direct-request").addEventListener("click", () => $("#direct-dialog").showModal());
-  $("#close-direct-request").addEventListener("click", () => $("#direct-dialog").close());
-  $("#direct-request-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    if (data.get("explicitRequest") !== "yes") return;
-    store(DIRECT_REQUEST_KEY, {
-      requestedAt: new Date().toISOString(),
-      scope: data.get("scope"),
-      externalActionAuthorized: false,
-      oauthStarted: false,
-    });
-    renderDirectRequest();
-    $("#direct-dialog").close();
-  });
-
   $("#install-app").addEventListener("click", async () => {
     if (!installPrompt) {
       showInstallHelp();
@@ -152,7 +121,7 @@
   $("#clear-local-profile").addEventListener("click", async () => {
     const confirmed = window.confirm("Удалить профиль, сценарий, добавленные отзывы, доказательства, версии ответов и журнал аудита с этого устройства? После перезагрузки останутся только вымышленные демонстрационные примеры.");
     if (!confirmed) return;
-    [PROFILE_KEY, DIRECT_REQUEST_KEY, "marketcloser.scenario.v1", "marketcloser.review-cases.v2", "marketcloser.audit-events.v2"].forEach((key) => localStorage.removeItem(key));
+    [PROFILE_KEY, "marketcloser.direct-request.v1", "marketcloser.direct-request.v2", "marketcloser.scenario.v1", "marketcloser.review-cases.v2", "marketcloser.audit-events.v2"].forEach((key) => localStorage.removeItem(key));
     if ("caches" in window) {
       const keys = await caches.keys();
       await Promise.all(keys.filter((key) => key.startsWith("marketcloser-")).map((key) => caches.delete(key)));
@@ -167,6 +136,5 @@
   }
 
   renderProfile(currentProfile());
-  renderDirectRequest();
   updateOnlineState();
 })();

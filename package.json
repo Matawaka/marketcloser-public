@@ -1,0 +1,18 @@
+{
+  "name": "marketcloser-public",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Public non-commercial UU-AAP pilot with a bounded stateless Yandex Direct metrics proxy.",
+  "engines": {
+    "node": ">=20 <25"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test:decision": "node test-decision-core.js",
+    "test:reviews": "node test-review-workflow.js",
+    "test:direct-core": "node test-yandex-direct-core.js",
+    "test:direct-worker": "node test-yandex-direct-worker.mjs",
+    "test:server": "node test-server.mjs",
+    "test": "npm run test:decision && npm run test:reviews && npm run test:direct-core && npm run test:direct-worker && npm run test:server"
+  }
+}

@@ -1,6 +1,6 @@
 param(
-  [string]$Version = "0.3.2",
-  [string]$ReleaseDate = "20260825"
+  [string]$Version = "0.4.0",
+  [string]$ReleaseDate = "20260826"
 )
 
 $ErrorActionPreference = "Stop"
@@ -9,6 +9,7 @@ $distRoot = Join-Path $pilotRoot "dist"
 $archiveName = "MarketCloser-PWA-$Version-$ReleaseDate.zip"
 $archivePath = Join-Path $distRoot $archiveName
 $manifestPath = Join-Path $pilotRoot "release-manifest.json"
+$stageRoot = Join-Path $distRoot ".release-stage-$Version-$ReleaseDate"
 
 $releaseFiles = @(
   "index.html",
@@ -17,6 +18,12 @@ $releaseFiles = @(
   "decision-core.js",
   "adaptation-core.js",
   "review-workflow-core.js",
+  "yandex-direct-core.js",
+  "yandex-direct-adapter.js",
+  "serverless/yandex-direct-reports-worker.mjs",
+  "serverless/README.ru.md",
+  "server.mjs",
+  "package.json",
   "app.js",
   "pilot-shell.js",
   "manifest.webmanifest",
@@ -31,6 +38,7 @@ $releaseFiles = @(
   "AUDIT.ru.md",
   "INSTALL.ru.md",
   "HOSTING_DECISION.ru.md",
+  "TIMEWEB_STATELESS_MIGRATION.ru.md",
   "RELEASE_COMPLIANCE.ru.md",
   "README.ru.md"
 )
@@ -59,11 +67,13 @@ $releaseManifest = [ordered]@{
   releaseId = "marketcloser-pwa-$Version-$ReleaseDate"
   version = $Version
   releaseDate = "$($ReleaseDate.Substring(0,4))-$($ReleaseDate.Substring(4,2))-$($ReleaseDate.Substring(6,2))"
-  distribution = "serverless-pwa-static-zip"
-  releaseStatus = "github-published-timeweb-receipt-pending"
+  distribution = "pwa-stateless-node-zip"
+  releaseStatus = "local-release-candidate-not-yet-published"
   publicStoreReleaseBlocked = $true
   unresolvedReleaseRequirements = @(
-    "Create the authorized Timeweb technical HTTPS URL and document hosting logs.",
+    "Deploy and verify the bounded same-origin stateless Reports service before enabling live mode.",
+    "Register a Yandex OAuth application and obtain approval for Direct API access.",
+    "Verify that hosting logs exclude Authorization and Client-Login headers.",
     "Provide a non-public privacy contact for pilot users outside the Russian Federation.",
     "Complete store declarations and legal review for the final signed binary."
   )
@@ -72,10 +82,11 @@ $releaseManifest = [ordered]@{
     "macOS Safari / Add to Dock",
     "macOS Chrome / Install PWA"
   )
-  deploymentRequirement = "Extract all files to one directory on an HTTPS static origin with the documented security headers."
+  deploymentRequirement = "Deploy as Node.js 22 backend with npm start, /healthz, a fixed APP_ORIGIN and the fail-closed YANDEX_DIRECT_PROXY_ENABLED switch."
   nativePackage = $false
   appleCodeSigned = $false
   externalIntegrationsEnabled = $false
+  integrationCapability = "Read-only Yandex Direct Reports client plus bounded stateless Node.js route included; live route stays disabled until explicit environment configuration."
   automaticReviewPublication = $false
   automaticAuditTransmission = $false
   publisher = [ordered]@{
@@ -97,17 +108,18 @@ $releaseManifest = [ordered]@{
     visibility = "public"
     repositoryName = "marketcloser-public"
     repositoryUrl = "https://github.com/Matawaka/marketcloser-public"
-    sourceCommitSha = "8b0514ccb6766329431b600d4a1c983b21d662c9"
-    receiptUrl = "https://github.com/Matawaka/marketcloser-public/commit/8b0514ccb6766329431b600d4a1c983b21d662c9"
+    sourceCommitSha = $null
+    receiptUrl = $null
+    lastPublishedCommitSha = "ac83932317cbfd56b7875c27d15d0cd1cac49fa6"
   }
   hosting = [ordered]@{
     provider = "Timeweb Cloud App Platform"
-    mode = "static HTML/CSS/JS"
+    mode = "planned parallel stateless Node.js backend"
     domainType = "technical HTTPS domain"
-    deploymentUrl = $null
+    deploymentUrl = "https://matawaka-marketcloser-public-34a3.twc1.net/"
     receiptRecorded = $false
   }
-  privacyNoticeVersion = "2026-08-25.v3"
+  privacyNoticeVersion = "2026-08-26.v4"
   hashAlgorithm = "SHA-256"
   hashScope = "Source files before ZIP creation; this manifest is excluded to avoid a self-reference."
   files = @($fileRecords)
@@ -115,8 +127,12 @@ $releaseManifest = [ordered]@{
     packageGrantsExternalAction = $false
     publicGitHubRepositoryCreationAuthorized = $true
     limitedTimewebTechnicalDeploymentAuthorized = $true
+    timewebStatelessMigrationAuthorized = $true
     paidDomainPurchaseAuthorized = $false
     automaticDeploymentAuthorized = $false
+    directApiConnectorImplementationAuthorized = $true
+    directOAuthApplicationRegistrationAuthorized = $true
+    directUserTokenIssuanceAuthorized = $false
     directApiConnectionAuthorized = $false
     reviewPublicationAuthorized = $false
     userMustReviewAuditBeforeSharing = $true
@@ -126,8 +142,22 @@ $releaseManifest = [ordered]@{
 
 $releaseManifest | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $manifestPath -Encoding utf8
 
-$pathsToArchive = @($releaseFiles | ForEach-Object { Join-Path $pilotRoot $_ }) + $manifestPath
-Compress-Archive -LiteralPath $pathsToArchive -DestinationPath $archivePath -CompressionLevel Optimal -Force
+if (Test-Path -LiteralPath $stageRoot) {
+  Remove-Item -LiteralPath $stageRoot -Recurse -Force
+}
+New-Item -ItemType Directory -Path $stageRoot -Force | Out-Null
+
+foreach ($relativePath in $releaseFiles) {
+  $sourcePath = Join-Path $pilotRoot $relativePath
+  $destinationPath = Join-Path $stageRoot $relativePath
+  $destinationDirectory = Split-Path -Parent $destinationPath
+  New-Item -ItemType Directory -Path $destinationDirectory -Force | Out-Null
+  Copy-Item -LiteralPath $sourcePath -Destination $destinationPath -Force
+}
+Copy-Item -LiteralPath $manifestPath -Destination (Join-Path $stageRoot "release-manifest.json") -Force
+
+Compress-Archive -Path (Join-Path $stageRoot "*") -DestinationPath $archivePath -CompressionLevel Optimal -Force
+Remove-Item -LiteralPath $stageRoot -Recurse -Force
 
 $archiveHash = (Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant()
 "$archiveHash  $archiveName" | Set-Content -LiteralPath "$archivePath.sha256" -Encoding ascii
