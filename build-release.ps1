@@ -68,10 +68,9 @@ $releaseManifest = [ordered]@{
   version = $Version
   releaseDate = "$($ReleaseDate.Substring(0,4))-$($ReleaseDate.Substring(4,2))-$($ReleaseDate.Substring(6,2))"
   distribution = "pwa-stateless-node-zip"
-  releaseStatus = "limited-public-stateless-pilot-pending-dns-and-yandex-verification"
+  releaseStatus = "limited-public-stateless-pilot-pending-yandex-verification-and-direct-approval"
   publicStoreReleaseBlocked = $true
   unresolvedReleaseRequirements = @(
-    "Wait for public DNS propagation and verify the technical domain without an IP override.",
     "Complete the human Yandex account verification and obtain approval for Direct API access.",
     "Verify that hosting logs exclude Authorization and Client-Login headers.",
     "Provide a non-public privacy contact for pilot users outside the Russian Federation.",

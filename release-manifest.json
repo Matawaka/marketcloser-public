@@ -5,10 +5,9 @@
   "version": "0.4.0",
   "releaseDate": "2026-08-26",
   "distribution": "pwa-stateless-node-zip",
-  "releaseStatus": "limited-public-stateless-pilot-pending-dns-and-yandex-verification",
+  "releaseStatus": "limited-public-stateless-pilot-pending-yandex-verification-and-direct-approval",
   "publicStoreReleaseBlocked": true,
   "unresolvedReleaseRequirements": [
-    "Wait for public DNS propagation and verify the technical domain without an IP override.",
     "Complete the human Yandex account verification and obtain approval for Direct API access.",
     "Verify that hosting logs exclude Authorization and Client-Login headers.",
     "Provide a non-public privacy contact for pilot users outside the Russian Federation.",
@@ -197,8 +196,8 @@
     },
     {
       "path": "TIMEWEB_STATELESS_MIGRATION.ru.md",
-      "bytes": 4740,
-      "sha256": "02d96d4a0fc422150c8e8a9e2e79d89f0b92ac6bc28ec0da3d9cb8b2005ff8a2"
+      "bytes": 4953,
+      "sha256": "a5ca2e24a46495c9803a7558cbceded4f6a1c81f460f86a28870f846ba538491"
     },
     {
       "path": "RELEASE_COMPLIANCE.ru.md",
