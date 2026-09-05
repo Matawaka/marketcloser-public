@@ -149,17 +149,22 @@ $releaseManifest = [ordered]@{
     geoRestrictionEnforced = $false
   }
   sourceControl = [ordered]@{
-    visibility = "private-temporary"
-    repositoryName = "marketcloser"
-    repositoryUrl = "https://github.com/Matawaka/marketcloser"
-    plannedPublicDisclosure = $true
-    publicDisclosureAuthorized = $false
-    priorPublicRepositoryUrl = "https://github.com/Matawaka/marketcloser-public"
+    visibility = "public-release-mirror"
+    repositoryName = "marketcloser-public"
+    repositoryUrl = "https://github.com/Matawaka/marketcloser-public"
+    publicDisclosureAuthorized = $true
+    disclosureScope = "Reviewed MarketCloser 0.6.1 source successor; excludes ignored local audit files, secrets and user data."
+    workingRepository = [ordered]@{
+      name = "marketcloser"
+      url = "https://github.com/Matawaka/marketcloser"
+      visibility = "private"
+      visibilityChangeAuthorized = $false
+    }
     sourceCommitSha = $sourceCommitSha
     sourceCommitIsExactSnapshot = -not $workingTreeDirty
     workingTreeIncluded = $workingTreeDirty
     snapshotIntegritySource = "per-file SHA-256 records in this manifest"
-    receiptUrl = if ($workingTreeDirty) { $null } else { "https://github.com/Matawaka/marketcloser/commit/$sourceCommitSha" }
+    receiptUrl = if ($workingTreeDirty) { $null } else { "https://github.com/Matawaka/marketcloser-public/commit/$sourceCommitSha" }
     lastPublishedCommitSha = $lastPublishedCommitSha
   }
   hosting = [ordered]@{
@@ -197,6 +202,7 @@ $releaseManifest = [ordered]@{
     publicGitHubRepositoryCreationAuthorized = $true
     privateGitHubRepositoryCreationAuthorized = $true
     newRepositoryPublicDisclosureAuthorized = $false
+    existingPublicReleaseMirrorUpdateAuthorized = $true
     limitedTimewebTechnicalDeploymentAuthorized = $true
     timewebStatelessMigrationAuthorized = $true
     paidDomainPurchaseAuthorized = $false

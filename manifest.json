@@ -75,7 +75,7 @@
       "actor_id": "human:requester",
       "scope": "publication_authorization",
       "status": "accepted",
-      "limitations": "Authorization includes implementation of an opt-in read-only Reports connector and a bounded local copy lifecycle. It excludes enabling the live proxy without a new user gate, write access, store submission, paid-domain purchase, auto-deploy and publication of user audit files."
+      "limitations": "Authorization includes publishing the reviewed 0.6.1 source successor to the existing public Matawaka/marketcloser-public release mirror and manually deploying it to the already paid Timeweb backend. It also includes implementation of an opt-in read-only Reports connector and a bounded local copy lifecycle. It excludes changing the private repository visibility, enabling the live proxy without a new user gate, platform write access, store submission, paid-domain purchase, auto-deploy and publication of user audit files."
     },
     {
       "actor_id": "human:requester",

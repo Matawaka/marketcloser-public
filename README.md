@@ -27,7 +27,7 @@ npm test
 
 Полное описание: [README.ru.md](README.ru.md). Контракт ядра: [PROJECT_CORE.ru.md](PROJECT_CORE.ru.md), разбор обновления: [CORE_UPGRADE-1.1.0.ru.md](CORE_UPGRADE-1.1.0.ru.md). Подготовка RuStore и Google Play: [ANDROID_STORE_PREPARATION-0.6.1.ru.md](ANDROID_STORE_PREPARATION-0.6.1.ru.md); требования Google Play: [GOOGLE_PLAY_READINESS-0.6.0.ru.md](GOOGLE_PLAY_READINESS-0.6.0.ru.md). Политика и границы ответственности: [legal.html](legal.html).
 
-Рабочий репозиторий: <https://github.com/Matawaka/marketcloser> — временно приватный до отдельной проверки публичного раскрытия. Предыдущий публичный выпуск и действующее тестовое развёртывание сохраняют происхождение от <https://github.com/Matawaka/marketcloser-public>. Граница публикации зафиксирована в [REPOSITORY_PUBLICATION.ru.md](REPOSITORY_PUBLICATION.ru.md).
+Публичный выпуск и источник действующего тестового развёртывания: <https://github.com/Matawaka/marketcloser-public>. Рабочий репозиторий <https://github.com/Matawaka/marketcloser> остаётся приватным; его видимость не меняется. Граница публикации зафиксирована в [REPOSITORY_PUBLICATION.ru.md](REPOSITORY_PUBLICATION.ru.md).
 
 ## Происхождение и лицензии
 
