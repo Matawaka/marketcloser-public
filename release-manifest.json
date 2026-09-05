@@ -1,8 +1,8 @@
 {
   "documentType": "marketcloser.release-manifest",
   "schemaVersion": "1.1",
-  "releaseId": "marketcloser-pwa-0.6.0-20260905",
-  "version": "0.6.0",
+  "releaseId": "marketcloser-pwa-0.6.1-20260905",
+  "version": "0.6.1",
   "releaseDate": "2026-09-05",
   "distribution": "pwa-stateless-node-zip",
   "releaseStatus": "limited-public-stateless-pilot-pending-yandex-verification-and-direct-approval",
@@ -51,21 +51,33 @@
     "plannedPublicDisclosure": true,
     "publicDisclosureAuthorized": false,
     "priorPublicRepositoryUrl": "https://github.com/Matawaka/marketcloser-public",
-    "sourceCommitSha": "3bdd6f9a24c0e101c730848ec054bb4f21c2605e",
+    "sourceCommitSha": "9bd21c8473622675a0f0c3ce8ea98fa55968cc3d",
     "sourceCommitIsExactSnapshot": true,
     "workingTreeIncluded": false,
     "snapshotIntegritySource": "per-file SHA-256 records in this manifest",
-    "receiptUrl": "https://github.com/Matawaka/marketcloser/commit/3bdd6f9a24c0e101c730848ec054bb4f21c2605e",
-    "lastPublishedCommitSha": "bdfa4648bb02b1ee4b40af9e9bfb8f6921848fb3"
+    "receiptUrl": "https://github.com/Matawaka/marketcloser/commit/9bd21c8473622675a0f0c3ce8ea98fa55968cc3d",
+    "lastPublishedCommitSha": "e7508789eee35d405cb6f6d4476ca54b49720b64"
   },
   "hosting": {
     "provider": "Timeweb Cloud App Platform",
-    "mode": "parallel stateless Node.js 22 backend; Direct proxy disabled",
-    "applicationId": 243693,
+    "mode": "candidate for stateless Node.js 22 backend; deployment not yet verified",
+    "applicationId": null,
     "domainType": "technical HTTPS domain",
-    "deploymentUrl": "https://matawaka-marketcloser-public-3620.twc1.net/",
-    "rollbackUrl": "https://matawaka-marketcloser-public-34a3.twc1.net/",
-    "receiptRecorded": true
+    "deploymentUrl": null,
+    "receiptRecorded": false,
+    "priorDeployment": {
+      "applicationId": 243693,
+      "appVersion": "0.5.1",
+      "deploymentUrl": "https://matawaka-marketcloser-public-3620.twc1.net/",
+      "relation": "historical deployment; not evidence that this release is live"
+    },
+    "legacyStaticDeployment": {
+      "applicationId": 243327,
+      "deploymentUrl": "https://matawaka-marketcloser-public-34a3.twc1.net/",
+      "observedStatus": "paused",
+      "observedOn": "2026-09-05",
+      "usableRollbackVerified": false
+    }
   },
   "privacyNoticeVersion": "2026-09-05.v6",
   "projectCore": {
@@ -79,12 +91,12 @@
     {
       "path": "index.html",
       "bytes": 59874,
-      "sha256": "f5b4171ae87aa9acd9d594b1951e1fc2cdd9c596dda6f080ef4bf4e712d62f33"
+      "sha256": "0d74e41ad90a8b2afaad0fe944e8a2bb585401095300c70a1c7a3b28793a3378"
     },
     {
       "path": "legal.html",
       "bytes": 21516,
-      "sha256": "432e32d3c35a8e2ffdb297c2f165cdb76ffa1545fb395609479fb54ec836eb27"
+      "sha256": "c06b882fd81164a67f5372dd8dfa83b806aa2807bbda72560d0061ca973ec304"
     },
     {
       "path": "styles.css",
@@ -109,7 +121,7 @@
     {
       "path": "review-workflow-core.js",
       "bytes": 30060,
-      "sha256": "77425ea183c52bb4ed133bf342189c4e9b76191e95b6fc6366676bbad05c5b9a"
+      "sha256": "ca1c8a484e7de4179e20993aa7ae8519c9a1ded6d4ea1d644d5c5b3f87021b78"
     },
     {
       "path": "project-core.js",
@@ -148,18 +160,18 @@
     },
     {
       "path": "server.mjs",
-      "bytes": 6887,
-      "sha256": "67bf6d5b1480d72a86b58ea25b33bdce6b87563a6ca374926bdacd87b8c6caa2"
+      "bytes": 6912,
+      "sha256": "4e2308c19f320c30eda16d9fc67978bd4af50b4f87f8d28031b0419cc18ccf32"
     },
     {
       "path": "package.json",
       "bytes": 899,
-      "sha256": "11f258c337d09bbe4c68c5ee9cbd56370f2e1972c952ea54c990b238785ff3fb"
+      "sha256": "ee4c2636a355d3249c1374218bde9194429c5ca615a08d07c94ed9f71a4e9713"
     },
     {
       "path": "app.js",
       "bytes": 36508,
-      "sha256": "8f67b88a0d284bc88fad1a08e619a3ac6363cf7c3456859a07fc0f9f77c759a0"
+      "sha256": "e8fe8c34dc9a9929bded6f466c792dbbd13854ece3c9c6861138ccefdc0a41ea"
     },
     {
       "path": "pilot-shell.js",
@@ -174,7 +186,7 @@
     {
       "path": "sw.js",
       "bytes": 1557,
-      "sha256": "cfb619bd01b80be0696617e29887be83da2b53754ac949b70f273f6dd3710be5"
+      "sha256": "238e9776c8198bfce000bb8eeaf479b1f0c3ad16d7c2f338e8668509c3226749"
     },
     {
       "path": "icon.svg",
@@ -218,8 +230,8 @@
     },
     {
       "path": "test-server.mjs",
-      "bytes": 2990,
-      "sha256": "93aaeb0c4b677fae9c8b5057f8b291894ab332ebfada4d402ea900f893dad59c"
+      "bytes": 3786,
+      "sha256": "02d049f39a054e11a17032100c1ca225f338d1bd65b1b0f9958b26b1539096dd"
     },
     {
       "path": "test-terminology.js",
@@ -228,8 +240,8 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 24454,
-      "sha256": "7f17fe08aad26a234b047512706045fc4fca6b9db60bb0216d0c6767744c8526"
+      "bytes": 24547,
+      "sha256": "ef1dc7ec308b500687a944bcc64f4f7566505a32948dc25369bf1971d1b80e9f"
     },
     {
       "path": "LICENSE.md",
@@ -248,8 +260,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3788,
-      "sha256": "363c8c6a53fe316d549180427c4ce64231f0c120112740ff12f284567f92a598"
+      "bytes": 3913,
+      "sha256": "bdd4ff36b15ec6a3bdf3793dde4283f08bf73b181c7ead24fce99085551a47e3"
     },
     {
       "path": "TERMINOLOGY.ru.md",
@@ -268,8 +280,13 @@
     },
     {
       "path": "GOOGLE_PLAY_READINESS-0.6.0.ru.md",
-      "bytes": 6693,
-      "sha256": "468bdd58ef3565ef1da153436419ea8cc050a5f453318abfd0cd0095c610f79b"
+      "bytes": 7042,
+      "sha256": "1f745bcf90af79f13e6cf929e6bff0f7eaf40ccb7963d1aff9bd5bfec92adb46"
+    },
+    {
+      "path": "ANDROID_STORE_PREPARATION-0.6.1.ru.md",
+      "bytes": 7969,
+      "sha256": "19ab7b5470d4b8db1129d91f5a91ccff5ca115ded106c95a34461c625a982c3c"
     },
     {
       "path": "REPOSITORY_PUBLICATION.ru.md",
@@ -289,7 +306,7 @@
     {
       "path": "INSTALL.ru.md",
       "bytes": 7737,
-      "sha256": "1649d1868edd0b6fca813ca6d63791b77d0d5b72fa6f712bb6d548e011ea5529"
+      "sha256": "76441e2056bd5b9263996e6dba77d8a85041e2f1a9c9ff822d806534aeaed12a"
     },
     {
       "path": "HOSTING_DECISION.ru.md",
@@ -304,7 +321,7 @@
     {
       "path": "RELEASE_COMPLIANCE.ru.md",
       "bytes": 15675,
-      "sha256": "963f7e317fdeca9d9319ac568ec98573fc3635bbc4d83a57cdc2d8f22b8a76bf"
+      "sha256": "92fe187eaa03e75b3b2541fb586492b9348e528684de537eb941c4bc4f890a97"
     },
     {
       "path": "README.ru.md",
