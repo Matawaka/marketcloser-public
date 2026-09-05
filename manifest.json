@@ -5,7 +5,7 @@
   "work": {
     "title": "MarketCloser / Yandex local resilience pilot",
     "work_id": "urn:uu-aap:work:marketcloser-yandex:000001",
-    "edition_id": "2026.09-prototype.11",
+    "edition_id": "2026.09-prototype.12",
     "language": "ru",
     "publication_date": "2026-09-05",
     "artifact_type": "local-first-decision-support-prototype",
@@ -456,8 +456,8 @@
     "notes": "Thresholds, responsibility mappings and source interpretations are explicitly contestable. No independent appeal body exists for the prototype."
   },
   "versioning": {
-    "manifest_id": "urn:uu-aap:manifest:marketcloser-yandex:2026.09-prototype:8",
-    "previous_manifest": "urn:uu-aap:manifest:marketcloser-yandex:2026.08-prototype:7",
-    "change_summary": "Created additive project-core successor 1.1.0 with twelve invariants and exact upstream observation, preserved the closed external-action boundary, refreshed the Timeweb release, and documented the permanent human gates for Google Play."
+    "manifest_id": "urn:uu-aap:manifest:marketcloser-yandex:2026.09-prototype:9",
+    "previous_manifest": "urn:uu-aap:manifest:marketcloser-yandex:2026.09-prototype:8",
+    "change_summary": "Prepared application successor 0.6.1 without changing core 1.1.0: restored serving the Russian terminology module, tested every offline-shell asset, refreshed the shell cache version, and documented RuStore preparation. External deployment and store publication remain separate unverified outcomes, not consequences of packaging."
   }
 }

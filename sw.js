@@ -1,21 +1,21 @@
 "use strict";
 
-const CACHE = "marketcloser-shell-v13";
+const CACHE = "marketcloser-shell-v14";
 const SHELL = [
   "./",
   "./index.html",
   "./legal.html",
-  "./styles.css?v=10",
-  "./decision-core.js?v=10",
-  "./adaptation-core.js?v=10",
-  "./terminology-core.js?v=10",
-  "./review-workflow-core.js?v=10",
-  "./project-core.js?v=10",
-  "./yandex-direct-core.js?v=10",
-  "./app.js?v=10",
-  "./pilot-shell.js?v=10",
-  "./project-core-adapter.js?v=10",
-  "./yandex-direct-adapter.js?v=10",
+  "./styles.css?v=11",
+  "./decision-core.js?v=11",
+  "./adaptation-core.js?v=11",
+  "./terminology-core.js?v=11",
+  "./review-workflow-core.js?v=11",
+  "./project-core.js?v=11",
+  "./yandex-direct-core.js?v=11",
+  "./app.js?v=11",
+  "./pilot-shell.js?v=11",
+  "./project-core-adapter.js?v=11",
+  "./yandex-direct-adapter.js?v=11",
   "./project-core.json",
   "./audit.schema.json",
   "./manifest.webmanifest",

@@ -220,7 +220,7 @@
     return JSON.parse(JSON.stringify(base));
   }
 
-  function buildAudit({ reviews = [], events = [], profile = null, scenario = null, continuity = null, projectCore = null, exportMode = "redacted", developerNote = "", appVersion = "0.6.0-pilot" } = {}) {
+  function buildAudit({ reviews = [], events = [], profile = null, scenario = null, continuity = null, projectCore = null, exportMode = "redacted", developerNote = "", appVersion = "0.6.1-pilot" } = {}) {
     const mode = ["redacted", "metadata", "full"].includes(exportMode) ? exportMode : "redacted";
     const cases = reviews.map((review) => exportCase(ensureCase(review), mode));
     const counts = cases.reduce((acc, item) => {

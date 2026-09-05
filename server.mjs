@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import yandexDirectWorker from "./serverless/yandex-direct-reports-worker.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
-const APP_VERSION = "0.6.0";
+const APP_VERSION = "0.6.1";
 const PROJECT_CORE_VERSION = "1.1.0";
 const PROJECT_CORE_DIGEST = "b99b145b22eca75dc7d8079d53c7cfe9e7e1c6f6eb4165fc5b93976dff35d418";
 const MAX_REQUEST_BYTES = 16_384;
@@ -15,6 +15,7 @@ const PUBLIC_FILES = new Set([
   "styles.css",
   "decision-core.js",
   "adaptation-core.js",
+  "terminology-core.js",
   "review-workflow-core.js",
   "project-core.js",
   "project-core-adapter.js",

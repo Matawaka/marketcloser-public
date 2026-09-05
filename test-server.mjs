@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
 import { createMarketCloserServer } from "./server.mjs";
 
 async function start(options) {
@@ -15,12 +17,23 @@ try {
   const home = await fetch(`${disabled.base}/`);
   assert.equal(home.status, 200);
   assert.match(home.headers.get("content-security-policy"), /connect-src 'self'/);
+  const html = await home.text();
+  const assets = [...html.matchAll(/<(?:script|link)\b[^>]*?(?:src|href)="([^"]+)"/g)]
+    .map((match) => match[1]).filter((url) => !/^https?:/.test(url));
+  // Exercise the actual shell manifest: one missing file prevents offline installation.
+  const shellPaths = [];
+  const workerContext = { self: { addEventListener() {} }, paths: shellPaths };
+  vm.runInNewContext(`${await readFile(new URL("./sw.js", import.meta.url), "utf8")}\npaths.push(...SHELL);`, workerContext);
+  for (const asset of new Set([...assets, ...shellPaths])) {
+    const response = await fetch(new URL(asset, `${disabled.base}/`));
+    assert.equal(response.status, 200, `PWA asset must be served: ${asset}`);
+  }
   assert.equal((await fetch(`${disabled.base}/server.mjs`)).status, 404);
   const health = await fetch(`${disabled.base}/healthz`);
   assert.equal(health.status, 200);
   assert.deepEqual(await health.json(), {
     status: "ok",
-    appVersion: "0.6.0",
+    appVersion: "0.6.1",
     projectCoreVersion: "1.1.0",
     projectCoreDigest: "b99b145b22eca75dc7d8079d53c7cfe9e7e1c6f6eb4165fc5b93976dff35d418",
     storage: "none",

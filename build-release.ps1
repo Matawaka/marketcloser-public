@@ -1,5 +1,7 @@
 param(
-  [string]$Version = "0.6.0",
+  [ValidatePattern('^\d+\.\d+\.\d+$')]
+  [string]$Version = "0.6.1",
+  [ValidatePattern('^\d{8}$')]
   [string]$ReleaseDate = "20260905"
 )
 
@@ -11,6 +13,18 @@ $archivePath = Join-Path $distRoot $archiveName
 $manifestPath = Join-Path $pilotRoot "release-manifest.json"
 $stageRoot = Join-Path $distRoot ".release-stage-$Version-$ReleaseDate"
 $pilotGitPath = $pilotRoot.Replace("\", "/")
+
+# Only this build's generated staging directory may be removed recursively.
+$resolvedDistRoot = [System.IO.Path]::GetFullPath($distRoot)
+$resolvedStageRoot = [System.IO.Path]::GetFullPath($stageRoot)
+if ([System.IO.Path]::GetDirectoryName($resolvedStageRoot) -ne $resolvedDistRoot -or
+    [System.IO.Path]::GetFileName($resolvedStageRoot) -ne ".release-stage-$Version-$ReleaseDate") {
+  throw "Release staging path is outside the expected dist directory."
+}
+if ((Test-Path -LiteralPath $stageRoot) -and
+    ((Get-Item -LiteralPath $stageRoot -Force).Attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
+  throw "Refusing to remove a reparse-point staging directory."
+}
 
 $sourceCommitSha = (& git -c "safe.directory=$pilotGitPath" -C $pilotRoot rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0 -or -not $sourceCommitSha) {
@@ -62,6 +76,7 @@ $releaseFiles = @(
   "PROJECT_CORE.ru.md",
   "CORE_UPGRADE-1.1.0.ru.md",
   "GOOGLE_PLAY_READINESS-0.6.0.ru.md",
+  "ANDROID_STORE_PREPARATION-0.6.1.ru.md",
   "REPOSITORY_PUBLICATION.ru.md",
   "UX_AUDIT-0.5.2.ru.md",
   "AUDIT.ru.md",
@@ -149,12 +164,24 @@ $releaseManifest = [ordered]@{
   }
   hosting = [ordered]@{
     provider = "Timeweb Cloud App Platform"
-    mode = "parallel stateless Node.js 22 backend; Direct proxy disabled"
-    applicationId = 243693
+    mode = "candidate for stateless Node.js 22 backend; deployment not yet verified"
+    applicationId = $null
     domainType = "technical HTTPS domain"
-    deploymentUrl = "https://matawaka-marketcloser-public-3620.twc1.net/"
-    rollbackUrl = "https://matawaka-marketcloser-public-34a3.twc1.net/"
-    receiptRecorded = $true
+    deploymentUrl = $null
+    receiptRecorded = $false
+    priorDeployment = [ordered]@{
+      applicationId = 243693
+      appVersion = "0.5.1"
+      deploymentUrl = "https://matawaka-marketcloser-public-3620.twc1.net/"
+      relation = "historical deployment; not evidence that this release is live"
+    }
+    legacyStaticDeployment = [ordered]@{
+      applicationId = 243327
+      deploymentUrl = "https://matawaka-marketcloser-public-34a3.twc1.net/"
+      observedStatus = "paused"
+      observedOn = "2026-09-05"
+      usableRollbackVerified = $false
+    }
   }
   privacyNoticeVersion = "2026-09-05.v6"
   projectCore = [ordered]@{
