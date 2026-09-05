@@ -1,9 +1,9 @@
 {
   "documentType": "marketcloser.release-manifest",
   "schemaVersion": "1.1",
-  "releaseId": "marketcloser-pwa-0.5.3-20260826",
-  "version": "0.5.3",
-  "releaseDate": "2026-08-26",
+  "releaseId": "marketcloser-pwa-0.6.0-20260905",
+  "version": "0.6.0",
+  "releaseDate": "2026-09-05",
   "distribution": "pwa-stateless-node-zip",
   "releaseStatus": "limited-public-stateless-pilot-pending-yandex-verification-and-direct-approval",
   "publicStoreReleaseBlocked": true,
@@ -11,7 +11,8 @@
     "Complete the human Yandex account verification and obtain approval for Direct API access.",
     "Verify that hosting logs exclude Authorization and Client-Login headers.",
     "Provide a non-public privacy contact for pilot users outside the Russian Federation.",
-    "Complete store declarations and legal review for the final signed binary."
+    "Choose the permanent Android package name and create an API 36 Android App Bundle.",
+    "Complete any account-specific 12-tester/14-day closed test, store declarations and legal review for the final signed binary."
   ],
   "installTargets": [
     "iPhone Safari / Add to Home Screen",
@@ -50,12 +51,12 @@
     "plannedPublicDisclosure": true,
     "publicDisclosureAuthorized": false,
     "priorPublicRepositoryUrl": "https://github.com/Matawaka/marketcloser-public",
-    "sourceCommitSha": "0cdf634b05b53178ff7e9f0c94bd99f533c5cfde",
-    "sourceCommitIsExactSnapshot": false,
-    "workingTreeIncluded": true,
+    "sourceCommitSha": "3bdd6f9a24c0e101c730848ec054bb4f21c2605e",
+    "sourceCommitIsExactSnapshot": true,
+    "workingTreeIncluded": false,
     "snapshotIntegritySource": "per-file SHA-256 records in this manifest",
-    "receiptUrl": null,
-    "lastPublishedCommitSha": "0cdf634b05b53178ff7e9f0c94bd99f533c5cfde"
+    "receiptUrl": "https://github.com/Matawaka/marketcloser/commit/3bdd6f9a24c0e101c730848ec054bb4f21c2605e",
+    "lastPublishedCommitSha": "bdfa4648bb02b1ee4b40af9e9bfb8f6921848fb3"
   },
   "hosting": {
     "provider": "Timeweb Cloud App Platform",
@@ -66,10 +67,10 @@
     "rollbackUrl": "https://matawaka-marketcloser-public-34a3.twc1.net/",
     "receiptRecorded": true
   },
-  "privacyNoticeVersion": "2026-08-26.v5",
+  "privacyNoticeVersion": "2026-09-05.v6",
   "projectCore": {
-    "version": "1.0.0",
-    "digest": "8e80dda9183e86885952347826922eafe131a7ec274593d90ef94b6da0008169",
+    "version": "1.1.0",
+    "digest": "b99b145b22eca75dc7d8079d53c7cfe9e7e1c6f6eb4165fc5b93976dff35d418",
     "materialChangeRequiresSuccessor": true
   },
   "hashAlgorithm": "SHA-256",
@@ -77,13 +78,13 @@
   "files": [
     {
       "path": "index.html",
-      "bytes": 59847,
-      "sha256": "72c2fc147e4dd47f82c5c5e862e522d6dbc8cf69e99bbb236f8faf955b9f1238"
+      "bytes": 59874,
+      "sha256": "f5b4171ae87aa9acd9d594b1951e1fc2cdd9c596dda6f080ef4bf4e712d62f33"
     },
     {
       "path": "legal.html",
-      "bytes": 20967,
-      "sha256": "36d3059ae4f9bdb36ae216c5556a850cb6f5f503911a42677458db71ce7af7a3"
+      "bytes": 21516,
+      "sha256": "432e32d3c35a8e2ffdb297c2f165cdb76ffa1545fb395609479fb54ec836eb27"
     },
     {
       "path": "styles.css",
@@ -107,13 +108,13 @@
     },
     {
       "path": "review-workflow-core.js",
-      "bytes": 30083,
-      "sha256": "59274740be05ba1942631262aec6d27ac5bfec7d3b21f6414807c9aa82c33e61"
+      "bytes": 30060,
+      "sha256": "77425ea183c52bb4ed133bf342189c4e9b76191e95b6fc6366676bbad05c5b9a"
     },
     {
       "path": "project-core.js",
-      "bytes": 7399,
-      "sha256": "1418b9fa70f3249a12e0a618a819a528bc06cc09a21a4181a6318e7c93cfa948"
+      "bytes": 10731,
+      "sha256": "06af0d32520cd95e64cb5416c40aff2db6fd8f5ba42fc11424e2c46e5acb7a22"
     },
     {
       "path": "project-core-adapter.js",
@@ -122,8 +123,8 @@
     },
     {
       "path": "project-core.json",
-      "bytes": 2780,
-      "sha256": "bd112c24362c86e5c27633fcfd09f089d110a7fee00123788ef4dee84813d7f3"
+      "bytes": 6101,
+      "sha256": "f97a939cddbfd58ec8fb872ee43352051b267ebf6cdaa802ee1f629fc9cb8b8b"
     },
     {
       "path": "yandex-direct-core.js",
@@ -147,18 +148,18 @@
     },
     {
       "path": "server.mjs",
-      "bytes": 6562,
-      "sha256": "3ef61bf25a837e12a4dbc9ec6c6fab110397399fe5713fe7e59f2ba753965f18"
+      "bytes": 6887,
+      "sha256": "67bf6d5b1480d72a86b58ea25b33bdce6b87563a6ca374926bdacd87b8c6caa2"
     },
     {
       "path": "package.json",
       "bytes": 899,
-      "sha256": "45784c58165dd0b4043e503bfc1aa52fb2d8556ecb8b372a1ce5ac0250bb2f3e"
+      "sha256": "11f258c337d09bbe4c68c5ee9cbd56370f2e1972c952ea54c990b238785ff3fb"
     },
     {
       "path": "app.js",
       "bytes": 36508,
-      "sha256": "ba2326e18da86a6c501c94ac932955cc598f578c8f87849459ab7ec6573b673f"
+      "sha256": "8f67b88a0d284bc88fad1a08e619a3ac6363cf7c3456859a07fc0f9f77c759a0"
     },
     {
       "path": "pilot-shell.js",
@@ -172,8 +173,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 1546,
-      "sha256": "9010f3a18fc1cb95df510c42e21f3aa25677ab4da99b4bbdab432d97dd1e87b1"
+      "bytes": 1557,
+      "sha256": "cfb619bd01b80be0696617e29887be83da2b53754ac949b70f273f6dd3710be5"
     },
     {
       "path": "icon.svg",
@@ -198,12 +199,12 @@
     {
       "path": "test-review-workflow.js",
       "bytes": 8719,
-      "sha256": "cb586af50e10e4e46d18c5be4eb79197410b455649333efdc0ab4417ef8878ba"
+      "sha256": "a7f194b20c05d0ca2018d8426b0941e67004b238c123412e9924b88717400971"
     },
     {
       "path": "test-project-core.js",
-      "bytes": 2631,
-      "sha256": "a320e21ca49a3b509e72c4cd488a34ebbffe6d1d07128273e7e28e5921ff61e4"
+      "bytes": 3225,
+      "sha256": "9f182490cc549db3b3ccfbe9ddc120b003b6db1cde59a539460a032a39d1f7ac"
     },
     {
       "path": "test-yandex-direct-core.js",
@@ -217,8 +218,8 @@
     },
     {
       "path": "test-server.mjs",
-      "bytes": 2702,
-      "sha256": "080038276d1ec80c67d7a075e278fb33752e407c6bf87fb3bb83056ab35bb5a6"
+      "bytes": 2990,
+      "sha256": "93aaeb0c4b677fae9c8b5057f8b291894ab332ebfada4d402ea900f893dad59c"
     },
     {
       "path": "test-terminology.js",
@@ -227,8 +228,8 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 24326,
-      "sha256": "43d50fc9e214842ac7dbbd5a41a00e899c6475d35afb9e194d03cc5a311fbeaf"
+      "bytes": 24454,
+      "sha256": "7f17fe08aad26a234b047512706045fc4fca6b9db60bb0216d0c6767744c8526"
     },
     {
       "path": "LICENSE.md",
@@ -247,8 +248,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3781,
-      "sha256": "671fde54546624412930cd549d8a8f9cf7eb2b3db6112149313679381d366939"
+      "bytes": 3788,
+      "sha256": "363c8c6a53fe316d549180427c4ce64231f0c120112740ff12f284567f92a598"
     },
     {
       "path": "TERMINOLOGY.ru.md",
@@ -257,8 +258,18 @@
     },
     {
       "path": "PROJECT_CORE.ru.md",
-      "bytes": 5974,
-      "sha256": "449e930a1871f075ba2e613ab76ebbaee75509944c0d496807dec372b7f07195"
+      "bytes": 7579,
+      "sha256": "5781e4aa4a1d08a5a42de75173457ca305d4e761f89c38d7e0e523393c48b132"
+    },
+    {
+      "path": "CORE_UPGRADE-1.1.0.ru.md",
+      "bytes": 3028,
+      "sha256": "5c3e390a2db9bf47ac8ef016bb8acabd02c8db13c681706810bc23460f81aa53"
+    },
+    {
+      "path": "GOOGLE_PLAY_READINESS-0.6.0.ru.md",
+      "bytes": 6693,
+      "sha256": "468bdd58ef3565ef1da153436419ea8cc050a5f453318abfd0cd0095c610f79b"
     },
     {
       "path": "REPOSITORY_PUBLICATION.ru.md",
@@ -272,13 +283,13 @@
     },
     {
       "path": "AUDIT.ru.md",
-      "bytes": 4938,
-      "sha256": "b7017bfbd08f7baf45a6e5fbc5d6ff038fe20a4fa5cbf583e4cb706579f70fbe"
+      "bytes": 4946,
+      "sha256": "26dc0ccc1664c561b7c32ee90943070fd6aa30640d8a596b139cee377d95742d"
     },
     {
       "path": "INSTALL.ru.md",
       "bytes": 7737,
-      "sha256": "50a6fc354b1fc7040842315090418d70e0e5d3355a3c33fa84643d43f2be4e76"
+      "sha256": "1649d1868edd0b6fca813ca6d63791b77d0d5b72fa6f712bb6d548e011ea5529"
     },
     {
       "path": "HOSTING_DECISION.ru.md",
@@ -292,13 +303,13 @@
     },
     {
       "path": "RELEASE_COMPLIANCE.ru.md",
-      "bytes": 14895,
-      "sha256": "246412ac79677a6be37d96e106701b81382d01560adb7d335d95c45b80161481"
+      "bytes": 15675,
+      "sha256": "963f7e317fdeca9d9319ac568ec98573fc3635bbc4d83a57cdc2d8f22b8a76bf"
     },
     {
       "path": "README.ru.md",
-      "bytes": 19491,
-      "sha256": "12c0e17260afacd3e0104def9dd0d2290c423824e98d38e18b7b54397ca3820c"
+      "bytes": 19499,
+      "sha256": "6c530d2ab88fb12eab29d7210f5c67057dc5224c0544186021e581b67fd4dc4a"
     }
   ],
   "authority": {
