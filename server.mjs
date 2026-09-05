@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 import yandexDirectWorker from "./serverless/yandex-direct-reports-worker.mjs";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
+const APP_VERSION = "0.6.0";
+const PROJECT_CORE_VERSION = "1.1.0";
+const PROJECT_CORE_DIGEST = "b99b145b22eca75dc7d8079d53c7cfe9e7e1c6f6eb4165fc5b93976dff35d418";
 const MAX_REQUEST_BYTES = 16_384;
 const PUBLIC_FILES = new Set([
   "index.html",
@@ -105,7 +108,14 @@ export function createMarketCloserServer(options = {}) {
         json(response, 405, { message: "Method not allowed" }, { Allow: "GET, HEAD" });
         return;
       }
-      json(response, 200, { status: "ok", storage: "none", directProxy: directEnabled ? "enabled" : "disabled" });
+      json(response, 200, {
+        status: "ok",
+        appVersion: APP_VERSION,
+        projectCoreVersion: PROJECT_CORE_VERSION,
+        projectCoreDigest: PROJECT_CORE_DIGEST,
+        storage: "none",
+        directProxy: directEnabled ? "enabled" : "disabled",
+      });
       return;
     }
 

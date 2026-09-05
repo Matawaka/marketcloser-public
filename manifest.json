@@ -5,11 +5,11 @@
   "work": {
     "title": "MarketCloser / Yandex local resilience pilot",
     "work_id": "urn:uu-aap:work:marketcloser-yandex:000001",
-    "edition_id": "2026.08-prototype.10",
+    "edition_id": "2026.09-prototype.11",
     "language": "ru",
-    "publication_date": "2026-08-26",
+    "publication_date": "2026-09-05",
     "artifact_type": "local-first-decision-support-prototype",
-    "notes": "Installable PWA with project core 1.0.0, a voluntary continuity checkpoint, a bounded stateless Yandex Direct Reports connector and a machine-bound local review-response lifecycle. It is not a Yandex product, certification, legal opinion or authorization to change external systems. The proxy remains disabled pending human Yandex verification, Direct API approval and a fresh user gate."
+    "notes": "Installable PWA with successor project core 1.1.0, explicit application-side review minimization, a voluntary continuity checkpoint, a bounded stateless Yandex Direct Reports connector and distinct human approval, copy/export and publication-observation states. It is not a Yandex product, UU-AAP conformance claim, legal opinion or authorization to change external systems. The proxy remains disabled pending human Yandex verification, Direct API approval and a fresh user gate."
   },
   "actors": [
     {
@@ -63,7 +63,7 @@
       "actor_id": "ai:codex-marketcloser",
       "scope": "factual_verification",
       "status": "limited",
-      "limitations": "Public pages were reviewed as of 2026-08-26. Claims may change and platform self-reported audience metrics were not independently verified."
+      "limitations": "Relevant Yandex, Timeweb and Google Play pages were reviewed as of 2026-09-05. Claims may change and platform self-reported audience metrics were not independently verified."
     },
     {
       "actor_id": "human:requester",
@@ -456,8 +456,8 @@
     "notes": "Thresholds, responsibility mappings and source interpretations are explicitly contestable. No independent appeal body exists for the prototype."
   },
   "versioning": {
-    "manifest_id": "urn:uu-aap:manifest:marketcloser-yandex:2026.08-prototype:7",
-    "previous_manifest": "urn:uu-aap:manifest:marketcloser-yandex:2026.08-prototype:6",
-    "change_summary": "Fixed project core 1.0.0 with eight invariants and SHA-256, added a voluntary non-scoring continuity checkpoint, and extended audit 0.4 without granting external action. Timeweb deployment and non-RU privacy contact remain unresolved."
+    "manifest_id": "urn:uu-aap:manifest:marketcloser-yandex:2026.09-prototype:8",
+    "previous_manifest": "urn:uu-aap:manifest:marketcloser-yandex:2026.08-prototype:7",
+    "change_summary": "Created additive project-core successor 1.1.0 with twelve invariants and exact upstream observation, preserved the closed external-action boundary, refreshed the Timeweb release, and documented the permanent human gates for Google Play."
   }
 }

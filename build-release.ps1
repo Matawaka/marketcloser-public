@@ -1,6 +1,6 @@
 param(
-  [string]$Version = "0.5.3",
-  [string]$ReleaseDate = "20260826"
+  [string]$Version = "0.6.0",
+  [string]$ReleaseDate = "20260905"
 )
 
 $ErrorActionPreference = "Stop"
@@ -60,6 +60,8 @@ $releaseFiles = @(
   "README.md",
   "TERMINOLOGY.ru.md",
   "PROJECT_CORE.ru.md",
+  "CORE_UPGRADE-1.1.0.ru.md",
+  "GOOGLE_PLAY_READINESS-0.6.0.ru.md",
   "REPOSITORY_PUBLICATION.ru.md",
   "UX_AUDIT-0.5.2.ru.md",
   "AUDIT.ru.md",
@@ -101,7 +103,8 @@ $releaseManifest = [ordered]@{
     "Complete the human Yandex account verification and obtain approval for Direct API access.",
     "Verify that hosting logs exclude Authorization and Client-Login headers.",
     "Provide a non-public privacy contact for pilot users outside the Russian Federation.",
-    "Complete store declarations and legal review for the final signed binary."
+    "Choose the permanent Android package name and create an API 36 Android App Bundle.",
+    "Complete any account-specific 12-tester/14-day closed test, store declarations and legal review for the final signed binary."
   )
   installTargets = @(
     "iPhone Safari / Add to Home Screen",
@@ -153,10 +156,10 @@ $releaseManifest = [ordered]@{
     rollbackUrl = "https://matawaka-marketcloser-public-34a3.twc1.net/"
     receiptRecorded = $true
   }
-  privacyNoticeVersion = "2026-08-26.v5"
+  privacyNoticeVersion = "2026-09-05.v6"
   projectCore = [ordered]@{
-    version = "1.0.0"
-    digest = "8e80dda9183e86885952347826922eafe131a7ec274593d90ef94b6da0008169"
+    version = "1.1.0"
+    digest = "b99b145b22eca75dc7d8079d53c7cfe9e7e1c6f6eb4165fc5b93976dff35d418"
     materialChangeRequiresSuccessor = $true
   }
   hashAlgorithm = "SHA-256"

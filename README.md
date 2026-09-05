@@ -4,7 +4,7 @@
 
 ## Статус
 
-- версия: `0.5.3-pilot`, фиксированное ядро `1.0.0`;
+- версия: `0.6.0-pilot`, фиксированное ядро `1.1.0`;
 - издатель: Кузнецов Дмитрий Олегович, физическое лицо;
 - аудитория ограниченного теста: русскоязычные пользователи в России и других странах;
 - регистрация пользователей, аналитика, реклама и автоматическая публикация отсутствуют; подготовлено подключение отчётов Директа по явному запросу и только для чтения, а маршрут реальных данных без сохраняемого состояния остаётся выключенным до явной настройки среды;
@@ -25,7 +25,7 @@ node dev-server.js
 npm test
 ```
 
-Полное описание: [README.ru.md](README.ru.md). Контракт ядра: [PROJECT_CORE.ru.md](PROJECT_CORE.ru.md). Русская терминология: [TERMINOLOGY.ru.md](TERMINOLOGY.ru.md). Политика и границы ответственности: [legal.html](legal.html). Решение по тестовому хостингу: [HOSTING_DECISION.ru.md](HOSTING_DECISION.ru.md).
+Полное описание: [README.ru.md](README.ru.md). Контракт ядра: [PROJECT_CORE.ru.md](PROJECT_CORE.ru.md), разбор обновления: [CORE_UPGRADE-1.1.0.ru.md](CORE_UPGRADE-1.1.0.ru.md). Готовность Google Play: [GOOGLE_PLAY_READINESS-0.6.0.ru.md](GOOGLE_PLAY_READINESS-0.6.0.ru.md). Политика и границы ответственности: [legal.html](legal.html).
 
 Рабочий репозиторий: <https://github.com/Matawaka/marketcloser> — временно приватный до отдельной проверки публичного раскрытия. Предыдущий публичный выпуск и действующее тестовое развёртывание сохраняют происхождение от <https://github.com/Matawaka/marketcloser-public>. Граница публикации зафиксирована в [REPOSITORY_PUBLICATION.ru.md](REPOSITORY_PUBLICATION.ru.md).
 

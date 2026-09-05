@@ -9,7 +9,7 @@
   const AUDIT_EVENTS_KEY = "marketcloser.audit-events.v2";
   const PROFILE_KEY = "marketcloser.profile.v1";
   const CONTINUITY_KEY = "marketcloser.continuity.v1";
-  const APP_VERSION = "0.5.3-pilot";
+  const APP_VERSION = "0.6.0-pilot";
   const MAX_AUDIT_EVENTS = 2_000;
   const currency = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB", maximumFractionDigits: 0 });
   const integer = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 });

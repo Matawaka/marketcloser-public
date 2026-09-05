@@ -8,7 +8,14 @@ const core = require("./project-core.js");
 
 const jsonContract = JSON.parse(fs.readFileSync(path.join(__dirname, "project-core.json"), "utf8"));
 assert.deepEqual(core.CORE_CONTRACT, jsonContract, "исполняемое и машинное представления ядра должны совпадать");
-assert.equal(core.CORE_CONTRACT.fixedInvariants.length, 8);
+assert.equal(core.CORE_CONTRACT.coreVersion, "1.1.0");
+assert.equal(core.CORE_CONTRACT.predecessor.coreVersion, "1.0.0");
+assert.equal(core.CORE_CONTRACT.fixedInvariants.length, 12);
+assert.equal(core.CORE_CONTRACT.normativeBasis.upstreamObservation.revision, "2782d086b794989e7a7d2093038d55927513beb9");
+assert.equal(core.CORE_CONTRACT.applicationBoundary.rawReviewTransfer, false);
+assert.equal(core.CORE_CONTRACT.applicationBoundary.businessPressureEpistemicWeight, false);
+assert.equal(core.CORE_CONTRACT.applicationBoundary.protocolConformanceEstablished, false);
+assert.equal(core.CORE_CONTRACT.applicationBoundary.externalEffectAvailable, false);
 assert.equal(core.CORE_CONTRACT.continuityContract.hiddenScoring, false);
 assert.equal(core.CORE_CONTRACT.continuityContract.authorityEffect, "none");
 assert.equal(core.CORE_CONTRACT.extensionPolicy.unlistedCapability, "requires-fresh-attributable-authorization");

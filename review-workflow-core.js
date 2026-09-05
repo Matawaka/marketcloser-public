@@ -220,7 +220,7 @@
     return JSON.parse(JSON.stringify(base));
   }
 
-  function buildAudit({ reviews = [], events = [], profile = null, scenario = null, continuity = null, projectCore = null, exportMode = "redacted", developerNote = "", appVersion = "0.5.3-pilot" } = {}) {
+  function buildAudit({ reviews = [], events = [], profile = null, scenario = null, continuity = null, projectCore = null, exportMode = "redacted", developerNote = "", appVersion = "0.6.0-pilot" } = {}) {
     const mode = ["redacted", "metadata", "full"].includes(exportMode) ? exportMode : "redacted";
     const cases = reviews.map((review) => exportCase(ensureCase(review), mode));
     const counts = cases.reduce((acc, item) => {
@@ -243,7 +243,7 @@
         backendProfile: "bounded-stateless",
         backendProfileLabel: "ограниченная серверная часть без сохраняемого состояния",
         persistentServerState: false,
-        projectCoreVersion: projectCore?.coreVersion || "1.0.0",
+        projectCoreVersion: projectCore?.coreVersion || "1.1.0",
       },
       purpose: "Проверенная пользователем обратная связь по пилоту для разработчика; не подтверждение публикации на платформе и не удостоверение истины.",
       privacyNotice: mode === "full" ? "Полный локальный текст включён по явному выбору пользователя." : mode === "metadata" ? "Тексты отзывов и ответов исключены." : "Распространённые контактные данные замаскированы; пользователь всё равно должен проверить файл перед передачей.",
@@ -251,9 +251,9 @@
       userContext: exportUserContext(profile, scenario, mode),
       projectCore: {
         documentType: projectCore?.documentType || "marketcloser.project-core",
-        coreVersion: projectCore?.coreVersion || "1.0.0",
-        invariantIds: Array.isArray(projectCore?.fixedInvariants) ? projectCore.fixedInvariants.map((item) => item.id) : ["MC-K1", "MC-K2", "MC-K3", "MC-K4", "MC-K5", "MC-K6", "MC-K7", "MC-K8"],
-        digest: projectCore?.integrity?.digest || "8e80dda9183e86885952347826922eafe131a7ec274593d90ef94b6da0008169",
+        coreVersion: projectCore?.coreVersion || "1.1.0",
+        invariantIds: Array.isArray(projectCore?.fixedInvariants) ? projectCore.fixedInvariants.map((item) => item.id) : ["MC-K1", "MC-K2", "MC-K3", "MC-K4", "MC-K5", "MC-K6", "MC-K7", "MC-K8", "MC-K9", "MC-K10", "MC-K11", "MC-K12"],
+        digest: projectCore?.integrity?.digest || null,
         authorityEffect: "none",
       },
       continuity: exportContinuity(continuity, mode),
@@ -265,7 +265,7 @@
         automaticallyTransmitted: false,
         externalPublicationAuthorized: false,
         developerAnalysisAuthorizedOnlyAfterManualSharing: true,
-        legalNoticeVersion: "2026-08-26.v5",
+        legalNoticeVersion: "2026-09-05.v6",
         continuityCheckpointAuthorizesExternalAction: false,
       },
       unresolved: [

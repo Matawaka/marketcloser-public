@@ -16,7 +16,16 @@ try {
   assert.equal(home.status, 200);
   assert.match(home.headers.get("content-security-policy"), /connect-src 'self'/);
   assert.equal((await fetch(`${disabled.base}/server.mjs`)).status, 404);
-  assert.equal((await fetch(`${disabled.base}/healthz`)).status, 200);
+  const health = await fetch(`${disabled.base}/healthz`);
+  assert.equal(health.status, 200);
+  assert.deepEqual(await health.json(), {
+    status: "ok",
+    appVersion: "0.6.0",
+    projectCoreVersion: "1.1.0",
+    projectCoreDigest: "b99b145b22eca75dc7d8079d53c7cfe9e7e1c6f6eb4165fc5b93976dff35d418",
+    storage: "none",
+    directProxy: "disabled",
+  });
   assert.equal((await fetch(`${disabled.base}/api/yandex-direct/reports`, { method: "POST" })).status, 503);
 } finally {
   disabled.server.close();
