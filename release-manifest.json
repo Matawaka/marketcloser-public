@@ -45,18 +45,23 @@
     "geoRestrictionEnforced": false
   },
   "sourceControl": {
-    "visibility": "private-temporary",
-    "repositoryName": "marketcloser",
-    "repositoryUrl": "https://github.com/Matawaka/marketcloser",
-    "plannedPublicDisclosure": true,
-    "publicDisclosureAuthorized": false,
-    "priorPublicRepositoryUrl": "https://github.com/Matawaka/marketcloser-public",
-    "sourceCommitSha": "9bd21c8473622675a0f0c3ce8ea98fa55968cc3d",
+    "visibility": "public-release-mirror",
+    "repositoryName": "marketcloser-public",
+    "repositoryUrl": "https://github.com/Matawaka/marketcloser-public",
+    "publicDisclosureAuthorized": true,
+    "disclosureScope": "Reviewed MarketCloser 0.6.1 source successor; excludes ignored local audit files, secrets and user data.",
+    "workingRepository": {
+      "name": "marketcloser",
+      "url": "https://github.com/Matawaka/marketcloser",
+      "visibility": "private",
+      "visibilityChangeAuthorized": false
+    },
+    "sourceCommitSha": "56ca06c6e90db8695702b98b8a9c6bd6a0231985",
     "sourceCommitIsExactSnapshot": true,
     "workingTreeIncluded": false,
     "snapshotIntegritySource": "per-file SHA-256 records in this manifest",
-    "receiptUrl": "https://github.com/Matawaka/marketcloser/commit/9bd21c8473622675a0f0c3ce8ea98fa55968cc3d",
-    "lastPublishedCommitSha": "e7508789eee35d405cb6f6d4476ca54b49720b64"
+    "receiptUrl": "https://github.com/Matawaka/marketcloser-public/commit/56ca06c6e90db8695702b98b8a9c6bd6a0231985",
+    "lastPublishedCommitSha": "18f6c66ebbdf8c5298c5c8f3a83d06418f417823"
   },
   "hosting": {
     "provider": "Timeweb Cloud App Platform",
@@ -165,8 +170,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 899,
-      "sha256": "ee4c2636a355d3249c1374218bde9194429c5ca615a08d07c94ed9f71a4e9713"
+      "bytes": 868,
+      "sha256": "add1adb1ecd93796430730d274e0931bb0193f4f3e629582f2282b3ea6587683"
     },
     {
       "path": "app.js",
@@ -240,8 +245,8 @@
     },
     {
       "path": "manifest.json",
-      "bytes": 24547,
-      "sha256": "ef1dc7ec308b500687a944bcc64f4f7566505a32948dc25369bf1971d1b80e9f"
+      "bytes": 24794,
+      "sha256": "7580113b6e7f1dbf97e3daca1c41fa355ea2552b5b230604a8690e1d6004f17c"
     },
     {
       "path": "LICENSE.md",
@@ -260,8 +265,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 3913,
-      "sha256": "bdd4ff36b15ec6a3bdf3793dde4283f08bf73b181c7ead24fce99085551a47e3"
+      "bytes": 3826,
+      "sha256": "1fe573ecddfecb6b244c5565e1cd6a085fdd33f3892f5ae738c79a9c61ccc10d"
     },
     {
       "path": "TERMINOLOGY.ru.md",
@@ -290,8 +295,8 @@
     },
     {
       "path": "REPOSITORY_PUBLICATION.ru.md",
-      "bytes": 4629,
-      "sha256": "03d28c4d4e9733a87b17a0b099f0a49cf4129057d8e980cf7583a75c97cc0666"
+      "bytes": 6322,
+      "sha256": "79bfc848906cd1f0b277f41ad545416144c8704450750e96417f632950bd6813"
     },
     {
       "path": "UX_AUDIT-0.5.2.ru.md",
@@ -320,13 +325,13 @@
     },
     {
       "path": "RELEASE_COMPLIANCE.ru.md",
-      "bytes": 15675,
-      "sha256": "92fe187eaa03e75b3b2541fb586492b9348e528684de537eb941c4bc4f890a97"
+      "bytes": 15715,
+      "sha256": "59ca20fec7f1bf27d4312a14ba426dee25869b960eee12c71146a1d3a0530ae8"
     },
     {
       "path": "README.ru.md",
-      "bytes": 19499,
-      "sha256": "6c530d2ab88fb12eab29d7210f5c67057dc5224c0544186021e581b67fd4dc4a"
+      "bytes": 19337,
+      "sha256": "be697deddb6690920e01730a12be8b4b3e43f156406786420fde0bc6f24988c9"
     }
   ],
   "authority": {
@@ -334,6 +339,7 @@
     "publicGitHubRepositoryCreationAuthorized": true,
     "privateGitHubRepositoryCreationAuthorized": true,
     "newRepositoryPublicDisclosureAuthorized": false,
+    "existingPublicReleaseMirrorUpdateAuthorized": true,
     "limitedTimewebTechnicalDeploymentAuthorized": true,
     "timewebStatelessMigrationAuthorized": true,
     "paidDomainPurchaseAuthorized": false,
