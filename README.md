@@ -13,6 +13,8 @@
 
 ## Запуск
 
+Открыть публичный пилот: <https://matawaka-marketcloser-public-34a3.twc1.net/>. Статический сайт восстановлен 8 сентября 2026 года до версии 0.6.1. Адрес серверного варианта: <https://matawaka-marketcloser-public-3620.twc1.net/>. Состояние размещения и расходов: [HOSTING_STATUS.ru.md](HOSTING_STATUS.ru.md).
+
 ```powershell
 node dev-server.js
 ```
